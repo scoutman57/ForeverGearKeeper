@@ -3,6 +3,8 @@ local api=A.inventoryAPI
 local owned={};local merchant,auction=false,false;local busy=false
 local function safe(fn,...) if type(fn)~='function' then return end;local ok,a,b=pcall(fn,...);if ok then return a,b end end
 local function db() return api.db() end
+-- Keep the legacy saved value; Advisory is the user-facing name.
+local function modeLabel(mode) return mode=='preview' and 'Advisory' or mode end
 local function liveLocation(e)
  if not e or not e.guid or not ItemLocation or not C_Item then return end
  local loc
@@ -107,7 +109,7 @@ function A.toggleLock(e)
  if not e then return end;A.setOverride(e,A.lockPolicy(e) and 'unlocked' or 'locked')
 end
 -- Modifier-only overlay; no replacement of Blizzard or third-party OnClick handlers.
--- It is never active in preview, combat or at the AH, and only for a verified item.
+-- It is never active in Advisory mode, combat or at the AH, and only for a verified item.
 local clickers=setmetatable({},{__mode='k'})
 function A.attachLockClick(button,resolve)
  if not button or not button.GetFrameLevel then return end
@@ -196,8 +198,16 @@ function A.managementCommand(cmd,rest)
  elseif cmd=='admin' then if A.openAdmin then A.openAdmin() end
  elseif cmd=='minimap' then if rest=='on' or rest=='off' then d.showMinimap=rest=='on';if A.updateMinimap then A.updateMinimap() end else api.say('Use /fgk minimap on or off') end
  elseif cmd=='lockmode' then
-  if rest~='preview' and rest~='context' and rest~='strict' then api.say('Use preview (no native locks), context (merchant/AH/detected disenchant) or strict (carried gear locked until unlocked).') else d.lockMode=rest;if rest~='preview' then d.guardEnabled=true end;A.refreshProtection();api.say('Lock mode: '..rest..'. Strict may prevent movement; /fgk lockmode preview releases FGK locks.') end
- elseif cmd=='lockstatus' then local n=0;for _ in pairs(owned) do n=n+1 end;api.say('Mode '..d.lockMode..'; native API '..(C_Item and C_Item.LockItem and C_Item.UnlockItem and C_Item.IsLocked and 'available' or 'unavailable')..'; FGK acquired '..n..' locks.')
+  if rest=='advisory' then rest='preview' end
+  if rest~='preview' and rest~='context' and rest~='strict' then
+   api.say('Use advisory (no native locks), context (merchant/AH/detected disenchant) or strict (carried gear locked until unlocked).')
+  else
+   d.lockMode=rest
+   if rest~='preview' then d.guardEnabled=true end
+   A.refreshProtection()
+   api.say('Lock mode: '..modeLabel(rest)..'. Strict may prevent movement; /fgk lockmode advisory releases FGK locks.')
+  end
+ elseif cmd=='lockstatus' then local n=0;for _ in pairs(owned) do n=n+1 end;api.say('Mode '..modeLabel(d.lockMode)..'; native API '..(C_Item and C_Item.LockItem and C_Item.UnlockItem and C_Item.IsLocked and 'available' or 'unavailable')..'; FGK acquired '..n..' locks.')
  elseif cmd=='locksize' then local n=tonumber(rest);if n then d.lockSize=math.max(8,math.min(20,n));A.refreshProtection() end
  elseif cmd=='markers' then d.showMarkers=rest=='on';A.refreshProtection()
  elseif cmd=='altclick' then d.altClick=rest~='off';refreshClickers()

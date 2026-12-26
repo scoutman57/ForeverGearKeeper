@@ -13,6 +13,7 @@ function S.init(d)
  end
  d.reviewDecisions=d.reviewDecisions or {}
  if d.showMinimap==nil then d.showMinimap=true end
+ -- Retain the legacy saved value for Advisory mode.
  if not d.lockMode then d.lockMode='preview' end
  if d.lockSize==nil then d.lockSize=12 end
 end

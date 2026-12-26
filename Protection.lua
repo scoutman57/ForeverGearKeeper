@@ -104,7 +104,6 @@ local function tooltip(tip,data)
   else tip:AddLine("Locked: Unknown",.55,.55,.55) end
   tip:AddLine("Status: "..A.reviewStatus(e),1,.82,.2,true)
   if mode~="Automatic" then tip:AddLine("Override: "..mode,.8,.8,.8) end
-  if locked then tip:AddLine("FGK policy: Protect ("..(db.lockMode=="preview" and "advisory only" or db.lockMode)..")",.65,.75,.85,true) end
  end
  local bags,bank,equip,mail=api.counts(api.key(e.name));mail=mail or 0
  tip:AddLine(string.format("FGK owned: %d (Bag %d | Bank %d | Mail %d)",bags+bank+equip+mail,bags+equip,bank,mail),.55,.85,1,true)
@@ -119,10 +118,6 @@ local function tooltip(tip,data)
  elseif not loot and not seen and not mh and bags+bank+equip+mail==0 and e.where~="Bag" and e.where~="Bank" and e.where~="Equipped" and e.where~="Mail" then
   tip:AddLine("Never looted",.8,.8,.65,true)
  end
- local cached={}
- if db.bankAt and not api.bankOpen() then cached[#cached+1]="Bank "..date("%m/%d %H:%M",db.bankAt) end
- if db.mailAt and not api.mailOpen() then cached[#cached+1]="Mail "..date("%m/%d %H:%M",db.mailAt) end
- if #cached>0 then tip:AddLine("Cached: "..table.concat(cached," / "),.65,.65,.65,true) end
 end
 if TooltipDataProcessor and Enum and Enum.TooltipDataType and Enum.TooltipDataType.Item then
  TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item,function(tip,data)if tip==GameTooltip or tip==ItemRefTooltip then pcall(tooltip,tip,data) end end)

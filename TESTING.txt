@@ -7,11 +7,11 @@ INSTALL AND BACKUP
 2. Replace only Interface/AddOns/ForeverGearKeeper with this folder.
    Keep WTF unchanged. The existing character DB is extended, not reset.
 3. Log in on Saphrag. Open bank and mailbox, then /fgk scan.
-   /fgk lockstatus confirms the mode. Fresh upgrades default to PREVIEW:
+   /fgk lockstatus confirms the mode. New settings default to ADVISORY (existing modes are preserved):
    no native locks, no Alt-click interception, no old merchant-click guard.
    Existing separate protection addons can stay enabled for tooltip review.
 
-TOOLTIP AND ASSIGNMENT TEST (PREVIEW)
+TOOLTIP AND ASSIGNMENT TEST (ADVISORY)
 - Hover Bleak Howler Armguards: separate Pre-Raid BiS: #3 Resto - Wrists,
   Recommendation, Lock, owned counts, history. Built-in list not universal BiS.
 - Hover Mark of Hakkar: inspect recommendation and native/external lock state.
@@ -50,10 +50,10 @@ until bulk behavior has been independently verified.
 3. /fgk lockmode strict optionally locks protected carried/bank copies even
    outside these contexts. Strict may prevent moving/equipping/trading/mailing
    the item. It does NOT lock equipped slots continuously. To move gear, use
-   /fgk lockmode preview or an explicit per-copy manual unlock.
-4. /fgk lockmode preview (or /fgk guard off) releases FGK's acquired native
-   locks where the GUID and location remain verifiable. Preview disables
-   Alt-click interception. Use preview if any conflict or unexpected behavior.
+   /fgk lockmode advisory or an explicit per-copy manual unlock.
+4. /fgk lockmode advisory (or /fgk guard off) releases FGK's acquired native
+   locks where the GUID and location remain verifiable. Advisory disables
+   Alt-click interception. Use advisory if any conflict or unexpected behavior.
 5. /reload and verify persisted per-copy manual decisions and categories.
 
 COMMANDS
@@ -63,7 +63,7 @@ COMMANDS
 /fgk setrename OLD = NEW          rename custom category
 /fgk setdelete NAME               remove category (not the gear)
 /fgk loadout NAME                 request native snapshot of equipped gear
-/fgk lockmode preview             safe tooltip/assignment mode (default)
+/fgk lockmode advisory            safe tooltip/assignment mode (default)
 /fgk lockmode context             experimental context enforcement
 /fgk lockmode strict              experimental continuous bag/bank enforcement
 /fgk lockstatus                   current mode and acquired lock count
@@ -92,9 +92,9 @@ cross-computer/alt sync, quest reward recording, or account-wide database yet.
 Bank completeness is best-effort (readable tabs and preserved prior data), not
 proof of a complete bank; API stats and tooltip text may be incomplete.
 
-OFFLINE CHECKS: six Lua modules syntax-checked; 29 mocked-client assertions
+PRIOR BUILD OFFLINE CHECKS: six Lua modules syntax-checked; 29 mocked-client assertions
 passed (migration, categories, native set names, duplicate identity, manual
-lock/unlock, preview and context, strict lock release, external lock preserved,
+lock/unlock, advisory and context, strict lock release, external lock preserved,
 resistance, rank display, bank preservation, export, manager UI). Mock results
 are not live WoW tests. No third-party lock addon source incorporated.
 
@@ -106,3 +106,17 @@ are not live WoW tests. No third-party lock addon source incorporated.
 - Open Admin and toggle minimap off; restore via /fgk minimap on.
 - Drag button, reload, verify position and visibility persist.
 - Verify left/right clicks and minimap review count.
+
+0.3.1 TOOLTIP CORRECTION CHECKS
+- In Advisory, Context and Strict, inspect bag, open/closed bank, mail and
+  linked-item tooltips: no Cached line, bank/mail snapshot timestamp or FGK
+  policy line. First seen and First looted history timestamps remain.
+- Confirm red Locked: Yes (FGK or Unknown), grey Locked: No / Unknown, review
+  status, recommendations, recommended/assigned/saved sets and ownership counts.
+- /fgk lockmode advisory and legacy /fgk lockmode preview both select Advisory;
+  /fgk lockstatus reports Advisory. Reload with an existing saved preview mode
+  and verify native enforcement and Alt-click interception remain disabled.
+- Switch from Strict to Advisory: FGK locks release; external locks remain.
+  Switch back to Context/Strict and verify native protection still operates.
+- Open bank/mail and rescan: ownership caches still refresh; snapshot timestamps
+  remain available in the existing diagnostics/export and Mail view.

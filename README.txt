@@ -1,7 +1,7 @@
 FOREVER GEAR KEEPER 0.3.1 (real-account test build)
 WoW Forever 1.60.1 / Interface 16001 / English client
 
-IMPORTANT: Read TESTING.txt first. v0.3.1 defaults to preview mode. Historical
+IMPORTANT: Read TESTING.txt first. v0.3.1 defaults to Advisory mode. Historical
 notes below describe earlier releases; new locking and item-manager behavior
 is documented in TESTING.txt. No native locks until explicitly enabled.
 
@@ -15,8 +15,9 @@ Enable Forever Gear Keeper on the character selection AddOns screen.
 FIRST RUN (Saphrag, level 60 Alliance, Leatherworking/Skinning)
 1. /fgk opens the standalone window. It needs no external addon.
 2. Open your character bank, wait for it to load, then click Scan bags.
-   Bank data is cached per character. The timestamp is displayed; open the bank
-   again after changes. Mail, other characters and account-bank tabs are excluded.
+   Bank data is cached per character and its timestamp appears in diagnostics.
+   Open the bank again after changes. Mail, other characters and account-bank
+   tabs are excluded from this bank scan.
 3. Inventory shows KEEP, REVIEW, and SELL? (a possible low-level vendor candidate).
    Click an inventory row to manage exact-copy locks and FGK category assignments.
    No automatic vendoring,
@@ -228,8 +229,19 @@ With Auctionator loaded, FGK never sends browse, pagination, or full-scan reques
 
 0.3.1 — Actual lock status, manual review decisions and minimap controls
 - Native lock status is red for Yes (FGK or Unknown), grey for No or Unknown.
-- FGK protection policy and review status are separate from actual native lock.
+- Review status remains separate from the actual native lock; internal protection
+  policy is unchanged.
 - Per-copy review decisions are advisory; no automatic selling/disenchanting.
 - Admin button and /fgk admin toggle the saved minimap button; /fgk minimap on restores it.
 - Minimap left-click opens FGK, right-click opens Admin, drag repositions.
 - External lock source cannot be reliably attributed by current native API.
+
+0.3.1 tooltip and Advisory corrections:
+- Item tooltips omit Cached, bank/mail snapshot timestamps and FGK policy lines
+  in every locking mode. Internal caches and snapshot timestamps are retained.
+- Actual lock status and source remain: red Yes (FGK or Unknown), grey No or
+  Unknown. Review status, recommendations, recommended/assigned/saved gear sets,
+  inventory ownership and acquisition history remain visible.
+- Preview is now named Advisory. Use /fgk lockmode advisory; the legacy
+  /fgk lockmode preview command and saved preview value remain compatible.
+  Native locking, protection rules and existing settings are unchanged.

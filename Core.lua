@@ -732,7 +732,7 @@ local function buildRows(forExport)
   if mode=="Protection" then
    local present={};for _,e in ipairs(live) do present[key(e.name)]=true end
    for k in pairs(db.keep) do if not present[k] then local n=k;add("|cff7dd69bMANUAL|r "..n.." [Remove manual]","Not currently in scanned inventory",function()changeProtection(n,false)end) end end
-   table.insert(rows,1,line("Protection manager: click a row for item locks and gear assignments","Manual per-copy overrides and categories are separate from recommendations. Use /fgk lockmode preview, context or strict."))
+   table.insert(rows,1,line("Protection manager: click a row for item locks and gear assignments","Manual per-copy overrides and categories are separate from recommendations. Use /fgk lockmode advisory, context or strict."))
   end
  elseif mode=="Set" then
   add("FGK category: "..tostring(categoryFilter),"Manually assigned copies only. Click any item to edit its assignments. Missing copies are not automatically removed.")
@@ -856,7 +856,7 @@ local function command(s)
  elseif cmd=="ahstop" then cancelAHJob()
  elseif cmd=="fullscan" then legacyFullScan()
  elseif cmd=="scan" then scan();say("Inventory refreshed.")
- elseif cmd=="help" then say("/fgk | scan | ah | ahstop | keep ITEM | unkeep ITEM | target ITEM | untarget ITEM | guard on/off | reviewlock on/off | mail | vendor | favorites | favorite [ITEM] | qty ITEM = N | extra ITEM = N | search ITEM | sets | lockmode preview/context/strict | lockstatus | admin | minimap on/off | setcreate NAME | setrename OLD = NEW | setdelete NAME | loadout NAME")
+ elseif cmd=="help" then say("/fgk | scan | ah | ahstop | keep ITEM | unkeep ITEM | target ITEM | untarget ITEM | guard on/off | reviewlock on/off | mail | vendor | favorites | favorite [ITEM] | qty ITEM = N | extra ITEM = N | search ITEM | sets | lockmode advisory/context/strict | lockstatus | admin | minimap on/off | setcreate NAME | setrename OLD = NEW | setdelete NAME | loadout NAME")
  else if ui then ui:SetShown(not ui:IsShown()) end end
  if refresh then refresh() end
 end
