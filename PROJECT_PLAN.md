@@ -26,7 +26,9 @@ P0-1 is verified by source review and mocked regression tests. Owner live verifi
 
 P0-2 is verified by source review and mocked regression tests. Owner live verification is pending. See the [P0-2 completion report](development/reports/P0-2-completion-report.md).
 
-- [ ] FGK-008 — Test compatibility without Forever Gear Lock installed. (P0-3)
+- [x] FGK-008 — Test compatibility without Forever Gear Lock installed. (P0-3)
+
+P0-3 is verified by source review and mocked regression tests. The owner live-client matrix remains pending for P0-5. See the [P0-3 completion report](development/reports/P0-3-completion-report.md).
 
 - [ ] FGK-049 — Implement reusable GitHub release packaging and automation. (P0-4)
   - [ ] Build `dist/ForeverGearKeeper-v0.3.1.zip` and an identical `dist/ForeverGearKeeper.zip` for the permanent latest-release download. Place the validated TOC and required runtime files from `source/` directly inside a single `ForeverGearKeeper/` archive root.
