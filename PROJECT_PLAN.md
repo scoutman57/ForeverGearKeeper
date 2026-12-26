@@ -16,13 +16,15 @@ Checkboxes are evidence-based; completion reports distinguish code/static checks
 
 P0-1 is verified by source review and mocked regression tests. Owner live verification is pending. See [P0-1 completion report](development/reports/P0-1-completion-report.md).
 
-- [ ] FGK-004 — Verify Locked: Yes/No, colors and lock ownership. (P0-2)
+- [x] FGK-004 — Verify Locked: Yes/No, colors and lock ownership. (P0-2)
 
-- [ ] FGK-005 — Verify lock icon remains bottom-left. (P0-2)
+- [x] FGK-005 — Verify lock icon remains bottom-left. (P0-2)
 
-- [ ] FGK-006 — Verify Needs Review is independent of lock status. (P0-2)
+- [x] FGK-006 — Verify Needs Review is independent of lock status. (P0-2)
 
-- [ ] FGK-007 — Verify minimap button and administrative panel. (P0-2)
+- [x] FGK-007 — Verify minimap button and administrative panel. (P0-2)
+
+P0-2 is verified by source review and mocked regression tests. Owner live verification is pending. See the [P0-2 completion report](development/reports/P0-2-completion-report.md).
 
 - [ ] FGK-008 — Test compatibility without Forever Gear Lock installed. (P0-3)
 
