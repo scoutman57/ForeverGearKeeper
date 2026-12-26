@@ -24,11 +24,14 @@ TOOLTIP AND ASSIGNMENT TEST (ADVISORY)
 - Gear Sets button or /fgk sets: browse default class categories, click a
   category to inspect its assigned copies. /fgk set Bear - Defensive also works.
   No assignments or Blizzard loadouts are created automatically.
-- Use the item's Lock, Unlock, Automatic buttons; an unlock leaves recommendation
-  and assignments intact. Check the small gold bottom-left padlock.
+- Use the item's Lock, Unlock, Automatic buttons. An override leaves recommendations
+  and assignments intact. Advisory records overrides without acquiring native locks.
+- A verified native lock shows the small bottom-left padlock. Check that the
+  stack count stays visible in the bottom-right corner and that reusing a slot
+  for an unlocked item clears the padlock.
 - In Baganator, enable FGK Small Lock in bottom-left corner widget settings if
   it does not appear. FGK Classification is optional (markers default off).
-  Cached/aggregate/unresolved item widgets intentionally omit exact-copy locks.
+  Cached, aggregate and unresolved widgets omit the padlock.
 - Update an old native equipment set in the Blizzard manager, then /fgk scan.
   FGK should show its new membership. /fgk loadout NAME requests a new native
   snapshot of currently equipped gear only; refuses existing names. FGK does not

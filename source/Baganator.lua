@@ -34,7 +34,7 @@ local function iconUpdate(t,details)
   if A.attachLockClick then A.attachLockClick(parent,function()local r=buttonResolvers[parent];return r and r()end) end
  end
  t:SetSize(api.db().lockSize or 12,api.db().lockSize or 12)
- return A.lockPolicy(e)
+ return A.lockStatus(e)==true
 end
 function A.baganatorEntry(button) local f=buttonResolvers[button];if f then return f() end end
 local function markerInit(button)local t=button:CreateFontString(nil,'OVERLAY','NumberFontNormal');t.sizeFont=true;return t end

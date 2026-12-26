@@ -11,4 +11,5 @@ Run the current offline checks from the repository root:
 ```sh
 for file in source/*.lua development/tests/*.lua; do luac -p "$file" || exit; done
 lua development/tests/p0-1.lua
+lua development/tests/p0-2.lua
 ```

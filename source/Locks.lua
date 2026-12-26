@@ -29,7 +29,8 @@ function A.lockStatus(e)
  local loc=liveLocation(e);if not loc then return nil end
  local locked=safe(C_Item.IsLocked,loc)
  if locked==true then return true,owned[e.guid] and 'FGK' or 'Unknown' end
- if locked==false then return false end
+ -- A later lock is unattributed once this copy is observed unlocked.
+ if locked==false then owned[e.guid]=nil;return false end
 end
 function A.nativeStatus(e)
  local locked,source=A.lockStatus(e)
@@ -52,10 +53,11 @@ function A.setReview(e,decision)
 end
 local function release(g,loc)
  if not owned[g] then return end
- if not loc and C_Item.GetItemLocation then loc=safe(C_Item.GetItemLocation,g) end
+ if not C_Item or type(C_Item.UnlockItem)~='function' or type(C_Item.IsLocked)~='function' then return end
+ loc=loc or safe(C_Item.GetItemLocation,g)
  if loc and safe(C_Item.GetItemGUID,loc)==g and safe(C_Item.IsLocked,loc)==true then
   -- Never unlock a lock we did not acquire. Native API exposes no independent owners.
-  pcall(C_Item.UnlockItem,loc)
+  safe(C_Item.UnlockItem,loc)
  end
  owned[g]=nil
 end

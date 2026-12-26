@@ -7,3 +7,4 @@ The TOC at `source/ForeverGearKeeper.toc` identifies version 0.3.1. Existing sou
 - Removed `Cached:` and `FGK policy:` from item tooltips. Actual lock status, review status, gear recommendations, set information, ownership counts, and acquisition history remain visible.
 - Renamed Preview mode to Advisory. `/fgk lockmode advisory` selects it, and existing saved `preview` settings and the legacy command still work.
 - Moved the repository's addon files into `source/`. The installed `ForeverGearKeeper/` layout stays the same.
+- The bottom-left padlock on default and Baganator item buttons now indicates a verified native lock. Inventory exports distinguish native lock status from FGK protection policy. Tooltips with an item GUID use that copy's status even when the hovered button shows an identical item.

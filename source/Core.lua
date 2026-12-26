@@ -697,7 +697,8 @@ local function exportDetails(e)
  local parts={};local st,why=recommendation(e);parts[#parts+1]="Recommendation: "..st;local r={};for _,x in ipairs(ranks(e)) do r[#r+1]=x.role.." #"..x.rank.." "..x.slot end
  if #r>0 then parts[#parts+1]="Pre-Raid BiS (FGK list): "..table.concat(r,", ") end
  if A.sets then local a,b,c=A.sets.assigned(e),A.sets.saved(e),A.sets.possible(e);if #a>0 then parts[#parts+1]="Assigned sets: "..table.concat(a,", ") end;if #b>0 then parts[#parts+1]="Saved sets: "..table.concat(b,", ") end;if #c>0 then parts[#parts+1]="Unresolved saved set: "..table.concat(c,", ") end end
- if A.lockPolicy then local l,m=A.lockPolicy(e);parts[#parts+1]="Lock: "..(l and "Enabled" or "Disabled").." ("..m..")" end
+ if A.nativeStatus then parts[#parts+1]="Locked: "..A.nativeStatus(e) end
+ if A.lockPolicy then local l,m=A.lockPolicy(e);parts[#parts+1]="Protection policy: "..(l and "Enabled" or "Disabled").." ("..m..")" end
  if isEquipment(e) then
   parts[#parts+1]="ID "..tostring(e.id or "?").." | iLvl "..tostring(e.ilvl or "?")
   local ench=e.link and e.link:match("item:%d+:(%d+)");if ench then parts[#parts+1]="Enchant ID "..ench end

@@ -42,7 +42,7 @@ local function update(b)
  local db=api.db();m.tag:SetText(d[1]);m.tag:SetTextColor(d[2],d[3],d[4]);m.tag:SetShown(db.showMarkers==true and state~="OTHER")
  local bags,bank,equip,mail=api.counts(api.key(e.name));local total=bags+bank+equip+(mail or 0)
  m.count:SetText("x"..math.max(total,e.qty));m.count:SetShown(db.showMarkers==true and state~="OTHER")
- m.lock:SetSize(db.lockSize or 12,db.lockSize or 12);m.lock:SetShown(A.lockPolicy(e))
+ m.lock:SetSize(db.lockSize or 12,db.lockSize or 12);m.lock:SetShown(A.lockStatus(e)==true)
 end
 local function eachFrame(f)
  if not f or not f.IsShown or not f:IsShown() then return end
@@ -72,16 +72,22 @@ function A.updateMarkers()
  for i=1,13 do local f=_G["ContainerFrame"..i];eachFrame(f);if f and f:IsShown() and not f.EnumerateValidItems then for j=1,40 do local b=_G["ContainerFrame"..i.."Item"..j];if b then update(b) end end end end
  if api.bankOpen() then local panel=_G.BankPanel or (BankFrame and (BankFrame.BankPanel or BankFrame));eachFrame(panel);bankPanel(panel) end
 end
+local function tooltipEntry(owner,link,guid)
+ if not owner then return end
+ local e=getEntry(owner) or (A.baganatorEntry and A.baganatorEntry(owner))
+ -- Identical copies can share a link when a pooled button changes slots.
+ if e and e.link==link and (not guid or e.guid==guid) then return e end
+end
 local function tooltip(tip,data)
  local db=api.db();if not db or not tip or not tip.AddLine then return end
  local link=data and data.hyperlink
  if not link and tip.GetItem then local _,l=safe(tip.GetItem,tip);link=l end
  if not link and data and data.id then local _,l=safe(C_Item.GetItemInfo,data.id);link=l end
  if not link then return end
- local owner=tip.GetOwner and tip:GetOwner();local e=owner and (getEntry(owner) or (A.baganatorEntry and A.baganatorEntry(owner)))
- if not e and owner and owner.GetParent then local p=owner:GetParent();if p then e=getEntry(p) or (A.baganatorEntry and A.baganatorEntry(p)) end end
- if not e and data and data.guid then for _,x in ipairs(api.live()) do if x.guid==data.guid then e=x;break end end end
- if e and e.link~=link then e=nil end
+ local guid=data and data.guid
+ local owner=tip.GetOwner and tip:GetOwner();local e=tooltipEntry(owner,link,guid)
+ if not e and owner and owner.GetParent then e=tooltipEntry(owner:GetParent(),link,guid) end
+ if not e and guid then for _,x in ipairs(api.live()) do if x.guid==guid and x.link==link then e=x;break end end end
  e=e or api.entry(link,1,"Tooltip",0);if not e then return end
  local state,reason=api.recommendation(e);local c=states[state] or states.OTHER
  tip:AddLine("Forever Gear Keeper",.9,.76,.44)
