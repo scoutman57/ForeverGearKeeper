@@ -1,0 +1,61 @@
+local _, A = ...
+local api=A.inventoryAPI
+local installedSet,installedWidget,installedMarkers=false,false,false
+local buttonResolvers=setmetatable({},{__mode='k'})
+local function fromLocation(loc,guid,link)
+ if not api.db() or not loc or not loc.GetBagAndSlot or not loc.IsBagAndSlot or not loc:IsBagAndSlot() then return end
+ local bag,slot=loc:GetBagAndSlot();if type(bag)~='number' or type(slot)~='number' then return end
+ local E=Enum and Enum.BagIndex or {};local where
+ if bag>=0 and bag<=4 then where='Bag' elseif api.bankOpen() and bag>=(E.CharacterBankTab_1 or 6) and bag<=(E.CharacterBankTab_9 or 14) then where='Bank' else return end
+ local x=C_Container.GetContainerItemInfo(bag,slot);if not x or not x.hyperlink or (link and x.hyperlink~=link) then return end
+ local e=api.entry(x.hyperlink,x.stackCount,where,bag..':'..slot)
+ if not e or not e.guid or (guid and e.guid~=guid) then return end
+ return e
+end
+local function vendorSet(loc,guid,link)
+ local e=guid and fromLocation(loc,guid,link)
+ if e and not A.lockPolicy(e) and api.classification(e)=='VENDOR' then return {{name='To Vendor',iconTexture=133784}} end
+end
+local widgetParents=setmetatable({},{__mode='k'})
+local function iconInit(button)
+ local t=button:CreateTexture(nil,'OVERLAY');t:SetTexture('Interface\\AddOns\\ForeverGearKeeper\\Media\\Lock.tga');t:SetSize(12,12);widgetParents[t]=button;return t
+end
+local function iconUpdate(t,details)
+ if not api.db() then return false end
+ local parent=widgetParents[t];if parent then buttonResolvers[parent]=nil end
+ if not details or not details.itemLink then return false end
+ local loc,guid,link=details.itemLocation,details.itemGUID or details.guid,details.itemLink
+ local e=fromLocation(loc,guid,link)
+ -- Aggregate and cached widgets never receive an exact-copy lock or click override.
+ if not e or (details.itemCount and details.itemCount>e.qty) then return false end
+ guid=e.guid
+ if parent then
+  local resolve=function()return fromLocation(loc,guid,link)end;buttonResolvers[parent]=resolve
+  if A.attachLockClick then A.attachLockClick(parent,function()local r=buttonResolvers[parent];return r and r()end) end
+ end
+ t:SetSize(api.db().lockSize or 12,api.db().lockSize or 12)
+ return A.lockPolicy(e)
+end
+function A.baganatorEntry(button) local f=buttonResolvers[button];if f then return f() end end
+local function markerInit(button)local t=button:CreateFontString(nil,'OVERLAY','NumberFontNormal');t.sizeFont=true;return t end
+local function markerUpdate(t,d)
+ if not api.db() or api.db().showMarkers~=true or not d or not d.itemLink then return false end
+ local e=fromLocation(d.itemLocation,d.itemGUID or d.guid,d.itemLink);if not e then return false end
+ local st=api.classification(e);if st=='OTHER' then return false end
+ t:SetText(st=='KEEP' and 'K' or st=='VENDOR' and 'V' or st=='UNUSABLE' and 'X' or st=='SELL?' and 'S?' or '?');t:SetTextColor(st=='KEEP' and .25 or 1,st=='KEEP' and 1 or .75,.4);return true
+end
+local function register()
+ local b=Baganator and Baganator.API;if not b then return end
+ if not installedSet and type(b.RegisterItemSetSource)=='function' then
+  installedSet=pcall(b.RegisterItemSetSource,'Forever Gear Keeper','fgk_vendor',vendorSet,function()return {'To Vendor'}end)
+ end
+ if not installedWidget and type(b.RegisterCornerWidget)=='function' then
+  installedWidget=pcall(b.RegisterCornerWidget,'FGK Small Lock','fgk_small_lock',iconUpdate,iconInit,{corner='bottom_left',priority=1})
+ end
+ if not installedMarkers and type(b.RegisterCornerWidget)=='function' then installedMarkers=pcall(b.RegisterCornerWidget,'FGK Classification','fgk_protection',markerUpdate,markerInit,{corner='top_left',priority=1}) end
+end
+function A.refreshBaganator()
+ register();local b=Baganator and Baganator.API;if b and b.RequestItemButtonsRefresh and (installedSet or installedWidget) then pcall(b.RequestItemButtonsRefresh) end
+end
+local frame=CreateFrame('Frame');frame:RegisterEvent('ADDON_LOADED');frame:RegisterEvent('PLAYER_LOGIN');frame:SetScript('OnEvent',function(_,event,name)if event=='PLAYER_LOGIN' or name=='Baganator' or name=='ForeverGearKeeper' then register() end end)
+A.baganatorTest={vendorSet=vendorSet,iconUpdate=iconUpdate,register=register}
