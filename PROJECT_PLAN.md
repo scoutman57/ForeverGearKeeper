@@ -22,7 +22,13 @@ Checkboxes are evidence-based; completion reports distinguish code/static checks
 
 - [ ] FGK-008 — Test compatibility without Forever Gear Lock installed. (P0-3)
 
-- [ ] FGK-009 — Package and test on the real account. (P0-4)
+- [ ] FGK-049 — Implement reusable GitHub release packaging and automation. (P0-4)
+  - [ ] Build a versioned install-ready ZIP from the TOC and required runtime assets.
+  - [ ] Validate TOC version, file references, Lua syntax and archive layout; test failure paths.
+  - [ ] Add a tag-triggered GitHub Actions workflow that attaches the ZIP and checksum to the corresponding release after validation.
+  - [ ] Document installation, release notes and the explicit owner-controlled publication process.
+
+- [ ] FGK-009 — Package and test on the real account; publish the validated ZIP only after explicit owner approval. (P0-5)
 
 ## v0.4.0 — Gear categories and equipment management
 
@@ -115,7 +121,5 @@ Checkboxes are evidence-based; completion reports distinguish code/static checks
 - [ ] FGK-047 — Complete real-account beta testing. (P7-1)
 
 - [ ] FGK-048 — Resolve release-blocking defects. (P7-1)
-
-- [ ] FGK-049 — Prepare GitHub release packaging. (P7-2)
 
 - [ ] FGK-050 — Prepare CurseForge distribution. (P7-2)

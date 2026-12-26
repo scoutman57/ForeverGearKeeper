@@ -11,7 +11,7 @@ Read this file, PROJECT_PLAN.md, AGENT_PROMPTS.md, ROADMAP.md, CHANGELOG.md, the
 - Preserve SavedVariables, GUID-based assignments, overrides and settings across migration. Distinguish live/cached/unknown inventory internally. Mail scanning is read-only.
 - Keep compatibility with Baganator, Syndicator and Auctionator; no competing AH requests when Auctionator owns the stream. Optional addons must be optional.
 - Do not copy or attribute third-party addon code, including Forever Gear Lock. Independent implementation only. Cite verified game data sources where applicable.
-- Keep v0.3.1 for all P0 corrections; later version groups are provisional. Do not tag, publish or upload releases without explicit approval. Keep development documents/tests out of install ZIPs.
+- Keep v0.3.1 for all P0 corrections; later version groups are provisional. Do not tag, publish or upload releases without explicit approval. Every published GitHub release must include an install-ready versioned ZIP asset (not merely GitHub source archives), with one ForeverGearKeeper/ root, validated TOC and runtime files, checksum and release notes. Keep development documents/tests, Git metadata, and SavedVariables out of install ZIPs. Tag-triggered publishing is permitted only for an explicitly owner-authorized version tag; never move existing tags or replace assets without approval.
 - Do not commit real SavedVariables, account data, credentials or machine-specific absolute paths. Use synthetic fixtures. Never claim an in-game test was run when it was not.
 
 ## Completion protocol
