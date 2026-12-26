@@ -6,11 +6,13 @@ Checkboxes are evidence-based; completion reports distinguish code/static checks
 
 ## v0.3.1 — Corrections and stabilization
 
-- [ ] FGK-001 — Remove the Cached: tooltip line. (P0-1)
+- [x] FGK-001 — Remove the Cached: tooltip line. (P0-1)
 
-- [ ] FGK-002 — Remove the FGK policy: tooltip line. (P0-1)
+- [x] FGK-002 — Remove the FGK policy: tooltip line. (P0-1)
 
-- [ ] FGK-003 — Rename Preview mode to Advisory, preserving existing settings. (P0-1)
+- [x] FGK-003 — Rename Preview mode to Advisory, preserving existing settings. (P0-1)
+
+P0-1 is verified by source review and mocked regression tests. Owner live verification is pending. See [P0-1 completion report](development/reports/P0-1-completion-report.md).
 
 - [ ] FGK-004 — Verify Locked: Yes/No, colors and lock ownership. (P0-2)
 
@@ -23,12 +25,12 @@ Checkboxes are evidence-based; completion reports distinguish code/static checks
 - [ ] FGK-008 — Test compatibility without Forever Gear Lock installed. (P0-3)
 
 - [ ] FGK-049 — Implement reusable GitHub release packaging and automation. (P0-4)
-  - [ ] Build a versioned install-ready ZIP from the TOC and required runtime assets.
-  - [ ] Validate TOC version, file references, Lua syntax and archive layout; test failure paths.
-  - [ ] Add a tag-triggered GitHub Actions workflow that attaches the ZIP and checksum to the corresponding release after validation.
+  - [ ] Build `ForeverGearKeeper-v0.3.1.zip` from the TOC and required runtime assets and provide an identical `ForeverGearKeeper.zip` for the permanent latest-release download.
+  - [ ] Validate TOC version, file references, Lua syntax, archive layout and identical contents. Test failure paths.
+  - [ ] Add a tag-triggered GitHub Actions workflow that attaches both ZIPs and their SHA-256 checksums to the corresponding release after validation.
   - [ ] Document installation, release notes and the explicit owner-controlled publication process.
 
-- [ ] FGK-009 — Package and test on the real account; publish the validated ZIP only after explicit owner approval. (P0-5)
+- [ ] FGK-009 — Package and test on the real account. Publish both validated ZIPs only after explicit owner approval. (P0-5)
 
 ## v0.4.0 — Gear categories and equipment management
 
