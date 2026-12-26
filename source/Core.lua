@@ -13,6 +13,7 @@ local mode,selection,query="Inventory","Bear",""
 local categoryFilter
 local ahJob, ahStatus, startAHJob, receiveBrowse, cancelAHJob
 local ahSerial=0
+local auctionatorSeen=false
 local function key(s) return (s or ""):lower():gsub("^%s+", ""):gsub("%s+$", "") end
 local function nameFromLink(s) return s and s:match("%[([^%]]+)%]") end
 local function itemID(s) return s and tonumber(s:match("item:(%d+)")) end
@@ -454,11 +455,18 @@ local function estimate(k,n)
 end
 -- Auctionator owns the shared AH request stream when loaded. Never send a
 -- competing browse or replicate request, including queued continuations.
+local function queryAuctionatorLoaded(check)
+ if type(check)~="function" then return end
+ local ok,loaded=pcall(check,"Auctionator")
+ if not ok then return end
+ if loaded==true or loaded==1 then return true end
+ if loaded==false or loaded==0 then return false end
+end
 local function auctionatorLoaded()
- if type(Auctionator)=="table" then return true end
- local fn=(C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
- if fn then local ok,loaded=pcall(fn,"Auctionator");return ok and loaded and true or false end
- return false
+ if auctionatorSeen or type(Auctionator)=="table" then return true end
+ local loaded=queryAuctionatorLoaded(C_AddOns and C_AddOns.IsAddOnLoaded)
+ if loaded~=nil then return loaded end
+ return queryAuctionatorLoaded(IsAddOnLoaded)
 end
 local function nativeBuyVisible()
  local frame=AuctionHouseFrame
@@ -468,7 +476,7 @@ local function nativeBuyVisible()
  return frame:IsShown() and buy:IsShown()
 end
 local function directSearchAllowed()
- return ahOpen and not auctionatorLoaded() and nativeBuyVisible()
+ return ahOpen and auctionatorLoaded()==false and nativeBuyVisible()
 end
 local function browseSorts()
  local e=Enum and Enum.AuctionHouseSortOrder
@@ -477,7 +485,7 @@ local function browseSorts()
 end
 local function searchAH(name)
  if not ahOpen then say("Open the Auction House first; search for "..name);return end
- if not directSearchAllowed() then say("Open Blizzard Buy and search manually. FGK live searches are disabled while Auctionator is loaded.");return end
+ if not directSearchAllowed() then say("Search manually in Blizzard Buy. FGK live searches require Auctionator to be confirmed inactive.");return end
  if waiting or scanning or ahJob then say("FGK scan active; use Stop AH first.");return end
  if not C_AuctionHouse or not C_AuctionHouse.SendBrowseQuery then say("Use Blizzard's search box for "..name);return end
  if C_AuctionHouse.IsThrottledMessageSystemReady and not C_AuctionHouse.IsThrottledMessageSystemReady() then say("AH is throttled; try again later.");return end
@@ -591,7 +599,7 @@ end
 local function nextLater(j) C_Timer.After(1.1,function() if ahJob==j then advance(j) end end) end
 advance=function(j)
  if ahJob~=j then return end
- if not directSearchAllowed() then jobFinish(j,"Stopped: AH closed, Buy tab left, or Auctionator loaded");return end
+ if not directSearchAllowed() then jobFinish(j,"Stopped: FGK searches require Blizzard Buy and confirmation that Auctionator is inactive");return end
  if j.index>#j.rows then jobFinish(j);return end
  local ah=C_AuctionHouse
  if ah.IsThrottledMessageSystemReady and not ah.IsThrottledMessageSystemReady() then
@@ -611,16 +619,17 @@ advance=function(j)
 end
 -- Read Auctionator's saved prices only. No API call here starts a search.
 local function readAuctionatorPrices(rows)
- local api=Auctionator and Auctionator.API and Auctionator.API.v1
+ local exports=type(Auctionator)=="table" and Auctionator.API
+ local api=type(exports)=="table" and exports.v1
  local priced=0
- if api then
+ if type(api)=="table" then
   for _,r in ipairs(rows) do
    local ik=db.ahKeys[r.k];local n,link=C_Item.GetItemInfo(r.name)
    if n and key(n)~=r.k then link=nil end
    local id=ik and ik.itemID or itemID(link)
    local ok,p
-   if link and api.GetAuctionPriceByItemLink then ok,p=pcall(api.GetAuctionPriceByItemLink,"ForeverGearKeeper",link)
-   elseif id and api.GetAuctionPriceByItemID then ok,p=pcall(api.GetAuctionPriceByItemID,"ForeverGearKeeper",id) end
+   if link and type(api.GetAuctionPriceByItemLink)=="function" then ok,p=pcall(api.GetAuctionPriceByItemLink,"ForeverGearKeeper",link)
+   elseif id and type(api.GetAuctionPriceByItemID)=="function" then ok,p=pcall(api.GetAuctionPriceByItemID,"ForeverGearKeeper",id) end
    if ok and type(p)=="number" and p>0 then
     db.market[r.k]={min=p,qty=0,tiers={},browseOnly=true,auctionatorCache=true,at=time()};priced=priced+1
    end
@@ -647,8 +656,11 @@ startAHJob=function(favorites,rows)
  if not ahOpen then say("Open the Auction House first.");return end
  if ahJob or waiting or scanning then say("AH task already active; click Stop AH first.");return end
  rows=rows or favoriteRows()
- if auctionatorLoaded() then
-  if favorites then addCachedFavorites(rows) else readAuctionatorPrices(rows) end
+ local loaded=auctionatorLoaded()
+ if loaded~=false then
+  if favorites then addCachedFavorites(rows)
+  elseif loaded then readAuctionatorPrices(rows)
+  else say("Auctionator load state unavailable. Use Blizzard Buy manually.") end
   return
  end
  if not directSearchAllowed() then say("Open Blizzard Buy before starting FGK searches.");return end
@@ -664,7 +676,7 @@ receiveBrowse=function(event)
  -- Auctionator's Selling/Shopping requests are not FGK responses. Never
  -- consume, paginate, or continue a scan outside Blizzard Buy.
  if not nativeBuyVisible() then cancelAHJob("Stopped: left Blizzard Buy");return end
- if auctionatorLoaded() and ahJob then cancelAHJob("Stopped: Auctionator loaded") end
+ if auctionatorLoaded()~=false and ahJob then cancelAHJob("Stopped: Auctionator loaded or load state unavailable") end
  db.ahResponseAt=time()
  local found=observeBrowse();local j=ahJob
  if not j or not j.current or not directSearchAllowed() then if refresh then refresh() end;return end
@@ -791,7 +803,7 @@ local function buildRows(forExport)
 end
 local function legacyFullScan()
  if not ahOpen then say("Open the Auction House first.");return end
- if not directSearchAllowed() then say("Full scan disabled while Auctionator is loaded or outside Blizzard Buy.");return end
+ if not directSearchAllowed() then say("Full scan requires Blizzard Buy and confirmation that Auctionator is inactive.");return end
  if waiting or scanning or ahJob then say("Scan already in progress.");return end
  if not C_AuctionHouse or not C_AuctionHouse.ReplicateItems then say("Full scan API unavailable.");return end
  if C_AuctionHouse.IsThrottledMessageSystemReady and not C_AuctionHouse.IsThrottledMessageSystemReady() then say("AH is throttled; try again later.");return end
@@ -805,7 +817,7 @@ local function collectMarket()
  local total=C_AuctionHouse.GetNumReplicateItems();if not total or total==0 then scanning=false;say("No auction rows returned; old prices retained.");return end
  local book,i,unresolved={},0,0
  local function batch()
-  if not directSearchAllowed() then scanning=false;say("AH scan stopped; left Buy or Auctionator loaded.");return end
+  if not directSearchAllowed() then scanning=false;say("AH scan stopped. Use Blizzard Buy with Auctionator confirmed inactive.");return end
   local stop=math.min(i+400,total)
   while i<stop do
    local n,_,qty,_,_,_,_,_,_,buy,_,_,_,owner,_,_,id=C_AuctionHouse.GetReplicateItemInfo(i)
@@ -908,6 +920,8 @@ f:SetScript("OnEvent",function(_,event,arg)
   for _,k in ipairs({"keep","custom","extra","qty","bank","market","seen","looted","vendorApproved","ahKeys","mail","mailHistory"}) do db[k]=db[k] or {} end
   db.startedAt=db.startedAt or time();db.guardEnabled=db.guardEnabled~=false;db.reviewLock=db.reviewLock==true;if A.sets then A.sets.init(db) end;makeUI();SLASH_FOREVERGEARKEEPER1="/fgk";SlashCmdList.FOREVERGEARKEEPER=function(s) if s=="" then scan();ui:SetShown(not ui:IsShown());refresh() else command(s) end end
  elseif not db then return
+ elseif event=="ADDON_LOADED" and arg=="Auctionator" then
+  auctionatorSeen=true;waiting=false;cancelAHJob("Stopped: Auctionator loaded")
  elseif event=="MAIL_SHOW" then mailOpen=true;mailReady=false
  elseif event=="MAIL_INBOX_UPDATE" then if mailOpen then mailReady=true;later() end
  elseif event=="MAIL_CLOSED" then mailOpen=false;mailReady=false;later()

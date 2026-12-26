@@ -62,6 +62,7 @@ local function release(g,loc)
  owned[g]=nil
 end
 function A.releaseLocks()
+ if InCombatLockdown and InCombatLockdown() then return end
  local locations={};for _,e in ipairs(api.live()) do if owned[e.guid] then locations[e.guid]=liveLocation(e) end end
  for g in pairs(owned) do release(g,locations[g]) end
 end
@@ -150,7 +151,7 @@ if hooksecurefunc and StaticPopup_Show then
  hooksecurefunc('StaticPopup_Show',function(which)
   if which~='DELETE_ITEM' and which~='DELETE_GOOD_ITEM' then return end
   local d=db();if not d or d.guardEnabled==false or d.lockMode=='preview' or (InCombatLockdown and InCombatLockdown()) then return end
-  local loc=C_Cursor and safe(C_Cursor.GetCursorItem);local guid=loc and safe(C_Item.GetItemGUID,loc)
+  local loc=C_Cursor and safe(C_Cursor.GetCursorItem);local guid=loc and C_Item and safe(C_Item.GetItemGUID,loc)
   if not guid then return end
   for _,e in ipairs(api.live()) do if e.guid==guid and A.lockPolicy(e) then
    if StaticPopup_Hide then pcall(StaticPopup_Hide,which) end;if ClearCursor then pcall(ClearCursor) end

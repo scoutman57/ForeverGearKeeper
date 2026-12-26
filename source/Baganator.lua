@@ -14,7 +14,9 @@ local function fromLocation(loc,guid,link)
 end
 local function vendorSet(loc,guid,link)
  local e=guid and fromLocation(loc,guid,link)
- if e and not A.lockPolicy(e) and api.classification(e)=='VENDOR' then return {{name='To Vendor',iconTexture=133784}} end
+ if e and api.classification(e)=='VENDOR' and not A.lockPolicy(e) and A.lockStatus(e)==false then
+  return {{name='To Vendor',iconTexture=133784}}
+ end
 end
 local widgetParents=setmetatable({},{__mode='k'})
 local function iconInit(button)
@@ -44,8 +46,12 @@ local function markerUpdate(t,d)
  local st=api.classification(e);if st=='OTHER' then return false end
  t:SetText(st=='KEEP' and 'K' or st=='VENDOR' and 'V' or st=='UNUSABLE' and 'X' or st=='SELL?' and 'S?' or '?');t:SetTextColor(st=='KEEP' and .25 or 1,st=='KEEP' and 1 or .75,.4);return true
 end
+local function getAPI()
+ local b=type(Baganator)=='table' and Baganator.API
+ if type(b)=='table' then return b end
+end
 local function register()
- local b=Baganator and Baganator.API;if not b then return end
+ local b=getAPI();if not b then return end
  if not installedSet and type(b.RegisterItemSetSource)=='function' then
   installedSet=pcall(b.RegisterItemSetSource,'Forever Gear Keeper','fgk_vendor',vendorSet,function()return {'To Vendor'}end)
  end
@@ -55,7 +61,7 @@ local function register()
  if not installedMarkers and type(b.RegisterCornerWidget)=='function' then installedMarkers=pcall(b.RegisterCornerWidget,'FGK Classification','fgk_protection',markerUpdate,markerInit,{corner='top_left',priority=1}) end
 end
 function A.refreshBaganator()
- register();local b=Baganator and Baganator.API;if b and b.RequestItemButtonsRefresh and (installedSet or installedWidget) then pcall(b.RequestItemButtonsRefresh) end
+ register();local b=getAPI();if b and type(b.RequestItemButtonsRefresh)=='function' and (installedSet or installedWidget) then pcall(b.RequestItemButtonsRefresh) end
 end
 local frame=CreateFrame('Frame');frame:RegisterEvent('ADDON_LOADED');frame:RegisterEvent('PLAYER_LOGIN');frame:SetScript('OnEvent',function(_,event,name)if event=='PLAYER_LOGIN' or name=='Baganator' or name=='ForeverGearKeeper' then register() end end)
 A.baganatorTest={vendorSet=vendorSet,iconUpdate=iconUpdate,register=register}
