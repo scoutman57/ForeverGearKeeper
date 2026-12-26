@@ -8,7 +8,7 @@ Target: v0.9.0 (do not bump version merely for this task). Prerequisite: P6-1. R
 - FGK-046: Complete documentation and installation instructions.
 
 ## Scope and acceptance criteria
-Add repeatable Lua syntax and mocked regression tests for supported runtime, optional addons and failure handling. Document installation, commands, modes, limitations, testing and recovery. No claims of live test success without owner evidence.
+Add repeatable Lua syntax checks for `source/` and mocked regression tests under `development/tests/` for the supported runtime, optional addons and failure handling. Document installation from a release ZIP or from `source/` in a repository checkout, commands, modes, limitations, testing and recovery. No claims of live test success without owner evidence.
 
 ## Verification and completion
 Follow AGENTS.md. Inspect current implementations first; avoid reimplementing working features. Provide reproducible evidence for each assigned checklist item, including unchanged behavior and failure paths. For any client-only behavior, provide exact manual test steps, expected result and mark pending owner verification. If API/data is not verified, document the limitation rather than inventing behavior. Run available syntax and regression checks, inspect `git diff --check`, and record results. No unrelated changes, no publication or live destructive tests.

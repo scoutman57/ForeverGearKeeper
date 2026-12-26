@@ -1,10 +1,12 @@
 # ForeverGearKeeper — Project plan
 
-Baseline: repository TOC v0.3.1. All 50 approved items are open for verification, not necessarily unimplemented. Existing Lua features should be retained, not rewritten without evidence. Later release numbers are proposed.
+The baseline is v0.3.1 in `source/ForeverGearKeeper.toc`. The plan tracks 50 numbered addon items and the P0-0 repository organization task. Existing Lua features should be retained, not rewritten without evidence. Later release numbers are proposed.
 
 Checkboxes are evidence-based; completion reports distinguish code/static checks from owner live testing. Milestone dependencies and prompts are indexed in AGENT_PROMPTS.md.
 
 ## v0.3.1 — Corrections and stabilization
+
+- [ ] P0-0 — Project Organization. Move the addon runtime into `source/`, update repository references, and reserve `scripts/`, `.github/workflows/` and Git-ignored `dist/` for release tooling and outputs.
 
 - [x] FGK-001 — Remove the Cached: tooltip line. (P0-1)
 
@@ -25,7 +27,7 @@ P0-1 is verified by source review and mocked regression tests. Owner live verifi
 - [ ] FGK-008 — Test compatibility without Forever Gear Lock installed. (P0-3)
 
 - [ ] FGK-049 — Implement reusable GitHub release packaging and automation. (P0-4)
-  - [ ] Build `ForeverGearKeeper-v0.3.1.zip` from the TOC and required runtime assets and provide an identical `ForeverGearKeeper.zip` for the permanent latest-release download.
+  - [ ] Build `dist/ForeverGearKeeper-v0.3.1.zip` and an identical `dist/ForeverGearKeeper.zip` for the permanent latest-release download. Place the validated TOC and required runtime files from `source/` directly inside a single `ForeverGearKeeper/` archive root.
   - [ ] Validate TOC version, file references, Lua syntax, archive layout and identical contents. Test failure paths.
   - [ ] Add a tag-triggered GitHub Actions workflow that attaches both ZIPs and their SHA-256 checksums to the corresponding release after validation.
   - [ ] Document installation, release notes and the explicit owner-controlled publication process.

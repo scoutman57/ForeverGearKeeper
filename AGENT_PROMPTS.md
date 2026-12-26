@@ -1,11 +1,12 @@
 # Codex milestone index
-Assign one milestone at a time. Read AGENTS.md and the relevant prompt. Dependencies must be reviewed before execution; owner live checks are not implied by a code commit. P0 remains v0.3.1.
+Assign one milestone at a time. Read AGENTS.md and the relevant prompt. The addon runtime is in `source/`, and the version comes from `source/ForeverGearKeeper.toc`. Dependencies must be reviewed before execution; owner live checks are not implied by a code commit. P0 remains v0.3.1.
 | Milestone | Target | Tasks | Prompt | Report | Dependency |
 |---|---|---|---|---|---|
+| P0-0 | v0.3.1 | Project Organization | [Prompt](development/prompts/P0-0-project-organization.md) | `development/reports/P0-0-completion-report.md` | None |
 | P0-1 | v0.3.1 | FGK-001–003 | [Prompt](development/prompts/P0-1-tooltip-advisory.md) | `development/reports/P0-1-completion-report.md` | None |
-| P0-2 | v0.3.1 | FGK-004–007 | [Prompt](development/prompts/P0-2-lock-review-ui.md) | `development/reports/P0-2-completion-report.md` | P0-1 |
+| P0-2 | v0.3.1 | FGK-004–007 | [Prompt](development/prompts/P0-2-lock-review-ui.md) | `development/reports/P0-2-completion-report.md` | P0-0, P0-1 |
 | P0-3 | v0.3.1 | FGK-008 | [Prompt](development/prompts/P0-3-compatibility-regression.md) | `development/reports/P0-3-completion-report.md` | P0-2 |
-| P0-4 | v0.3.1 | FGK-049 | [Prompt](development/prompts/P0-4-release-packaging.md) | `development/reports/P0-4-completion-report.md` | P0-3 |
+| P0-4 | v0.3.1 | FGK-049 | [Prompt](development/prompts/P0-4-release-packaging.md) | `development/reports/P0-4-completion-report.md` | P0-0, P0-3 |
 | P0-5 | v0.3.1 | FGK-009 | [Prompt](development/prompts/P0-5-package-live-test.md) | `development/reports/P0-5-completion-report.md` | P0-4 |
 | P1-1 | v0.4.0 | FGK-010–011 | [Prompt](development/prompts/P1-1-categories.md) | `development/reports/P1-1-completion-report.md` | P0-5 |
 | P1-2 | v0.4.0 | FGK-012–013 | [Prompt](development/prompts/P1-2-equipment-manager.md) | `development/reports/P1-2-completion-report.md` | P1-1 |

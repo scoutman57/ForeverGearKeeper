@@ -4,8 +4,10 @@ Interface 16001 / WoW Forever 1.60.1
 INSTALL AND BACKUP
 1. Exit WoW completely. Back up the current ForeverGearKeeper addon directory
    and the character's WTF/.../SavedVariables/ForeverGearKeeper.lua (+ .bak).
-2. Replace only Interface/AddOns/ForeverGearKeeper with this folder.
-   Keep WTF unchanged. The existing character DB is extended, not reset.
+2. Install the test ZIP's ForeverGearKeeper/ folder, or copy the contents of
+   source/ from a checkout into a fresh Interface/AddOns/ForeverGearKeeper/.
+   Confirm ForeverGearKeeper.toc is directly inside that directory. Keep WTF
+   unchanged. The existing character DB is extended, not reset.
 3. Log in on Saphrag. Open bank and mailbox, then /fgk scan.
    /fgk lockstatus confirms the mode. New settings default to ADVISORY (existing modes are preserved):
    no native locks, no Alt-click interception, no old merchant-click guard.

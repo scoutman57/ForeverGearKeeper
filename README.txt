@@ -9,7 +9,9 @@ INSTALL
 Exit WoW or /reload after installing. Extract the ForeverGearKeeper folder into:
   World of Warcraft/_forever_/Interface/AddOns/
 Use the actual Forever installation's Interface/AddOns directory if its name differs.
-The .toc must be directly inside ForeverGearKeeper, not a second nested folder.
+For a manual install from a repository checkout, copy the contents of source/
+into Interface/AddOns/ForeverGearKeeper/. The installed folder must contain
+ForeverGearKeeper.toc, the Lua files and Media/ directly.
 Enable Forever Gear Keeper on the character selection AddOns screen.
 
 FIRST RUN (Saphrag, level 60 Alliance, Leatherworking/Skinning)

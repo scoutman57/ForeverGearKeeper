@@ -83,8 +83,9 @@ local function setup(saved)
    if f.events[eventName] then f.scripts.OnEvent(f, eventName, ...) end
   end
  end
- for line in io.lines('ForeverGearKeeper.toc') do
-  if line:match('%.lua$') then assert(loadfile(line, 't', env))('ForeverGearKeeper', addon) end
+ local source = 'source/'
+ for line in io.lines(source .. 'ForeverGearKeeper.toc') do
+  if line:match('%.lua$') then assert(loadfile(source .. line, 't', env))('ForeverGearKeeper', addon) end
  end
  event('ADDON_LOADED', 'ForeverGearKeeper')
  event('PLAYER_LOGIN')
