@@ -6,7 +6,7 @@ Checkboxes are evidence-based; completion reports distinguish code/static checks
 
 ## v0.3.1 — Corrections and stabilization
 
-- [ ] P0-0 — Project Organization. Move the addon runtime into `source/`, update repository references, and reserve `scripts/`, `.github/workflows/` and Git-ignored `dist/` for release tooling and outputs.
+- [x] P0-0 — Project Organization. Move the addon runtime into `source/`, update repository references, and reserve `scripts/`, `.github/workflows/` and Git-ignored `dist/` for release tooling and outputs. See the [P0-0 completion report](development/reports/P0-0-completion-report.md).
 
 - [x] FGK-001 — Remove the Cached: tooltip line. (P0-1)
 

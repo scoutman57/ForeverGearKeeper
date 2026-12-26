@@ -1,5 +1,7 @@
 # P0-1 — Completion report
 
+This report records the layout used for P0-1. P0-0 later moved the runtime files into `source/`. See the [P0-0 completion report](P0-0-completion-report.md) for current verification commands.
+
 - Date: 2026-12-26
 - Target version: 0.3.1
 - Branch / starting HEAD: `main` / `7f2baea88efcb6edec38ad2d102e2c0e7e80cbc3`
