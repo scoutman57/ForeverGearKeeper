@@ -40,7 +40,7 @@ P0-4 passed local and GitHub branch validation. The publishing path was tested w
 
 - [ ] FGK-009 — Package and test on the real account. Publish both validated ZIPs only after explicit owner approval. (P0-5)
 
-P0-5 live-test preparation is complete. Both local archives are validated, and the owner test matrix, installation and rollback steps are in the [P0-5 report](development/reports/P0-5-completion-report.md). Owner live verification, acceptance and publication remain pending.
+P0-5 local archives have been rebuilt and validated with the owner-requested automatic protection and per-copy Unlock. The owner test matrix, installation and rollback steps are in the [P0-5 report](development/reports/P0-5-completion-report.md). Owner live verification, acceptance and publication remain pending.
 
 ## v0.4.0 — Gear categories and equipment management
 
