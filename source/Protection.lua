@@ -96,8 +96,57 @@ local function tooltipEntry(owner,link,guid)
  -- Identical copies can share a link when a pooled button changes slots.
  if e and e.link==link and (not guid or e.guid==guid) then return e end
 end
--- Inline texture lines follow the tooltip's own layout and clear with its text.
-local divider="|TInterface\\Buttons\\WHITE8X8:1:180:0:0:8:8:0:8:0:8:120:98:63|t"
+local compactDivider="|TInterface\\Buttons\\WHITE8X8:1:180:0:0:8:8:0:8:0:8:120:98:63|t"
+local tooltipDividers=setmetatable({}, {__mode="k"})
+local function resizeDividers(tip,width)
+ if type(width)~="number" or width<=0 then return end
+ local left=safe(tip.GetLeft,tip)
+ for _,rule in pairs(tooltipDividers[tip] or {}) do
+  if rule.line then
+   local lineLeft=safe(rule.line.GetLeft,rule.line)
+   local inset=left and lineLeft and math.max(0,lineLeft-left) or 10
+   rule.texture:SetWidth(math.max(1,width-inset-10))
+  end
+ end
+end
+local function clearDividers(tip)
+ for _,rule in pairs(tooltipDividers[tip] or {}) do
+  rule.line=nil;rule.texture:Hide()
+ end
+end
+local function addDivider(tip,index)
+ local rules=tooltipDividers[tip]
+ if rules==nil then
+  rules=false
+  if tip.HookScript and tip.CreateTexture and tip.NumLines and tip.GetWidth then
+   if pcall(tip.HookScript,tip,"OnTooltipCleared",clearDividers)
+    and pcall(tip.HookScript,tip,"OnSizeChanged",resizeDividers) then
+    rules={}
+   end
+  end
+  tooltipDividers[tip]=rules
+ end
+ if not rules then tip:AddLine(compactDivider);return end
+ tip:AddLine(" ")
+ local number=tip:NumLines()
+ local line=safe(tip.GetLeftLine,tip,number)
+ local name=safe(tip.GetName,tip)
+ line=line or (name and _G[name.."TextLeft"..number])
+ if not line then return end
+ local rule=rules[index]
+ if not rule then
+  local texture=tip:CreateTexture(nil,"OVERLAY")
+  texture:SetColorTexture(.47,.38,.25,1)
+  texture:SetHeight(1)
+  rule={texture=texture};rules[index]=rule
+ end
+ -- Keep the row's height independent of its texture so the rule cannot widen the tooltip.
+ rule.line=line
+ rule.texture:ClearAllPoints()
+ rule.texture:SetPoint("LEFT",line,"LEFT")
+ resizeDividers(tip,tip:GetWidth())
+ rule.texture:Show()
+end
 local function tooltip(tip,data)
  local db=api.db();if not db or not tip or not tip.AddLine then return end
  local link=data and data.hyperlink
@@ -110,7 +159,7 @@ local function tooltip(tip,data)
  if not e and guid then for _,x in ipairs(api.live()) do if x.guid==guid and x.link==link then e=x;break end end end
  e=e or api.entry(link,1,"Tooltip",0);if not e then return end
  local state,reason=api.recommendation(e);local c=states[state] or states.OTHER
- tip:AddLine(divider)
+ addDivider(tip,1)
  tip:AddLine("Forever Gear Keeper",.9,.76,.44)
  for _,r in ipairs(api.ranks(e)) do tip:AddLine("Pre-Raid BiS: #"..r.rank.." "..r.role.." - "..r.slot.." (FGK list)",.45,1,.55,true) end
  if api.ownedRanks and state~="OTHER" then local parts={};for _,r in ipairs(api.ownedRanks(e)) do parts[#parts+1]=r.role.." #"..r.rank end;if #parts>0 then tip:AddLine("Owned estimate: "..table.concat(parts,", "),.65,.75,.85,true) end end
@@ -145,7 +194,7 @@ local function tooltip(tip,data)
  elseif not loot and not seen and not mh and bags+bank+equip+mail==0 and e.where~="Bag" and e.where~="Bank" and e.where~="Equipped" and e.where~="Mail" then
   tip:AddLine("Never looted",.8,.8,.65,true)
  end
- tip:AddLine(divider)
+ addDivider(tip,2)
 end
 if TooltipDataProcessor and Enum and Enum.TooltipDataType and Enum.TooltipDataType.Item then
  TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item,function(tip,data)if tip==GameTooltip or tip==ItemRefTooltip then pcall(tooltip,tip,data) end end)

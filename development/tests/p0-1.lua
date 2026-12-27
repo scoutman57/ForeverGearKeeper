@@ -206,6 +206,53 @@ local function tooltip(label, data, expected, owner, getItem, handler)
  end)
 end
 
+test('tooltip dividers follow the content width and clear when the tooltip is reused', function()
+ local lines,hooks,textures={},{},{}
+ local tip={
+  AddLine=function(_,text)
+   local line={text=text,GetLeft=function() return 112 end}
+   lines[#lines+1]=line
+   env['FGKMockTooltipTextLeft'..#lines]=line
+  end,
+  GetName=function() return 'FGKMockTooltip' end,
+  GetLeft=function() return 100 end,
+  GetWidth=function() return 320 end,
+  NumLines=function() return #lines end,
+  HookScript=function(_,event,fn) hooks[event]=fn end,
+  CreateTexture=function()
+   local texture={
+    SetColorTexture=function() end,
+    SetHeight=function(self,h) self.height=h end,
+    SetWidth=function(self,w) self.width=w end,
+    ClearAllPoints=function() end,
+    SetPoint=function(self,_,line) self.line=line end,
+    Show=function(self) self.visible=true end,
+    Hide=function(self) self.visible=false end,
+   }
+   textures[#textures+1]=texture
+   return texture
+  end,
+ }
+ tip:AddLine('Earlier tooltip line')
+ addon.protectionTest.tooltip(tip,{hyperlink=link})
+ assert(#textures==2 and lines[3].text=='Forever Gear Keeper')
+ assert(textures[1].line==lines[2] and textures[2].line==lines[#lines])
+ tip:AddLine('Later tooltip line')
+ for _,texture in ipairs(textures) do
+  assert(texture.visible and texture.height==1 and texture.width==298)
+ end
+ hooks.OnSizeChanged(tip,480)
+ for _,texture in ipairs(textures) do assert(texture.width==458) end
+ hooks.OnTooltipCleared(tip)
+ for _,texture in ipairs(textures) do assert(not texture.visible) end
+ addon.protectionTest.tooltip(tip,{})
+ for _,texture in ipairs(textures) do assert(not texture.visible) end
+ function tip:GetLeftLine(number) return lines[number] end
+ lines={}
+ addon.protectionTest.tooltip(tip,{hyperlink=link})
+ assert(#textures==2 and textures[1].visible and textures[1].line==lines[1])
+end)
+
 test('open bank and mail refresh cached snapshots', function()
  assert(legacy.bankAt == now and legacy.mailAt == now and addon.inventoryAPI.mailOpen())
  local bag, bank, equipped, mail = addon.inventoryAPI.counts(name:lower())
