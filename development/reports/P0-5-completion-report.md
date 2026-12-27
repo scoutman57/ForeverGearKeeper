@@ -89,6 +89,8 @@ The owner reported that changing FGK's lock size did not resize the lingering ic
 
 The owner identified the other addon as ItemLockForever and observed its own lock/unlock chat feedback and top-right padlock. The lingering small padlock is distinct from that observed ItemLockForever indicator. Its source remains open.
 
+The owner clarified that the client was reloaded when toggling addons and that the lingering padlock stayed. The earlier run with both FGK and the other item-lock addon disabled therefore demonstrates that the visible icon can persist without FGK loaded. The specific source remains unverified.
+
 ### Owner observations on the previous ZIP
 
 The owner confirmed that the Impervious Giant screenshot was taken after installing the P0-5 ZIP. The FGK section shows `Recommendation: KEEP`, recommended sets, `Locked: No`, `Status: Needs Review`, `FGK owned: 1 (Bag 0 | Bank 1 | Mail 0)` and a `First seen` timestamp. The `Cached:` and `FGK policy:` lines are absent. This verifies those tooltip details on the installed test build. The FGK-alone configuration and broader inventory checks remain pending.
