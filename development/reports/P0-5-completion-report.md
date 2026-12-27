@@ -83,6 +83,8 @@ Follow-up test commit `3f7d4cb336740c14ffbd17cc173ab866a51470ea` adds same-slot 
 
 The owner reported that changing FGK's lock size did not resize the lingering icon and recalled Alt-clicking the knife while the other gear-lock addon was enabled. The prior Alt-click is a possible origin for the marker. Its source remains unverified. FGK's live `Locked: No` result still applies to the native lock state observed in the tooltip.
 
+The owner identified the other addon as ItemLockForever and observed its own lock/unlock chat feedback and top-right padlock. The lingering small padlock is distinct from that observed ItemLockForever indicator. Its source remains open.
+
 ### Owner observations on the previous ZIP
 
 The owner confirmed that the Impervious Giant screenshot was taken after installing the P0-5 ZIP. The FGK section shows `Recommendation: KEEP`, recommended sets, `Locked: No`, `Status: Needs Review`, `FGK owned: 1 (Bag 0 | Bank 1 | Mail 0)` and a `First seen` timestamp. The `Cached:` and `FGK policy:` lines are absent. This verifies those tooltip details on the installed test build. The FGK-alone configuration and broader inventory checks remain pending.
