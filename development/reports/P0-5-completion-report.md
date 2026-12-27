@@ -71,6 +71,10 @@ Record the client build, package digest, enabled addons and versions, and visibl
 | Auctionator inactive | In visible Blizzard Buy, issue one explicit `/fgk search <item>` and confirm the request feedback where supported. Leave Buy or stop the job using `/fgk ahstop` if testing a queued scan. FGK should stop queued searches. | Pending |
 | Auctionator active, then all supported optional addons active | Try FGK search, Scan AH and full scan in Blizzard Buy. Expect guidance or cached prices, with no competing browse, pagination or replication. Use Auctionator's manual search to confirm it still works. Check known and missing price results and an unresolved favorite. If testing an explicit known-key favorite, restore its prior state. Recheck FGK's lock display, AH Alt-click behavior and inventory. | Pending |
 
+### Owner observation on the updated ZIP
+
+The owner reports that the lock icon is missing after deploying the updated package. The lock state in the FGK tooltip, the output of `/fgk lockstatus`, and the bag view for that observation are pending. These distinguish a lock that was not applied from a padlock that was not drawn.
+
 ### Owner observations on the previous ZIP
 
 The owner confirmed that the Impervious Giant screenshot was taken after installing the P0-5 ZIP. The FGK section shows `Recommendation: KEEP`, recommended sets, `Locked: No`, `Status: Needs Review`, `FGK owned: 1 (Bag 0 | Bank 1 | Mail 0)` and a `First seen` timestamp. The `Cached:` and `FGK policy:` lines are absent. This verifies those tooltip details on the installed test build. The FGK-alone configuration and broader inventory checks remain pending.
