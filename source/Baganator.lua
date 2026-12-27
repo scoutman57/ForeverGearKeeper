@@ -61,7 +61,29 @@ local function register()
  if not installedMarkers and type(b.RegisterCornerWidget)=='function' then installedMarkers=pcall(b.RegisterCornerWidget,'FGK Classification','fgk_protection',markerUpdate,markerInit,{corner='top_left',priority=1}) end
 end
 function A.refreshBaganator()
- register();local b=getAPI();if b and type(b.RequestItemButtonsRefresh)=='function' and (installedSet or installedWidget) then pcall(b.RequestItemButtonsRefresh) end
+ register()
+ local b=getAPI()
+ if not b or type(b.RequestItemButtonsRefresh)~='function' or not (installedSet or installedWidget) then return end
+ local constants=Baganator.Constants
+ local reasons=type(constants)=='table' and constants.RefreshReason
+ local itemWidgets=type(reasons)=='table' and reasons.ItemWidgets
+ if itemWidgets~=nil and itemWidgets~=false then
+  pcall(b.RequestItemButtonsRefresh,{itemWidgets})
+ else
+  pcall(b.RequestItemButtonsRefresh)
+ end
+end
+function A.baganatorLockStatus()
+ if type(Baganator)~='table' then return end
+ local b=getAPI()
+ if not b or type(b.RegisterCornerWidget)~='function' then return 'Baganator lock widget API unavailable.' end
+ if not installedWidget then return 'FGK Small Lock could not register with Baganator.' end
+ if type(b.IsCornerWidgetActive)=='function' then
+  local ok,active=pcall(b.IsCornerWidgetActive,'fgk_small_lock')
+  if ok and active==true then return 'FGK Small Lock is active in Baganator.' end
+  if ok and active==false then return 'FGK Small Lock is not active in Baganator. Check the bottom-left icon corner in Baganator settings.' end
+ end
+ return 'FGK Small Lock registered with Baganator. Visibility is unverified.'
 end
 local frame=CreateFrame('Frame');frame:RegisterEvent('ADDON_LOADED');frame:RegisterEvent('PLAYER_LOGIN');frame:SetScript('OnEvent',function(_,event,name)if event=='PLAYER_LOGIN' or name=='Baganator' or name=='ForeverGearKeeper' then register() end end)
 A.baganatorTest={vendorSet=vendorSet,iconUpdate=iconUpdate,register=register}

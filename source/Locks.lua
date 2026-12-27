@@ -236,7 +236,12 @@ function A.managementCommand(cmd,rest)
    A.refreshProtection()
    api.say('Lock mode: '..modeLabel(rest)..'. Use /fgk guard off to pause FGK locking.')
   end
- elseif cmd=='lockstatus' then local n=0;for _ in pairs(owned) do n=n+1 end;api.say((d.guardEnabled==false and d.lockMode~='preview' and 'Protection paused' or 'Mode '..modeLabel(d.lockMode))..'; native API '..(C_Item and C_Item.LockItem and C_Item.UnlockItem and C_Item.IsLocked and 'available' or 'unavailable')..'; FGK acquired '..n..' locks.')
+ elseif cmd=='lockstatus' then
+  local n=0;for _ in pairs(owned) do n=n+1 end
+  local widget=A.baganatorLockStatus and A.baganatorLockStatus()
+  local mode=d.guardEnabled==false and d.lockMode~='preview' and 'Protection paused' or 'Mode '..modeLabel(d.lockMode)
+  local native=C_Item and C_Item.LockItem and C_Item.UnlockItem and C_Item.IsLocked and 'available' or 'unavailable'
+  api.say(mode..'; native API '..native..'; FGK acquired '..n..' locks.'..(widget and ' '..widget or ''))
  elseif cmd=='locksize' then local n=tonumber(rest);if n then d.lockSize=math.max(8,math.min(20,n));A.refreshProtection() end
  elseif cmd=='markers' then d.showMarkers=rest=='on';A.refreshProtection()
  elseif cmd=='altclick' then d.altClick=rest~='off';refreshClickers()

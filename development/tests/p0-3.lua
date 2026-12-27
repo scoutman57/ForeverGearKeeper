@@ -248,6 +248,30 @@ test('Baganator vendor source requires explicit approval and verified native unl
  assert(f.db.vendorApproved['bag-a'] == link)
 end)
 
+test('P0-5 Baganator receives widget refresh reason and exposes selection status', function(f)
+ local request
+ local active=false
+ rawset(f.env, 'Baganator', {
+  Constants = {RefreshReason = {ItemWidgets = 12}},
+  API = {
+   RegisterCornerWidget = function() end,
+   RequestItemButtonsRefresh = function(reasons) request = reasons end,
+   IsCornerWidgetActive = function(id) assert(id == 'fgk_small_lock');return active end,
+  },
+ })
+ f.event('ADDON_LOADED', 'Baganator')
+ assert(f.command('lockstatus'):find('FGK Small Lock is not active in Baganator.', 1, true))
+ active=true
+ assert(f.command('lockstatus'):find('FGK Small Lock is active in Baganator.', 1, true))
+ f.command('scan')
+ assert(type(request) == 'table' and request[1] == 12)
+ f.env.Baganator.Constants = nil
+ f.env.Baganator.API.IsCornerWidgetActive = nil
+ f.command('scan')
+ assert(request == nil)
+ assert(f.command('lockstatus'):find('Visibility is unverified.', 1, true))
+end)
+
 test('native AH requests work only in visible Blizzard Buy without Auctionator', function(f)
  f.command('search ' .. name)
  noRequests(f)
