@@ -4,7 +4,7 @@
 - Target version: 0.3.1
 - Branch / starting HEAD: `main` / `303e29a4e6c27a19807af9eb49ffee77d4ae173b`
 - Prerequisites reviewed: repository instructions, plan, index, roadmap, changelog, P0-5 prompt, P0-4 packaging report and the owner checks from P0-1 through P0-3.
-- Status: updated automatic-protection package prepared. Prior-build owner observations are recorded below. Live verification of the updated package, acceptance and publication are pending.
+- Status: automatic-protection package rebuilt with manual lock confirmations in chat. Prior-build owner observations are recorded below. Live verification of the refreshed package, acceptance and publication are pending.
 
 ## Scope and decisions
 
@@ -46,7 +46,7 @@ git diff --exit-code -- source/ForeverGearKeeper.toc
 git diff --check
 ```
 
-Ten Lua syntax checks, 55 Lua regression cases and 17 packaging tests passed with zero failures. The P0-1 historical tooltip comparison passed another 20 cases. Both updated ZIPs have SHA-256 `e6f089bf5196be74ec2c9c8ab512b73b02d43fd96a508d52d0bf9ba4d152528d`. The extraction matched the current source tree in a temporary directory outside the game installation. The previous package used digest `d099e67a5f6b4a5388dffde03e14b11b83882e80ad5f8a31b9d17ee71590ba6b`.
+Ten Lua syntax checks, 56 Lua regression cases and 17 packaging tests passed with zero failures. The P0-1 historical tooltip comparison passed another 20 cases. Both refreshed ZIPs have SHA-256 `2838f349891d85f628b9b925ac77f36a89891e374ed2ab852e44097722a9b4d0`. The extraction matched the current source tree in a temporary directory outside the game installation. Earlier packages used digests `e6f089bf5196be74ec2c9c8ab512b73b02d43fd96a508d52d0bf9ba4d152528d` for the automatic-protection build and `d099e67a5f6b4a5388dffde03e14b11b83882e80ad5f8a31b9d17ee71590ba6b` for the initial test build.
 
 ## Owner installation and rollback
 
@@ -71,7 +71,11 @@ Record the client build, package digest, enabled addons and versions, and visibl
 | Auctionator inactive | In visible Blizzard Buy, issue one explicit `/fgk search <item>` and confirm the request feedback where supported. Leave Buy or stop the job using `/fgk ahstop` if testing a queued scan. FGK should stop queued searches. | Pending |
 | Auctionator active, then all supported optional addons active | Try FGK search, Scan AH and full scan in Blizzard Buy. Expect guidance or cached prices, with no competing browse, pagination or replication. Use Auctionator's manual search to confirm it still works. Check known and missing price results and an unresolved favorite. If testing an explicit known-key favorite, restore its prior state. Recheck FGK's lock display, AH Alt-click behavior and inventory. | Pending |
 
-### Owner observation on the updated ZIP
+### Chat feedback retest
+
+The owner requested chat messages for lock actions. With the refreshed ZIP, click Lock and Unlock on a verified bag item outside combat. Compare FGK's message and the tooltip's native lock status. The mocks cover successful locking and unlocking, an externally held lock, an unavailable status API, disabled enforcement, combat deferral and restoring Automatic. Live results are pending.
+
+### Owner observations on the automatic-protection ZIP before chat feedback
 
 The owner reports that the lock icon is missing after deploying the updated package. The lock state in the FGK tooltip, the output of `/fgk lockstatus`, and the bag view for that observation are pending. These distinguish a lock that was not applied from a padlock that was not drawn.
 
@@ -107,4 +111,4 @@ Owner testing of the updated ZIP and live acceptance are the next outstanding FG
 
 ## Git and handoff
 
-The initial preparation required no runtime change. The owner-authorized follow-up is in implementation commit `dba92af3a4e44ae6a511f9de9ea99fbfc2566139`. FGK-009 stays open for P0-5 owner testing. Publication remains contingent on later authorization.
+The initial preparation required no runtime change. Automatic protection is in implementation commit `dba92af3a4e44ae6a511f9de9ea99fbfc2566139`. The chat feedback follow-up is in implementation commit `5f26277ec49b00cc6ca7b9161389c39841075d18`. FGK-009 stays open for P0-5 owner testing. Publication remains contingent on later authorization.
