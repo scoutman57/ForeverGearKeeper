@@ -1,0 +1,86 @@
+# P0-5 — Live-test preparation report
+
+- Date: 2026-12-26
+- Target version: 0.3.1
+- Branch / starting HEAD: `main` / `303e29a4e6c27a19807af9eb49ffee77d4ae173b`
+- Prerequisites reviewed: repository instructions, plan, index, roadmap, changelog, P0-5 prompt, P0-4 packaging report and the owner checks from P0-1 through P0-3.
+- Status: live-test preparation complete. Owner results, acceptance and publication are pending.
+
+## Scope and decisions
+
+FGK-009 is prepared through the local package and owner handoff. The package uses the runtime at the starting revision, with version 0.3.1, Interface 16001 and per-character `ForeverGearKeeperDB`. The build is suitable for the owner's live-test matrix. Live checks remain pending.
+
+## Files changed
+
+- `PROJECT_PLAN.md` records the verified preparation and keeps FGK-009 open.
+- This report provides build evidence, installation, rollback and the results matrix.
+- Generated files are `dist/ForeverGearKeeper-v0.3.1.zip`, `dist/ForeverGearKeeper.zip` and `dist/SHA256SUMS`. All remain Git-ignored. Runtime and changelog changes were unnecessary.
+
+## Acceptance criteria
+
+| FGK-009 criterion | Result | Evidence |
+|---|---|---|
+| Build matching install-ready archives | Pass offline | The P0-4 builder generated both ZIPs from `source/`. Byte comparison, both checksum entries and both archive integrity checks passed. |
+| Verify version, TOC load order and installed layout | Pass offline | The archive includes nine runtime files with a single `ForeverGearKeeper/` root. The seven Lua entries retain their TOC order. A temporary extraction matched `source/` byte for byte. |
+| Prepare installation, rollback and owner acceptance checks | Ready | The steps below cover SavedVariables backup and the P0-3 compatibility matrix. |
+| Owner live test and acceptance | Pending owner | The matrix is ready for owner results. |
+| Publication and verification of GitHub Release assets | Pending | Publication is outside the preparation scope. P0-4 records the existing `v0.3.1` tag collision. |
+
+## Verification
+
+Python 3.11.8, Lua 5.1.5 compiler, Lua 5.4.8 interpreter and compiler, Git 2.98.0, shasum 6.02 and UnZip 6.00. Set `tools` to the directory with the two checksum-verified Lua toolchains from P0-4, then run from the repository root:
+
+```sh
+for file in source/*.lua; do "$tools/lua-5.1.5/src/luac" -p "$file" || exit; done
+for file in development/tests/*.lua; do "$tools/lua-5.4.8/src/luac" -p "$file" || exit; done
+for suite in development/tests/p0-*.lua; do "$tools/lua-5.4.8/src/lua" "$suite" || exit; done
+FGK_LUAC51="$tools/lua-5.1.5/src/luac" python3 -m unittest discover -s development/tests -p 'test_*.py'
+python3 scripts/package_release.py --luac "$tools/lua-5.1.5/src/luac" --tag v0.3.1
+(cd dist && cmp ForeverGearKeeper-v0.3.1.zip ForeverGearKeeper.zip && shasum -a 256 -c SHA256SUMS)
+(cd dist && unzip -tq ForeverGearKeeper-v0.3.1.zip && unzip -tq ForeverGearKeeper.zip && unzip -Z1 ForeverGearKeeper-v0.3.1.zip)
+staging=$(mktemp -d /tmp/fgk-p0-5-install.XXXXXX)
+mkdir -p "$staging/Interface/AddOns"
+unzip -q dist/ForeverGearKeeper-v0.3.1.zip -d "$staging/Interface/AddOns"
+diff -qr source "$staging/Interface/AddOns/ForeverGearKeeper"
+git diff --exit-code HEAD -- source
+git diff --check
+```
+
+Ten Lua syntax checks, 53 Lua regression cases and 17 packaging tests passed with zero failures. Both ZIPs are 45,518 bytes. Both have SHA-256 `d099e67a5f6b4a5388dffde03e14b11b83882e80ad5f8a31b9d17ee71590ba6b`, matching the previous P0-4 build. The extraction check used a temporary folder outside the game installation.
+
+## Owner installation and rollback
+
+1. Exit WoW Forever completely. Find the WoW Forever client directory that contains `Interface/` and `WTF/`. Back up `Interface/AddOns/ForeverGearKeeper/` if it exists and each test character's `WTF/Account/<account>/<realm>/<character>/SavedVariables/ForeverGearKeeper.lua` and corresponding `.lua.bak` if present. Keep backups outside the game folder and repository. Record which FGK files were absent.
+2. Verify the versioned ZIP against the digest above. On macOS or Linux, run `shasum -a 256 ForeverGearKeeper-v0.3.1.zip` from its directory. In Windows PowerShell, use `Get-FileHash -Algorithm SHA256 .\ForeverGearKeeper-v0.3.1.zip`. If both ZIPs and `SHA256SUMS` are together, `shasum -a 256 -c SHA256SUMS` verifies the pair.
+3. Move the previous addon directory out of `Interface/AddOns/` after verifying your backup. Extract the ZIP into `Interface/AddOns/`. Confirm the exact installed path is `Interface/AddOns/ForeverGearKeeper/ForeverGearKeeper.toc`, with `Media/Lock.tga` inside the same addon folder. Leave `WTF/` in place so this run tests the existing settings.
+4. Launch WoW Forever and enable Forever Gear Keeper on the character selection screen. Start with other optional addons off and keep Forever Gear Lock absent throughout the matrix. Log in and run `/fgk lockstatus` before changing settings. Record the original mode for cleanup. Use an expendable test item for reversible override and review changes. Use inspection only at a merchant and the AH. Leave mail attachments in place.
+5. After testing, undo the test approvals, overrides, categories and review decisions, and restore the previous mode and enabled addons. For rollback, return to Advisory if the client is responsive and exit the game. Move the test addon folder out of AddOns and restore the previous addon folder. To roll back settings too, archive the test-created FGK SavedVariables outside the game, then restore the backed-up FGK files to their original paths. If a file was absent before the test, leave it absent after moving the test copy aside. Leave other addons' files alone.
+
+## Owner test matrix
+
+Record the client build, package digest, enabled addons and versions, and visible errors. For each row, record **Pass**, **Fail**, or **Unavailable**, plus the observed result. An unavailable check stays pending. Use redacted screenshots or error excerpts if needed.
+
+| Configuration / check | Steps and expected behavior | Owner result |
+|---|---|---|
+| FGK alone, startup and prior settings | Run `/fgk` and `/fgk lockstatus`. Confirm existing assignments, overrides and review decisions are present. A legacy Preview profile displays Advisory, as does a fresh profile if available. Run `/fgk help` and `/fgk protection` and check the Advisory wording. Both `/fgk lockmode advisory` and the legacy `/fgk lockmode preview` should select Advisory after reload. | Pending |
+| FGK alone, inventory and tooltips | Open bank and mailbox, wait for data, run `/fgk scan`, and inspect ranked gear in bag, bank and equipped slots plus an item link. Close bank and mail and repeat. Counts, recommendations, assignments and acquisition history remain visible where applicable. Cached counts remain available. Neither `Cached:` nor `FGK policy:` appears on tooltips. | Pending |
+| FGK alone, lock state, placement and review | Set Lock on a harmless unlocked copy in Advisory. Expect grey `Locked: No` and no padlock. Switch to Strict outside combat. Where the API supports it, expect red `Locked: Yes (FGK)` and a bottom-left padlock, with the stack count at bottom-right. An unresolved item link can show grey `Locked: Unknown`. If an already locked copy exists, expect red `Locked: Yes (Unknown)` for that copy. With two identical copies, assign a test category or record Ignore on one and verify the other stays independent. Use Review on an otherwise unassigned test copy to restore Needs Review. Return to Advisory and check that only FGK's lock clears. Inspect the reused slot for a stale padlock. | Pending |
+| FGK alone, Context and combat | Apply a Lock override to the test copy. Select Context and inspect it at a merchant and then at the AH. When the native API supports locking, expect FGK's lock in those contexts and release on leaving. At the AH, verify FGK Alt-click interception is inactive. During ordinary combat, change a test override or mode and observe that native changes are deferred until combat ends. Return to Advisory after checking. | Pending |
+| FGK alone, minimap and Admin | Left-click the minimap button to open FGK and right-click it to open Admin. Hide the button using the checkbox, reload and restore with `/fgk minimap on`. Drag it, reload and check persistence. Confirm the main window Admin button and `/fgk admin` open the same panel. The minimap review count should follow review decisions. | Pending |
+| Baganator with its supported Syndicator configuration | Enable FGK Small Lock. Confirm placement, clear-on-reuse, and stack-count visibility. Cached and aggregate widgets should omit exact-copy padlocks. Compare FGK totals against its standalone totals for the same contents. Explicitly approve an eligible harmless unlocked item through FGK and confirm it appears in Baganator's To Vendor set only when verifiably unlocked. Undo the approval. | Pending |
+| Auctionator inactive | In visible Blizzard Buy, issue one explicit `/fgk search <item>` and confirm the request feedback where supported. Leave Buy or stop the job using `/fgk ahstop` if testing a queued scan. FGK should stop queued searches. | Pending |
+| Auctionator active, then all supported optional addons active | Try FGK search, Scan AH and full scan in Blizzard Buy. Expect guidance or cached prices, with no competing browse, pagination or replication. Use Auctionator's manual search to confirm it still works. Check known and missing price results and an unresolved favorite. If testing an explicit known-key favorite, restore its prior state. Recheck FGK's lock display, AH Alt-click behavior and inventory. | Pending |
+
+Owner result summary: pending. Record acceptance explicitly after reviewing the matrix.
+
+## Compatibility and safety
+
+The installed folder name, TOC and SavedVariables key match the existing addon. No live-client APIs or third-party addon combinations were exercised in this preparation. The checks use a temporary extraction, compiler and synthetic regression fixtures.
+
+## Remaining work / blockers
+
+Owner live results and acceptance are the next outstanding FGK-009 steps. P0-4's recorded tag collision is a later publication blocker. The existing `v0.3.1` tag identifies the initial addon commit, so it cannot identify this package.
+
+## Git and handoff
+
+No implementation commit was needed. The report and plan are the only tracked preparation changes. FGK-009 stays open for P0-5 owner testing. Publication remains contingent on later authorization.
