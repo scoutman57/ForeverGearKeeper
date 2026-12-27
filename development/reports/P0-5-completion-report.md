@@ -75,6 +75,8 @@ Record the client build, package digest, enabled addons and versions, and visibl
 
 The owner reports that the lock icon is missing after deploying the updated package. The lock state in the FGK tooltip, the output of `/fgk lockstatus`, and the bag view for that observation are pending. These distinguish a lock that was not applied from a padlock that was not drawn.
 
+On a subsequent game launch, the owner observed a padlock on Skinning Knife and FGK identified its lock as `Yes (FGK)`. This confirms native acquisition and padlock display for that copy. The owner also reported that another item failed to lock when using the FGK item-panel procedure. The second item's name, location, chat response and tooltip status are pending, so the manual Lock check remains open.
+
 ### Owner observations on the previous ZIP
 
 The owner confirmed that the Impervious Giant screenshot was taken after installing the P0-5 ZIP. The FGK section shows `Recommendation: KEEP`, recommended sets, `Locked: No`, `Status: Needs Review`, `FGK owned: 1 (Bag 0 | Bank 1 | Mail 0)` and a `First seen` timestamp. The `Cached:` and `FGK policy:` lines are absent. This verifies those tooltip details on the installed test build. The FGK-alone configuration and broader inventory checks remain pending.
