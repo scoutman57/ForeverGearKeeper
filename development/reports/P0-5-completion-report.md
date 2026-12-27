@@ -73,7 +73,9 @@ Record the client build, package digest, enabled addons and versions, and visibl
 
 The owner confirmed that the Impervious Giant screenshot was taken after installing the P0-5 ZIP. The FGK section shows `Recommendation: KEEP`, recommended sets, `Locked: No`, `Status: Needs Review`, `FGK owned: 1 (Bag 0 | Bank 1 | Mail 0)` and a `First seen` timestamp. The `Cached:` and `FGK policy:` lines are absent. This verifies those tooltip details on the installed test build. The FGK-alone configuration and broader inventory checks remain pending.
 
-Owner result summary: pending. Record acceptance explicitly after reviewing the matrix.
+An owner screenshot shows `/fgk lockstatus` reporting `Mode Advisory; native API available; FGK acquired 0 locks.` The owner saw no padlocks. Zero FGK-acquired locks is expected in Advisory. Strict and Context acquisition remain pending.
+
+Owner acceptance remains pending.
 
 ## Compatibility and safety
 
