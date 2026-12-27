@@ -73,7 +73,7 @@ Record the client build, package digest, enabled addons and versions, and visibl
 
 ### Chat feedback retest
 
-The owner requested chat messages for lock actions. With the refreshed ZIP, click Lock and Unlock on a verified bag item outside combat. Compare FGK's message and the tooltip's native lock status. The mocks cover successful locking and unlocking, an externally held lock, an unavailable status API, disabled enforcement, combat deferral and restoring Automatic. Live results are pending.
+The owner requested chat messages for lock actions. The mocks cover successful locking and unlocking, an externally held lock, an unavailable status API, disabled enforcement, combat deferral and restoring Automatic. On the refreshed ZIP, the owner's screenshot shows FGK confirming Lock and Unlock for Deep Fried Plantains. The owner observed the item icon appear grey while locked, but no separate padlock. Chat feedback and the native lock cycle pass for that item. The bag view used for this retest remains unconfirmed, and the live padlock remains open. The packaged texture matches the source file byte for byte.
 
 ### Owner observations on the automatic-protection ZIP before chat feedback
 
