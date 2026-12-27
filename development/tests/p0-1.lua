@@ -178,7 +178,17 @@ local function tooltip(label, data, expected, owner, getItem, handler)
   text = table.concat(text, '\n')
   assert(not text:find('Cached:', 1, true) and not text:find('FGK policy:', 1, true))
   for _, line in ipairs(expected) do assert(text:find(line, 1, true), line .. ' missing from ' .. text) end
-  if #expected == 0 then assert(#lines == 0) end
+  local first,last=1,#lines
+  if #expected == 0 then
+   assert(#lines == 0)
+  else
+   local divider=lines[1][1]
+   assert(divider:match('^|TInterface\\Buttons\\WHITE8X8:1:') and lines[#lines][1] == divider,
+    'FGK section is missing its horizontal dividers')
+   assert(lines[2][1] == 'Forever Gear Keeper')
+   first,last=2,#lines-1
+   for index=first,last do assert(lines[index][1] ~= divider) end
+  end
   if baseline then
    local old = {}
    tip.AddLine = function(_, ...)
@@ -186,10 +196,11 @@ local function tooltip(label, data, expected, owner, getItem, handler)
     if not line[1]:match('^Cached:') and not line[1]:match('^FGK policy:') then old[#old + 1] = line end
    end
    baseline(tip, data)
-   assert(#lines == #old, 'retained line count differs')
-   for index, line in ipairs(lines) do
-    for col = 1, line.n do assert(line[col] == old[index][col], 'retained line content or style differs') end
-    assert(line.n == old[index].n)
+   assert(last-first+1 == #old, 'retained line count differs')
+   for index=first,last do
+    local line,previous=lines[index],old[index-first+1]
+    for col = 1, line.n do assert(line[col] == previous[col], 'retained line content or style differs') end
+    assert(line.n == previous.n)
    end
   end
  end)

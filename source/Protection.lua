@@ -96,6 +96,8 @@ local function tooltipEntry(owner,link,guid)
  -- Identical copies can share a link when a pooled button changes slots.
  if e and e.link==link and (not guid or e.guid==guid) then return e end
 end
+-- Inline texture lines follow the tooltip's own layout and clear with its text.
+local divider="|TInterface\\Buttons\\WHITE8X8:1:180:0:0:8:8:0:8:0:8:120:98:63|t"
 local function tooltip(tip,data)
  local db=api.db();if not db or not tip or not tip.AddLine then return end
  local link=data and data.hyperlink
@@ -108,6 +110,7 @@ local function tooltip(tip,data)
  if not e and guid then for _,x in ipairs(api.live()) do if x.guid==guid and x.link==link then e=x;break end end end
  e=e or api.entry(link,1,"Tooltip",0);if not e then return end
  local state,reason=api.recommendation(e);local c=states[state] or states.OTHER
+ tip:AddLine(divider)
  tip:AddLine("Forever Gear Keeper",.9,.76,.44)
  for _,r in ipairs(api.ranks(e)) do tip:AddLine("Pre-Raid BiS: #"..r.rank.." "..r.role.." - "..r.slot.." (FGK list)",.45,1,.55,true) end
  if api.ownedRanks and state~="OTHER" then local parts={};for _,r in ipairs(api.ownedRanks(e)) do parts[#parts+1]=r.role.." #"..r.rank end;if #parts>0 then tip:AddLine("Owned estimate: "..table.concat(parts,", "),.65,.75,.85,true) end end
@@ -142,6 +145,7 @@ local function tooltip(tip,data)
  elseif not loot and not seen and not mh and bags+bank+equip+mail==0 and e.where~="Bag" and e.where~="Bank" and e.where~="Equipped" and e.where~="Mail" then
   tip:AddLine("Never looted",.8,.8,.65,true)
  end
+ tip:AddLine(divider)
 end
 if TooltipDataProcessor and Enum and Enum.TooltipDataType and Enum.TooltipDataType.Item then
  TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item,function(tip,data)if tip==GameTooltip or tip==ItemRefTooltip then pcall(tooltip,tip,data) end end)
