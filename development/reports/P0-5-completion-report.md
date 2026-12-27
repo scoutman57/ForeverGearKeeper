@@ -81,6 +81,8 @@ The owner initially reported that `/fgk protection` did not display a window. Th
 
 Follow-up test commit `3f7d4cb336740c14ffbd17cc173ab866a51470ea` adds same-slot visibility checks to the existing default bag fixture. FGK's texture appears while natively locked, hides immediately after Unlock, stays hidden after a scan and bag update, and returns after Lock. The Lua suites passed 20, 19 and 16 cases again. The live client and other enabled addons are outside this mock.
 
+The owner reported that changing FGK's lock size did not resize the lingering icon and recalled Alt-clicking the knife while the other gear-lock addon was enabled. The prior Alt-click is a possible origin for the marker. Its source remains unverified. FGK's live `Locked: No` result still applies to the native lock state observed in the tooltip.
+
 ### Owner observations on the previous ZIP
 
 The owner confirmed that the Impervious Giant screenshot was taken after installing the P0-5 ZIP. The FGK section shows `Recommendation: KEEP`, recommended sets, `Locked: No`, `Status: Needs Review`, `FGK owned: 1 (Bag 0 | Bank 1 | Mail 0)` and a `First seen` timestamp. The `Cached:` and `FGK policy:` lines are absent. This verifies those tooltip details on the installed test build. The FGK-alone configuration and broader inventory checks remain pending.
