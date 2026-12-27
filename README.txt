@@ -6,12 +6,16 @@ notes below describe earlier releases; new locking and item-manager behavior
 is documented in TESTING.txt. No native locks until explicitly enabled.
 
 INSTALL
-Exit WoW or /reload after installing. Extract the ForeverGearKeeper folder into:
+Latest packaged release (available once a release with the ZIP is published):
+  https://github.com/scoutman57/ForeverGearKeeper/releases/latest/download/ForeverGearKeeper.zip
+Exit WoW and back up the existing addon folder and character SavedVariables.
+Extract the ForeverGearKeeper folder into:
   World of Warcraft/_forever_/Interface/AddOns/
 Use the actual Forever installation's Interface/AddOns directory if its name differs.
 For a manual install from a repository checkout, copy the contents of source/
 into Interface/AddOns/ForeverGearKeeper/. The installed folder must contain
 ForeverGearKeeper.toc, the Lua files and Media/ directly.
+Keep the client's WTF directory in place, then restart WoW.
 Enable Forever Gear Keeper on the character selection AddOns screen.
 
 FIRST RUN (Saphrag, level 60 Alliance, Leatherworking/Skinning)

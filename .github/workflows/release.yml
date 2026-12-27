@@ -1,0 +1,110 @@
+name: Release packaging
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      commit: ${{ steps.package.outputs.commit }}
+      artifact_id: ${{ steps.artifact.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Build pinned Lua toolchains
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --proto '=https' --fail --silent --show-error --location --remote-name https://www.lua.org/ftp/lua-5.1.5.tar.gz
+          curl --proto '=https' --fail --silent --show-error --location --remote-name https://www.lua.org/ftp/lua-5.4.8.tar.gz
+          sha256sum --strict --check <<'SHA256'
+          2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333  lua-5.1.5.tar.gz
+          4f18ddae154e793e46eeab727c59ef1c0c0c2b744e7b94219710d76f530629ae  lua-5.4.8.tar.gz
+          SHA256
+          tar -xzf lua-5.1.5.tar.gz
+          tar -xzf lua-5.4.8.tar.gz
+          make -C lua-5.1.5/src generic
+          make -C lua-5.4.8/src generic
+      - name: Run regression and packaging tests
+        env:
+          FGK_LUAC51: ${{ runner.temp }}/lua-5.1.5/src/luac
+        shell: bash
+        run: |
+          set -euo pipefail
+          lua="$RUNNER_TEMP/lua-5.4.8/src/lua"
+          "$lua" development/tests/p0-1.lua
+          "$lua" development/tests/p0-2.lua
+          "$lua" development/tests/p0-3.lua
+          python3 -m unittest discover -s development/tests -p 'test_*.py' -v
+      - name: Build and validate both release ZIPs
+        id: package
+        env:
+          VERSION_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n $VERSION_TAG ]]; then args+=(--tag "$VERSION_TAG"); fi
+          python3 scripts/package_release.py --luac "$RUNNER_TEMP/lua-5.1.5/src/luac" "${args[@]}"
+          (cd dist && sha256sum --strict --check SHA256SUMS)
+          printf 'commit=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Pass validated assets to the release job
+        id: artifact
+        if: >-
+          github.event_name == 'push' && github.ref_type == 'tag' &&
+          github.event.created == true && github.event.forced == false && github.event.deleted == false &&
+          github.actor == github.repository_owner && github.triggering_actor == github.repository_owner &&
+          vars.AUTHORIZED_RELEASE_TAG == github.ref_name
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-${{ github.run_attempt }}
+          path: |
+            dist/ForeverGearKeeper-${{ github.ref_name }}.zip
+            dist/ForeverGearKeeper.zip
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: validate
+    if: >-
+      github.event_name == 'push' && github.ref_type == 'tag' &&
+      github.event.created == true && github.event.forced == false && github.event.deleted == false &&
+      github.actor == github.repository_owner && github.triggering_actor == github.repository_owner &&
+      vars.AUTHORIZED_RELEASE_TAG == github.ref_name
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: fgk-release-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ needs.validate.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          artifact-ids: ${{ needs.validate.outputs.artifact_id }}
+          path: dist
+          merge-multiple: true
+      - name: Publish validated assets for the authorized tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          AUTHORIZED_RELEASE_TAG: ${{ vars.AUTHORIZED_RELEASE_TAG }}
+          VALIDATED_COMMIT: ${{ needs.validate.outputs.commit }}
+        run: bash scripts/publish_release.sh

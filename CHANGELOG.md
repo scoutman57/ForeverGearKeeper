@@ -9,3 +9,4 @@ The TOC at `source/ForeverGearKeeper.toc` identifies version 0.3.1. Existing sou
 - Moved the repository's addon files into `source/`. The installed `ForeverGearKeeper/` layout stays the same.
 - The bottom-left padlock on default and Baganator item buttons now indicates a verified native lock. Inventory exports distinguish native lock status from FGK protection policy. Tooltips with an item GUID use that copy's status even when the hovered button shows an identical item.
 - FGK pauses native AH requests when Auctionator's load status is unknown and stops pending scans when Auctionator loads. Baganator's To Vendor source requires a verified unlocked copy. Native lock release also respects combat lockdown during logout.
+- Added validated release builds for the versioned ZIP and the identical `ForeverGearKeeper.zip` download, with SHA-256 checksums for both. GitHub Actions can publish the assets after explicit owner authorization for a matching version tag.
