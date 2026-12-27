@@ -77,6 +77,8 @@ An owner screenshot shows `/fgk lockstatus` reporting `Mode Advisory; native API
 
 The owner later reported two visible padlocks, and `/fgk lockstatus` still showed Advisory and zero FGK-acquired locks. The owner identified Skinning Knife as one of the padlocked items. Its FGK tooltip shows `Locked: No`, `Recommendation: KEEP` and `Recommended sets: Utility`. The visible padlock and tooltip status differ for that item. The source of the padlock remains unverified, as does the other slot's native status.
 
+The owner reports that the small padlock persisted after disabling FGK and the other item-lock addon. They distinguish it from the larger centered lock icon they recognize in Baganator. This observation does not establish an FGK display defect. The small icon's source and the controlled FGK widget check remain pending.
+
 Owner acceptance remains pending.
 
 ## Compatibility and safety
