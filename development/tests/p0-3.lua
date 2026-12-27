@@ -48,7 +48,7 @@ local function setup(beforeLoad)
  end
  local items = {['0:1'] = 'bag-a', ['0:2'] = 'bag-b', ['6:1'] = 'bank-a', equipped = 'equipped-a'}
  local env = {
-  SlashCmdList = {}, UISpecialFrames = {}, ForeverGearKeeperDB = {},
+  SlashCmdList = {}, UISpecialFrames = {}, ForeverGearKeeperDB = {lockMode = 'preview', lockDefaultsApplied = true},
   time = function() return 1700000000 end, date = os.date, CreateFrame = frame,
   print = function(message) messages[#messages + 1] = message end,
   UnitClass = function() return 'Druid', 'DRUID' end,

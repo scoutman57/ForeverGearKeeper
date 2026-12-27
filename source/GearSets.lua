@@ -13,8 +13,14 @@ function S.init(d)
  end
  d.reviewDecisions=d.reviewDecisions or {}
  if d.showMinimap==nil then d.showMinimap=true end
- -- Retain the legacy saved value for Advisory mode.
- if not d.lockMode then d.lockMode='preview' end
+ -- Keep the legacy mode values so older builds can read the saved settings.
+ if not d.lockDefaultsApplied then
+  if not d.lockMode or (d.lockMode=='preview' and d.guardEnabled~=false) then
+   d.lockMode='strict'
+   if d.altClick==nil then d.altClick=false end
+  end
+  d.lockDefaultsApplied=true
+ end
  if d.lockSize==nil then d.lockSize=12 end
 end
 local function names(t) local a={};for n,v in pairs(t or {}) do if v then a[#a+1]=n end end;table.sort(a);return a end

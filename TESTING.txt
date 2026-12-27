@@ -9,11 +9,10 @@ INSTALL AND BACKUP
    Confirm ForeverGearKeeper.toc is directly inside that directory. Keep WTF
    unchanged. The existing character DB is extended, not reset.
 3. Log in on Saphrag. Open bank and mailbox, then /fgk scan.
-   /fgk lockstatus confirms the mode. New settings default to ADVISORY (existing modes are preserved):
-   no native locks, no Alt-click interception, no old merchant-click guard.
-   Existing separate protection addons can stay enabled for tooltip review.
+   /fgk lockstatus reports Automatic for the new default. Existing per-copy
+   overrides and an explicit /fgk guard off setting are preserved.
 
-TOOLTIP AND ASSIGNMENT TEST (ADVISORY)
+TOOLTIP AND ASSIGNMENT TEST
 - Hover Bleak Howler Armguards: separate Pre-Raid BiS: #3 Resto - Wrists,
   Recommendation, Lock, owned counts, history. Built-in list not universal BiS.
 - Hover Mark of Hakkar: inspect recommendation and native/external lock state.
@@ -25,7 +24,7 @@ TOOLTIP AND ASSIGNMENT TEST (ADVISORY)
   category to inspect its assigned copies. /fgk set Bear - Defensive also works.
   No assignments or Blizzard loadouts are created automatically.
 - Use the item's Lock, Unlock, Automatic buttons. An override leaves recommendations
-  and assignments intact. Advisory records overrides without acquiring native locks.
+  and assignments intact. Unlock exempts that copy from automatic locking.
 - A verified native lock shows the small bottom-left padlock. Check that the
   stack count stays visible in the bottom-right corner and that reusing a slot
   for an unlocked item clears the padlock.
@@ -42,24 +41,15 @@ After tooltip review, disable other persistent lock addons and reload. Do not
 assume Baganator's own locks have been removed. Use a cheap replaceable item,
 NOT valuable raid equipment, for the following checks. Do not use Sell All Junk
 until bulk behavior has been independently verified.
-1. /fgk lockmode context (enables FGK enforcement). Select a disposable item
-   in the Inventory window and manually Lock it. Open a merchant. Inspect the
-   native lock state and test that normal vendor right-click is blocked. Close
-   merchant and confirm item can move. Reopen merchant and Alt+Left-click (or
-   item manager Unlock) and confirm the manual override persists across scans.
-   Alt-click is intentionally left to Auctionator at AH; use FGK item manager.
-2. Test AH selection/listing and disenchant targeting only on expendable items.
-   Context mode acquires locks during merchant/AH and recognized disenchant
-   targeting. Ordinary destruction confirmation is cancelled only when FGK can
-   verify the cursor GUID. These pathways are experimental, not a guarantee.
-3. /fgk lockmode strict optionally locks protected carried/bank copies even
-   outside these contexts. Strict may prevent moving/equipping/trading/mailing
-   the item. It does NOT lock equipped slots continuously. To move gear, use
-   /fgk lockmode advisory or an explicit per-copy manual unlock.
-4. /fgk lockmode advisory (or /fgk guard off) releases FGK's acquired native
-   locks where the GUID and location remain verifiable. Advisory disables
-   Alt-click interception. Use advisory if any conflict or unexpected behavior.
-5. /reload and verify persisted per-copy manual decisions and categories.
+1. Stay out of combat. Open /fgk protection and select a harmless bag item.
+   Choose Lock and expect Locked: Yes (FGK), if native locking is available.
+   Choose Unlock and expect Locked: No and the padlock to clear.
+2. Run /fgk scan and /reload. Verify the copy stays unlocked. Choose Automatic
+   to remove the override. If FGK normally protects that copy, it locks again.
+3. If an external lock is already present, confirm FGK Unlock leaves it in place.
+   The tooltip identifies the lock source as Unknown.
+4. Use /fgk guard off to pause FGK locking when needed, and /fgk guard on to resume.
+   Use inspection only at a merchant or auction house.
 
 COMMANDS
 /fgk sets                         open categories
@@ -68,9 +58,6 @@ COMMANDS
 /fgk setrename OLD = NEW          rename custom category
 /fgk setdelete NAME               remove category (not the gear)
 /fgk loadout NAME                 request native snapshot of equipped gear
-/fgk lockmode advisory            safe tooltip/assignment mode (default)
-/fgk lockmode context             experimental context enforcement
-/fgk lockmode strict              experimental continuous bag/bank enforcement
 /fgk lockstatus                   current mode and acquired lock count
 /fgk locksize 12                  padlock size (8–20 pixels; Baganator may scale)
 /fgk altclick off/on              toggle modifier-click interception
@@ -87,7 +74,7 @@ addon will not alter the same lock. No automatic buyback or automatic sale.
 Destruction, disenchant, bulk vendors, AH aggregate listings, combat behavior,
 Baganator's exact widgets and Alt-click overlays require live validation.
 No guarantee of blocking every operation or a direct delete API. Do not assume
-strict mode protects equipped gear, unclaimed mail, or another character.
+automatic protection covers equipped gear, unclaimed mail, or another character.
 Recommendations use the existing Druid BiS dataset and heuristic scores; other
 classes have categories, not verified class-specific BiS datasets. No expanded
 verified top-ten rankings, exact simulator, or automated set-bonus optimization.
@@ -104,7 +91,7 @@ resistance, rank display, bank preservation, export, manager UI). Mock results
 are not live WoW tests. No third-party lock addon source incorporated.
 
 0.3.1 ADDITIONAL CHECKS
-- Compare actual native lock status in advisory, context and strict modes.
+- Compare actual native lock status before and after pressing FGK Unlock.
 - Existing external locks must say Unknown, not claim a specific addon.
 - Compare two identical items; decisions must remain per GUID.
 - Review buttons record decisions only; they do not sell, disenchant or unlock.
@@ -113,15 +100,11 @@ are not live WoW tests. No third-party lock addon source incorporated.
 - Verify left/right clicks and minimap review count.
 
 0.3.1 TOOLTIP CORRECTION CHECKS
-- In Advisory, Context and Strict, inspect bag, open/closed bank, mail and
+- Inspect bag, open/closed bank, mail and
   linked-item tooltips: no Cached line, bank/mail snapshot timestamp or FGK
   policy line. First seen and First looted history timestamps remain.
 - Confirm red Locked: Yes (FGK or Unknown), grey Locked: No / Unknown, review
   status, recommendations, recommended/assigned/saved sets and ownership counts.
-- /fgk lockmode advisory and legacy /fgk lockmode preview both select Advisory;
-  /fgk lockstatus reports Advisory. Reload with an existing saved preview mode
-  and verify native enforcement and Alt-click interception remain disabled.
-- Switch from Strict to Advisory: FGK locks release; external locks remain.
-  Switch back to Context/Strict and verify native protection still operates.
+- Pause FGK with /fgk guard off. FGK locks release and external locks remain.
 - Open bank/mail and rescan: ownership caches still refresh; snapshot timestamps
   remain available in the existing diagnostics/export and Mail view.

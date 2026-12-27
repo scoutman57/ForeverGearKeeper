@@ -4,7 +4,11 @@ local owned={};local merchant,auction=false,false;local busy=false
 local function safe(fn,...) if type(fn)~='function' then return end;local ok,a,b=pcall(fn,...);if ok then return a,b end end
 local function db() return api.db() end
 -- Keep the legacy saved value; Advisory is the user-facing name.
-local function modeLabel(mode) return mode=='preview' and 'Advisory' or mode end
+local function modeLabel(mode)
+ if mode=='preview' then return 'Advisory' end
+ if mode=='strict' then return 'Automatic' end
+ return mode
+end
 local function liveLocation(e)
  if not e or not e.guid or not ItemLocation or not C_Item then return end
  local loc
@@ -208,9 +212,9 @@ function A.managementCommand(cmd,rest)
    d.lockMode=rest
    if rest~='preview' then d.guardEnabled=true end
    A.refreshProtection()
-   api.say('Lock mode: '..modeLabel(rest)..'. Strict may prevent movement; /fgk lockmode advisory releases FGK locks.')
+   api.say('Lock mode: '..modeLabel(rest)..'. Use /fgk guard off to pause FGK locking.')
   end
- elseif cmd=='lockstatus' then local n=0;for _ in pairs(owned) do n=n+1 end;api.say('Mode '..modeLabel(d.lockMode)..'; native API '..(C_Item and C_Item.LockItem and C_Item.UnlockItem and C_Item.IsLocked and 'available' or 'unavailable')..'; FGK acquired '..n..' locks.')
+ elseif cmd=='lockstatus' then local n=0;for _ in pairs(owned) do n=n+1 end;api.say((d.guardEnabled==false and d.lockMode~='preview' and 'Protection paused' or 'Mode '..modeLabel(d.lockMode))..'; native API '..(C_Item and C_Item.LockItem and C_Item.UnlockItem and C_Item.IsLocked and 'available' or 'unavailable')..'; FGK acquired '..n..' locks.')
  elseif cmd=='locksize' then local n=tonumber(rest);if n then d.lockSize=math.max(8,math.min(20,n));A.refreshProtection() end
  elseif cmd=='markers' then d.showMarkers=rest=='on';A.refreshProtection()
  elseif cmd=='altclick' then d.altClick=rest~='off';refreshClickers()

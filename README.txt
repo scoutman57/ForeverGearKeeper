@@ -1,9 +1,10 @@
 FOREVER GEAR KEEPER 0.3.1 (real-account test build)
 WoW Forever 1.60.1 / Interface 16001 / English client
 
-IMPORTANT: Read TESTING.txt first. v0.3.1 defaults to Advisory mode. Historical
-notes below describe earlier releases; new locking and item-manager behavior
-is documented in TESTING.txt. No native locks until explicitly enabled.
+IMPORTANT: Read TESTING.txt first. FGK automatically locks verified protected
+bag and open-bank items when the native API is available. Use FGK's Unlock
+button to exempt one copy. Use /fgk guard off to pause FGK protection.
+The notes below describe earlier releases.
 
 INSTALL
 Latest packaged release (available once a release with the ZIP is published):

@@ -745,7 +745,7 @@ local function buildRows(forExport)
   if mode=="Protection" then
    local present={};for _,e in ipairs(live) do present[key(e.name)]=true end
    for k in pairs(db.keep) do if not present[k] then local n=k;add("|cff7dd69bMANUAL|r "..n.." [Remove manual]","Not currently in scanned inventory",function()changeProtection(n,false)end) end end
-   table.insert(rows,1,line("Protection manager: click a row for item locks and gear assignments","Manual per-copy overrides and categories are separate from recommendations. Use /fgk lockmode advisory, context or strict."))
+   table.insert(rows,1,line("Protection manager: click a row for item locks and gear assignments","Eligible items lock automatically. Use Unlock to exempt this copy, or Automatic to restore its default protection."))
   end
  elseif mode=="Set" then
   add("FGK category: "..tostring(categoryFilter),"Manually assigned copies only. Click any item to edit its assignments. Missing copies are not automatically removed.")
@@ -853,7 +853,11 @@ local function command(s)
  local cmd,rest=s:match("^(%S+)%s*(.*)$");cmd=key(cmd)
  if A.managementCommand and A.managementCommand(cmd,rest) then
  elseif cmd=="keep" or cmd=="unkeep" then local n=nameFromLink(rest) or rest; if n=="" then return end;changeProtection(n,cmd=="keep");say(cmd..": "..n)
- elseif cmd=="guard" then db.guardEnabled=key(rest)~="off";say("FGK enforcement "..(db.guardEnabled and "enabled" or "disabled"));if A.syncLocks then A.syncLocks() end;if A.updateMarkers then A.updateMarkers() end
+ elseif cmd=="guard" then
+  db.guardEnabled=key(rest)~="off"
+  if db.guardEnabled and db.lockMode=="preview" then db.lockMode="strict" end
+  say("FGK enforcement "..(db.guardEnabled and "enabled" or "disabled"))
+  if A.refreshProtection then A.refreshProtection() end
  elseif cmd=="reviewlock" then db.reviewLock=key(rest)=="on";say("Review item lock "..(db.reviewLock and "enabled" or "disabled"));if A.syncLocks then A.syncLocks() end;if A.updateMarkers then A.updateMarkers() end
  elseif cmd=="set" then if db.gearCategories[rest] then categoryFilter=rest;mode="Set";query="";ui.filter:SetText("");ui:Show();scan() else say("Category not found; /fgk sets lists categories.") end
  elseif cmd=="protection" then mode="Protection";ui:Show();scan()
@@ -869,7 +873,7 @@ local function command(s)
  elseif cmd=="ahstop" then cancelAHJob()
  elseif cmd=="fullscan" then legacyFullScan()
  elseif cmd=="scan" then scan();say("Inventory refreshed.")
- elseif cmd=="help" then say("/fgk | scan | ah | ahstop | keep ITEM | unkeep ITEM | target ITEM | untarget ITEM | guard on/off | reviewlock on/off | mail | vendor | favorites | favorite [ITEM] | qty ITEM = N | extra ITEM = N | search ITEM | sets | lockmode advisory/context/strict | lockstatus | admin | minimap on/off | setcreate NAME | setrename OLD = NEW | setdelete NAME | loadout NAME")
+ elseif cmd=="help" then say("/fgk | scan | ah | ahstop | keep ITEM | unkeep ITEM | target ITEM | untarget ITEM | guard on/off | reviewlock on/off | mail | vendor | favorites | favorite [ITEM] | qty ITEM = N | extra ITEM = N | search ITEM | sets | lockstatus | admin | minimap on/off | setcreate NAME | setrename OLD = NEW | setdelete NAME | loadout NAME")
  else if ui then ui:SetShown(not ui:IsShown()) end end
  if refresh then refresh() end
 end
