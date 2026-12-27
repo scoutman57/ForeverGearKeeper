@@ -30,11 +30,13 @@ P0-2 is verified by source review and mocked regression tests. Owner live verifi
 
 P0-3 is verified by source review and mocked regression tests. The owner live-client matrix remains pending for P0-5. See the [P0-3 completion report](development/reports/P0-3-completion-report.md).
 
-- [ ] FGK-049 — Implement reusable GitHub release packaging and automation. (P0-4)
-  - [ ] Build `dist/ForeverGearKeeper-v0.3.1.zip` and an identical `dist/ForeverGearKeeper.zip` for the permanent latest-release download. Place the validated TOC and required runtime files from `source/` directly inside a single `ForeverGearKeeper/` archive root.
-  - [ ] Validate TOC version, file references, Lua syntax, archive layout and identical contents. Test failure paths.
-  - [ ] Add a tag-triggered GitHub Actions workflow that attaches both ZIPs and their SHA-256 checksums to the corresponding release after validation.
-  - [ ] Document installation, release notes and the explicit owner-controlled publication process.
+- [x] FGK-049 — Implement reusable GitHub release packaging and automation. (P0-4)
+  - [x] Build `dist/ForeverGearKeeper-v0.3.1.zip` and an identical `dist/ForeverGearKeeper.zip` for the permanent latest-release download. Place the validated TOC and required runtime files from `source/` directly inside a single `ForeverGearKeeper/` archive root.
+  - [x] Validate TOC version, file references, Lua syntax, archive layout and identical contents. Test failure paths.
+  - [x] Add a tag-triggered GitHub Actions workflow that attaches both ZIPs and their SHA-256 checksums to the corresponding release after validation.
+  - [x] Document installation, release notes and the explicit owner-controlled publication process.
+
+P0-4 passed local and GitHub branch validation. The publishing path was tested with mocks. Live acceptance and publication remain pending, and the existing `v0.3.1` tag requires owner resolution. See the [P0-4 completion report](development/reports/P0-4-completion-report.md).
 
 - [ ] FGK-009 — Package and test on the real account. Publish both validated ZIPs only after explicit owner approval. (P0-5)
 
