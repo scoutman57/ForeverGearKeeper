@@ -276,6 +276,30 @@ test('FGK-005 default overlay stays bottom-left and clears on reuse', function(f
  assert(f.stackCount:IsShown() and f.stackCount.point[1] == 'BOTTOMRIGHT' and f.stackCount.text == '1')
 end)
 
+test('P0-5 combined backpack accepts an indexed item iterator', function(f)
+ local bags = f.env.ContainerFrameCombinedBags
+ function bags:EnumerateValidItems() return ipairs({f.bagButton}) end
+ local icon = find(f.frames, 'texture', padlock)
+ f.command('lockmode strict')
+ assert(f.addon.nativeStatus(f.entry('bag-a')) == 'Yes (FGK)' and icon:IsShown())
+ assert(f.addon.setOverride(f.entry('bag-a'), 'unlocked') and not icon:IsShown())
+end)
+
+test('P0-5 combined backpack discovers nested item buttons without a working iterator', function(f)
+ local bags = f.env.ContainerFrameCombinedBags
+ local holder = f.newFrame('Frame', nil, bags)
+ f.bagButton.parent = holder
+ function holder:GetChildren() return f.bagButton end
+ function bags:GetChildren() return holder end
+ function bags:EnumerateValidItems() error('iterator unavailable in this fixture') end
+ local icon = find(f.frames, 'texture', padlock)
+ f.command('lockmode strict')
+ assert(f.addon.nativeStatus(f.entry('bag-a')) == 'Yes (FGK)' and icon:IsShown())
+ bags.EnumerateValidItems = nil
+ assert(f.addon.setOverride(f.entry('bag-a'), 'unlocked') and not icon:IsShown())
+ assert(f.addon.setOverride(f.entry('bag-a'), 'locked') and icon:IsShown())
+end)
+
 test('FGK-005 Baganator exact, aggregate, cached and recycled widgets', function(f)
  local widget = assert(f.widgets.fgk_small_lock)
  assert(widget.options.corner == 'bottom_left')

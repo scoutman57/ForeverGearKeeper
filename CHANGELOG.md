@@ -12,3 +12,4 @@ The TOC at `source/ForeverGearKeeper.toc` identifies version 0.3.1. Existing sou
 - Added validated release builds for the versioned ZIP and the identical `ForeverGearKeeper.zip` download, with SHA-256 checksums for both. GitHub Actions can publish the assets after explicit owner authorization for a matching version tag.
 - Automatic native protection is now the default. FGK's Unlock button releases FGK's lock and exempts that item copy across scans and reloads. Lock and Automatic restore the chosen protection. Existing per-copy overrides and explicit protection-off settings are preserved.
 - Manual Lock, Unlock and Automatic actions now report the item and native lock result in chat. Deferred or unverified changes are identified separately.
+- The default combined backpack accepts indexed and button-only item iterators and can find visible slot buttons when the iterator is unavailable.

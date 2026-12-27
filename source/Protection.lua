@@ -43,12 +43,29 @@ local function update(b)
  local bags,bank,equip,mail=api.counts(api.key(e.name));local total=bags+bank+equip+(mail or 0)
  m.count:SetText("x"..math.max(total,e.qty));m.count:SetShown(db.showMarkers==true and state~="OTHER")
  m.lock:SetSize(db.lockSize or 12,db.lockSize or 12);m.lock:SetShown(A.lockStatus(e)==true)
+ return true
+end
+local function isFrame(value)
+ return (type(value)=="table" or type(value)=="userdata") and type(value.IsShown)=="function"
 end
 local function eachFrame(f)
- if not f or not f.IsShown or not f:IsShown() then return end
- if f.EnumerateValidItems then
-  -- Generic iterators can have three return values; use the actual iterator inside pcall.
-  pcall(function()for button in f:EnumerateValidItems() do update(button) end end)
+ if not f or not f.IsShown or not f:IsShown() or not f.EnumerateValidItems then return end
+ local updated=false
+ -- Container iterators can yield a button directly or an index and a button.
+ local ok=pcall(function()
+  for first,second in f:EnumerateValidItems() do
+   local button=isFrame(first) and first or second
+   if isFrame(button) and update(button) then updated=true end
+  end
+ end)
+ return ok and updated
+end
+local function walkBagButtons(frame,depth)
+ if depth>5 or not frame.GetChildren then return end
+ for _,child in ipairs({frame:GetChildren()}) do
+  if isFrame(child) and child:IsShown() then
+   if location(child) then update(child) else walkBagButtons(child,depth+1) end
+  end
  end
 end
 local function bankPanel(panel)
@@ -67,7 +84,8 @@ function A.updateMarkers()
  if not api.db() then return end
  for b in pairs(marked) do clear(b) end
  for n in pairs(equipmentSlots) do local b=_G[n];if b and b:IsVisible() then update(b) end end
- eachFrame(ContainerFrameCombinedBags)
+ local combined=ContainerFrameCombinedBags
+ if isFrame(combined) and combined:IsShown() and not eachFrame(combined) then pcall(walkBagButtons,combined,0) end
  if ContainerFrameContainer and ContainerFrameContainer.ContainerFrames then for _,f in pairs(ContainerFrameContainer.ContainerFrames) do eachFrame(f) end end
  for i=1,13 do local f=_G["ContainerFrame"..i];eachFrame(f);if f and f:IsShown() and not f.EnumerateValidItems then for j=1,40 do local b=_G["ContainerFrame"..i.."Item"..j];if b then update(b) end end end end
  if api.bankOpen() then local panel=_G.BankPanel or (BankFrame and (BankFrame.BankPanel or BankFrame));eachFrame(panel);bankPanel(panel) end
