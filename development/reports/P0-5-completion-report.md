@@ -71,6 +71,8 @@ Record the client build, package digest, enabled addons and versions, and visibl
 | Auctionator inactive | In visible Blizzard Buy, issue one explicit `/fgk search <item>` and confirm the request feedback where supported. Leave Buy or stop the job using `/fgk ahstop` if testing a queued scan. FGK should stop queued searches. | Pending |
 | Auctionator active, then all supported optional addons active | Try FGK search, Scan AH and full scan in Blizzard Buy. Expect guidance or cached prices, with no competing browse, pagination or replication. Use Auctionator's manual search to confirm it still works. Check known and missing price results and an unresolved favorite. If testing an explicit known-key favorite, restore its prior state. Recheck FGK's lock display, AH Alt-click behavior and inventory. | Pending |
 
+Owner screenshot observation: the FGK section for Impervious Giant shows `Recommendation: KEEP`, recommended sets, `Locked: No`, `Status: Needs Review`, `FGK owned: 1 (Bag 0 | Bank 1 | Mail 0)` and a `First seen` timestamp. The `Cached:` and `FGK policy:` lines are absent from that section. The installed build and enabled addon configuration were not supplied, so the screenshot is partial tooltip evidence and does not complete a matrix row.
+
 Owner result summary: pending. Record acceptance explicitly after reviewing the matrix.
 
 ## Compatibility and safety
