@@ -105,12 +105,34 @@ end
 function A.refreshProtection()
  A.syncLocks();if A.updateMarkers then A.updateMarkers() end;if A.refreshBaganator then A.refreshBaganator() end;if A.refreshMain then A.refreshMain() end
 end
+local function reportOverride(e,value)
+ local item=e.link or e.name
+ if value=='automatic' then
+  api.say('Automatic protection restored for '..item..'. Locked: '..A.nativeStatus(e)..'.')
+  return
+ end
+ local locked,source=A.lockStatus(e)
+ if value=='locked' and locked==true then
+  if source=='FGK' then api.say('Locked '..item..'.')
+  else api.say(item..' is already locked. Lock source unknown.') end
+ elseif value=='unlocked' and locked==false then
+  api.say('Unlocked '..item..'. It will stay exempt from automatic protection.')
+ else
+  local action=value=='locked' and 'Lock' or 'Unlock'
+  local result
+  if InCombatLockdown and InCombatLockdown() then result='Native lock changes wait until combat ends.'
+  elseif locked==nil then result='Native lock status could not be verified.'
+  elseif locked then result='The item is still natively locked.'
+  else result='The item is still natively unlocked.' end
+  api.say(action..' override saved for '..item..'. '..result)
+ end
+end
 function A.setOverride(e,value)
  if not liveLocation(e) then api.say('A verified live item copy is required. Open bank or collect mail first.');return false end
  if value~='locked' and value~='unlocked' and value~='automatic' then return false end
  db().lockOverrides[e.guid]=value~='automatic' and value or nil
  if value=='locked' then db().vendorApproved[e.guid]=nil end
- api.say(e.name..': '..value);A.refreshProtection();return true
+ A.refreshProtection();reportOverride(e,value);return true
 end
 function A.toggleLock(e)
  if not e then return end;A.setOverride(e,A.lockPolicy(e) and 'unlocked' or 'locked')

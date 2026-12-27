@@ -123,6 +123,7 @@ local function setup(saved)
    env.SlashCmdList.FOREVERGEARKEEPER(command)
    return messages[#messages]
   end,
+  lastMessage = function() return messages[#messages] end,
   tooltip = function(owner, guid)
    tooltip:SetOwner(owner)
    addon.postTooltip(tooltip, {hyperlink = link, guid = guid})
@@ -336,6 +337,7 @@ test('P0-5 protection starts automatically and Unlock survives scans and reload'
  local panel = find(f.frames, 'name', 'FGKSetManager')
  local unlock = find(f.frames, 'text', 'Unlock', panel)
  unlock.scripts.OnClick(unlock)
+ assert(f.lastMessage():find('Unlocked '..link..'.', 1, true))
  assert(f.addon.nativeStatus(f.entry('bag-a')) == 'No' and f.locked['bag-b'])
  assert(not icon:IsShown())
  f.command('scan')
@@ -345,10 +347,12 @@ test('P0-5 protection starts automatically and Unlock survives scans and reload'
  assert(not reloaded.locked['bag-a'] and reloaded.db.lockOverrides['bag-a'] == 'unlocked')
  local lock = find(f.frames, 'text', 'Lock', panel)
  lock.scripts.OnClick(lock)
+ assert(f.lastMessage():find('Locked '..link..'.', 1, true))
  assert(f.addon.nativeStatus(f.entry('bag-a')) == 'Yes (FGK)' and icon:IsShown())
  f.addon.openItem(f.entry('bag-b'))
  unlock.scripts.OnClick(unlock)
  assert(f.addon.nativeStatus(f.entry('bag-b')) == 'Yes (Unknown)' and #f.unlockCalls == 1)
+ assert(f.lastMessage():find('The item is still natively locked.', 1, true))
 end, {})
 
 test('P0-5 prior Advisory profiles preserve unlocks and can pause automatic protection', function(f)
@@ -359,10 +363,12 @@ test('P0-5 prior Advisory profiles preserve unlocks and can pause automatic prot
  local automatic = find(f.frames, 'text', 'Automatic', panel)
  automatic.scripts.OnClick(automatic)
  assert(f.locked['bag-a'] and f.db.lockOverrides['bag-a'] == nil)
+ assert(f.lastMessage():find('Automatic protection restored for '..link..'. Locked: Yes (FGK).', 1, true))
  f.setCombat(true)
  local unlock = find(f.frames, 'text', 'Unlock', panel)
  unlock.scripts.OnClick(unlock)
  assert(f.locked['bag-a'])
+ assert(f.lastMessage():find('Native lock changes wait until combat ends.', 1, true))
  f.setCombat(false)
  f.event('PLAYER_REGEN_ENABLED')
  assert(not f.locked['bag-a'])
@@ -374,6 +380,15 @@ test('P0-5 prior Advisory profiles preserve unlocks and can pause automatic prot
  f.command('guard off')
  assert(not f.locked['bag-a'] and f.locked['bag-b'])
 end, {lockMode = 'preview', lockOverrides = {['bag-a'] = 'unlocked'}, reviewDecisions = {['bag-a'] = 'Keep'}})
+
+test('P0-5 lock feedback distinguishes a saved override from a native lock', function(f)
+ local entry = f.entry('bag-a')
+ assert(f.addon.setOverride(entry, 'locked'))
+ assert(f.lastMessage():find('Lock override saved for '..link..'. The item is still natively unlocked.', 1, true))
+ f.env.C_Item.IsLocked = nil
+ assert(f.addon.setOverride(entry, 'unlocked'))
+ assert(f.lastMessage():find('Native lock status could not be verified.', 1, true))
+end)
 
 test('FGK-007 minimap clicks, Admin checkbox, slash restore and reload', function(f)
  local minimap = find(f.frames, 'name', 'FGKMinimapButton')
