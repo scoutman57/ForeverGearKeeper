@@ -46,7 +46,7 @@ git diff --exit-code -- source/ForeverGearKeeper.toc
 git diff --check
 ```
 
-Ten Lua syntax checks, 56 Lua regression cases and 17 packaging tests passed with zero failures. The P0-1 historical tooltip comparison passed another 20 cases. Both refreshed ZIPs have SHA-256 `2838f349891d85f628b9b925ac77f36a89891e374ed2ab852e44097722a9b4d0`. The extraction matched the current source tree in a temporary directory outside the game installation. Earlier packages used digests `e6f089bf5196be74ec2c9c8ab512b73b02d43fd96a508d52d0bf9ba4d152528d` for the automatic-protection build and `d099e67a5f6b4a5388dffde03e14b11b83882e80ad5f8a31b9d17ee71590ba6b` for the initial test build.
+Ten Lua syntax checks, 58 Lua regression cases and 17 packaging tests passed with zero failures. The P0-1 historical tooltip comparison passed another 20 cases. Both refreshed ZIPs have SHA-256 `6a1673bc8efbf2e83107ee3d632be652f8e2c3a9d4b7e3c1b28adbc0da13699c`. The extraction matched the current source tree in a temporary directory outside the game installation. The prior chat-feedback ZIP used digest `2838f349891d85f628b9b925ac77f36a89891e374ed2ab852e44097722a9b4d0`. Earlier packages used `e6f089bf5196be74ec2c9c8ab512b73b02d43fd96a508d52d0bf9ba4d152528d` for the automatic-protection build and `d099e67a5f6b4a5388dffde03e14b11b83882e80ad5f8a31b9d17ee71590ba6b` for the initial test build.
 
 ## Owner installation and rollback
 
@@ -73,7 +73,9 @@ Record the client build, package digest, enabled addons and versions, and visibl
 
 ### Chat feedback retest
 
-The owner requested chat messages for lock actions. The mocks cover successful locking and unlocking, an externally held lock, an unavailable status API, disabled enforcement, combat deferral and restoring Automatic. On the refreshed ZIP, the owner's screenshot shows FGK confirming Lock and Unlock for Deep Fried Plantains. The owner observed the item icon appear grey while locked, but no separate padlock. Chat feedback and the native lock cycle pass for that item. The bag view used for this retest remains unconfirmed, and the live padlock remains open. The packaged texture matches the source file byte for byte.
+The owner requested chat messages for lock actions. The mocks cover successful locking and unlocking, an externally held lock, an unavailable status API, disabled enforcement, combat deferral and restoring Automatic. On the chat-feedback ZIP, the owner's screenshot shows FGK confirming Lock and Unlock for Deep Fried Plantains. The owner observed the item icon appear grey while locked, but no separate padlock. Chat feedback and the native lock cycle pass for that item. The owner confirmed Baganator and the other lock addon were disabled.
+
+The default combined backpack path previously only read the first iterator return value as a button. The new mocked cases reproduce the missing padlock with an index-and-button iterator and with an unavailable iterator (20 passes and 2 failures before the change). FGK now accepts both iterator shapes and can look for visible item buttons below the combined backpack. All 22 cases in the updated suite pass. Confirm the bottom-left padlock appears and clears on Lock and Unlock in the default bags with the refreshed ZIP. The live iterator shape and the live result remain unverified.
 
 ### Owner observations on the automatic-protection ZIP before chat feedback
 
@@ -113,4 +115,4 @@ Owner testing of the updated ZIP and live acceptance are the next outstanding FG
 
 ## Git and handoff
 
-The initial preparation required no runtime change. Automatic protection is in implementation commit `dba92af3a4e44ae6a511f9de9ea99fbfc2566139`. The chat feedback follow-up is in implementation commit `5f26277ec49b00cc6ca7b9161389c39841075d18`. FGK-009 stays open for P0-5 owner testing. Publication remains contingent on later authorization.
+The initial preparation required no runtime change. Automatic protection is in implementation commit `dba92af3a4e44ae6a511f9de9ea99fbfc2566139`. Chat feedback is in `5f26277ec49b00cc6ca7b9161389c39841075d18`. The default backpack fix is in `935b8a093f505d315de77a67ed9c9415063b033b`. FGK-009 stays open for P0-5 owner testing. Publication remains contingent on later authorization.
