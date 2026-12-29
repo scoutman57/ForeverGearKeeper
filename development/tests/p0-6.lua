@@ -455,5 +455,17 @@ test('closing the merchant withdraws the buyback offer', function(f)
  guarded(f);f.merchant(true);f.sell(f.bag(0, 1));f.merchant(false);assert(not f.offer():IsShown())
 end)
 
+test('window lists show item icons, a placeholder when unknown, and none on headings', function(f)
+ local window
+ for _, frame in ipairs(f.frames) do if frame.name == 'ForeverGearKeeperFrame' then window = frame end end
+ f.command('protection')
+ assert(not window.rows[1].icon:IsShown(), 'heading')
+ local seen = {};for i = 2, #window.rows do local row = window.rows[i];if row:IsShown() then assert(row.icon:IsShown());seen[row.icon.texture] = true end end
+ assert(seen[590001] and seen[590002])
+ f.command('favorites');assert(window.rows[2].icon.texture:find('QuestionMark', 1, true))
+ assert(not window.rows[1].icon:IsShown(), 'a reused row must clear its icon')
+ for _, row in ipairs(f.addon.test.buildRows(true)) do assert(not row.icon) end
+end)
+
 print(string.format('%d passed, %d failed', passed, failed))
 if failed > 0 then os.exit(1) end

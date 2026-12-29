@@ -707,7 +707,21 @@ receiveBrowse=function(event)
 end
 local function syncFavorites() startAHJob(true) end
 local function addFavoriteRow(r) startAHJob(true,{r}) end
-local function line(text,details,action) return {text=text,details=details,action=action} end
+local function line(text,details,action,icon) return {text=text,details=details,action=action,icon=icon} end
+-- Built-in lists store names only. Owned, mailed and auctioned copies supply the item ID;
+-- otherwise the client can still resolve the name of an item it has already loaded.
+local function iconResolver()
+ local ids={}
+ for id,h in pairs(db.mailHistory) do if h.name then ids[key(h.name)]=id end end
+ for k,ik in pairs(db.ahKeys) do ids[k]=ik.itemID end
+ for _,e in ipairs(live) do if e.id then ids[key(e.name)]=e.id end end
+ return function(name)
+  local item=ids[key(name)] or name;local icon
+  if C_Item.GetItemIconByID then local ok,found=pcall(C_Item.GetItemIconByID,item);icon=ok and found end
+  if not icon and C_Item.GetItemInfoInstant then local ok,_,_,_,_,found=pcall(C_Item.GetItemInfoInstant,item);icon=ok and found end
+  return icon or "Interface\\Icons\\INV_Misc_QuestionMark"
+ end
+end
 local function locationCounts(k)
  return "Bag "..((bagCounts[k] or 0)+(equippedCounts[k] or 0)).." | Bank "..(bankCounts[k] or 0).." | Mail "..(mailCounts[k] or 0)
 end
@@ -742,7 +756,8 @@ local function exportDetails(e)
  return #parts>0 and " | "..table.concat(parts," | ") or ""
 end
 local function buildRows(forExport)
- local rows={};local function add(t,d,a) rows[#rows+1]=line(t,d,a) end
+ local iconOf=not forExport and iconResolver()
+ local rows={};local function add(t,d,a,name) rows[#rows+1]=line(t,d,a,iconOf and name and iconOf(name) or nil) end
  if mode=="Inventory" or mode=="Protection" then
   local tmp={}
   for _,e in ipairs(live) do local state,reason=classification(e); if state~="OTHER" or mode=="Protection" or e.where=="Mail" then tmp[#tmp+1]={e=e,state=state,reason=reason} end end
@@ -751,32 +766,32 @@ local function buildRows(forExport)
    local k=key(e.name);local canToggle=not ineligible(e);local label=" [Manage]"
    local loc=e.where.." "..e.slot
    if e.where=="Mail" then loc=loc..(mailOpen and mailReady and " (open)" or " (cached)")..(e.sender and " from "..e.sender or "")..((e.cod or 0)>0 and " | COD "..gold(e.cod) or "") end
-   add(color..x.state.."|r  "..e.name.."  x"..e.qty..(mode=="Protection" and label or ""),loc.." | "..(forExport and locationCounts(k) or ("Owned "..(counts[k] or 0).." | Mail "..(mailCounts[k] or 0))).." | "..x.reason..(forExport and exportDetails(e) or ""),function() if A.openItem then A.openItem(e) end end)
+   add(color..x.state.."|r  "..e.name.."  x"..e.qty..(mode=="Protection" and label or ""),loc.." | "..(forExport and locationCounts(k) or ("Owned "..(counts[k] or 0).." | Mail "..(mailCounts[k] or 0))).." | "..x.reason..(forExport and exportDetails(e) or ""),function() if A.openItem then A.openItem(e) end end,e.name)
   end
   if mode=="Protection" then
    local present={};for _,e in ipairs(live) do present[key(e.name)]=true end
-   for k in pairs(db.keep) do if not present[k] then local n=k;add("|cff7dd69bMANUAL|r "..n.." [Remove manual]","Not currently in scanned inventory",function()changeProtection(n,false)end) end end
+   for k in pairs(db.keep) do if not present[k] then local n=k;add("|cff7dd69bMANUAL|r "..n.." [Remove manual]","Not currently in scanned inventory",function()changeProtection(n,false)end,n) end end
    table.insert(rows,1,line("Protection manager: click a row for item protection and gear assignments","FGK never locks items. Protection cancels destroying an item; Unprotect exempts this copy, Automatic restores the default."))
   end
  elseif mode=="Set" then
   add("FGK category: "..tostring(categoryFilter),"Manually assigned copies only. Click any item to edit its assignments. Missing copies are not automatically removed.")
   local found={}
   for _,e in ipairs(live) do if e.guid and db.gearAssignments[e.guid] and db.gearAssignments[e.guid][categoryFilter] then
-   found[e.guid]=true;local st,reason=classification(e);add(e.name,e.where.." "..e.slot.." | "..st.." | "..reason..(forExport and exportDetails(e) or ""),function()A.openItem(e)end)
+   found[e.guid]=true;local st,reason=classification(e);add(e.name,e.where.." "..e.slot.." | "..st.." | "..reason..(forExport and exportDetails(e) or ""),function()A.openItem(e)end,e.name)
   end end
-  for g,t in pairs(db.gearAssignments) do if t[categoryFilter] and not found[g] then local m=db.assignmentItems and db.assignmentItems[g];add((m and m.name or "Previously assigned item").." (not scanned)","Open bank or return this item to the character; assignment retained.") end end
+  for g,t in pairs(db.gearAssignments) do if t[categoryFilter] and not found[g] then local m=db.assignmentItems and db.assignmentItems[g];add((m and m.name or "Previously assigned item").." (not scanned)","Open bank or return this item to the character; assignment retained.",nil,m and m.name) end end
  elseif mode=="Vendor" then
   add("To Vendor — click a row to approve / undo", "Only explicitly approved, unlocked live copies appear in Baganator. No automatic selling. Open bank to approve bank items.")
   for _,e in ipairs(live) do local state,reason=classification(e)
    if (e.where=="Bag" or e.where=="Bank") and (state=="VENDOR" or (e.guid and db.lockOverrides[e.guid]=="unlocked" and (e.sell or 0)>0) or (state=="UNUSABLE" and (e.sell or 0)>0) or state=="SELL?" or (state=="REVIEW" and e.equip and e.equip~="" and (e.sell or 0)>0)) then
-    add((state=="VENDOR" and "|cffff9566APPROVED|r " or "|cffffd28aREVIEW|r ")..e.name,e.where.." "..e.slot.." | "..reason,function()toggleVendor(e)end)
+    add((state=="VENDOR" and "|cffff9566APPROVED|r " or "|cffffd28aREVIEW|r ")..e.name,e.where.." "..e.slot.." | "..reason,function()toggleVendor(e)end,e.name)
    end
   end
  elseif mode=="Favorites" then
   add("Add missing AH targets to Blizzard Favorites", "Click here to add all for selected spec. Existing favorites are preserved; supplies first, then upgrades. With Auctionator: cached keys only; search unresolved items manually in Blizzard Buy. Without Auctionator: search in Blizzard Buy.",syncFavorites)
   for _,r in ipairs(favoriteRows()) do
    local ik=db.ahKeys[r.k];local ok,fav=false,false;if ik and ahOpen and C_AuctionHouse and C_AuctionHouse.IsFavoriteItem then ok,fav=pcall(C_AuctionHouse.IsFavoriteItem,ik) end;fav=ok and fav
-   add((fav and "|cff7dd69bFAVORITE|r " or "|cffffd28aADD|r ")..r.name,r.why..(ik and " | AH key known" or " | Missing key; manual Buy search with Auctionator"),function()addFavoriteRow(r)end)
+   add((fav and "|cff7dd69bFAVORITE|r " or "|cffffd28aADD|r ")..r.name,r.why..(ik and " | AH key known" or " | Missing key; manual Buy search with Auctionator"),function()addFavoriteRow(r)end,r.name)
   end
  elseif mode=="Gear" then
   local list=selection=="All" and specs or {selection}
@@ -784,15 +799,15 @@ local function buildRows(forExport)
   for _,s in ipairs(list) do for _,r in ipairs(A.gear[s]) do
    local k=key(r.name);listed[k]=true;local owned=counts[k] or 0;local mailed=mailCounts[k] or 0;local p=db.market[k]
    local status=owned>0 and "|cff7dd69bOWNED|r " or mailed>0 and "|cff83c9ffIN MAIL|r " or "|cffffd28aMISSING|r "
-   add(status..s.." #"..r.rank.." "..r.slot..": "..r.name,r.source.." | "..(forExport and locationCounts(k) or ("Owned "..owned.." / Mail "..mailed))..(mailed>0 and " (collect first)" or "")..(p and " | AH low "..gold(p.min) or "").." | "..(r.why or "")..((r.note and r.note~="") and " | "..r.note or ""))
+   add(status..s.." #"..r.rank.." "..r.slot..": "..r.name,r.source.." | "..(forExport and locationCounts(k) or ("Owned "..owned.." / Mail "..mailed))..(mailed>0 and " (collect first)" or "")..(p and " | AH low "..gold(p.min) or "").." | "..(r.why or "")..((r.note and r.note~="") and " | "..r.note or ""),nil,r.name)
   end end
-  for _,e in ipairs(db.mail or {}) do if not listed[key(e.name)] and e.equip and e.equip~="" then local st,why=classification(e);add("|cff83c9ffIN MAIL|r "..e.name.." x"..e.qty,"Mailbox "..e.slot.." | "..st.." | "..why) end end
+  for _,e in ipairs(db.mail or {}) do if not listed[key(e.name)] and e.equip and e.equip~="" then local st,why=classification(e);add("|cff83c9ffIN MAIL|r "..e.name.." x"..e.qty,"Mailbox "..e.slot.." | "..st.." | "..why,nil,e.name) end end
  elseif mode=="Mail" then
   add("Mailbox snapshot: "..age(db.mailAt), (mailOpen and mailReady and "Open mailbox" or "Cached / open mailbox to refresh")..(db.mailPartial and " | Partial inbox or uncached links" or "").." | Attachments are separate from usable owned inventory. No mail is collected automatically.")
-  for _,e in ipairs(db.mail or {}) do local st,why=classification(e);add("IN MAIL: "..e.name.." x"..e.qty,"Message "..e.slot..(e.sender and " | From "..e.sender or "")..((e.cod or 0)>0 and " | COD "..gold(e.cod) or "").." | "..st.." | "..why) end
+  for _,e in ipairs(db.mail or {}) do local st,why=classification(e);add("IN MAIL: "..e.name.." x"..e.qty,"Message "..e.slot..(e.sender and " | From "..e.sender or "")..((e.cod or 0)>0 and " | COD "..gold(e.cod) or "").." | "..st.." | "..why,nil,e.name) end
   local hist={};for id,h in pairs(db.mailHistory) do hist[#hist+1]={id=id,h=h} end;table.sort(hist,function(a,b)return a.h.name<b.h.name end)
   add("Previously observed mail attachments", "Historical record, not additional inventory or loot history.")
-  for _,x in ipairs(hist) do local h=x.h;add(h.name,"First mail observation: "..age(h.firstAt).." | Last observation: "..age(h.lastAt)) end
+  for _,x in ipairs(hist) do local h=x.h;add(h.name,"First mail observation: "..age(h.firstAt).." | Last observation: "..age(h.lastAt),nil,h.name) end
  elseif mode=="Supplies" or mode=="Shopping" then
   local target=targetRows();local names={};for k in pairs(target) do names[#names+1]=k end;table.sort(names)
   local total,unpriced=0,0
@@ -801,13 +816,13 @@ local function buildRows(forExport)
     local isAH=r.method:find("AH",1,true);local state=missing==0 and "|cff7dd69bREADY|r" or "|cffffd28aNEED "..missing.."|r"
     local price= (isAH and missing>0) and (cost and (gold(cost)..(covered<missing and " partial ("..covered..")" or " est.")) or (min and ("from "..gold(min).." each (not total)") or "unpriced")) or r.method
     if isAH and missing>0 then total=total+(cost or 0);if covered<missing then unpriced=unpriced+1 end end
-    add(state.."  "..r.name.."  "..have.."/"..r.qty.."  |  "..price,r.spec.." | "..(forExport and locationCounts(k) or ("Bags/equipped "..((bagCounts[k] or 0)+(equippedCounts[k] or 0)).." / bank "..(bankCounts[k] or 0).." / mail "..(mailCounts[k] or 0)))..((mailCounts[k] or 0)>0 and " (collect before buying)" or "").." | "..r.note,mode=="Supplies" and function() ui.command:SetText("qty "..r.name.." = "..r.qty);ui.command:SetFocus() end or (isAH and function() searchAH(r.name) end or nil))
+    add(state.."  "..r.name.."  "..have.."/"..r.qty.."  |  "..price,r.spec.." | "..(forExport and locationCounts(k) or ("Bags/equipped "..((bagCounts[k] or 0)+(equippedCounts[k] or 0)).." / bank "..(bankCounts[k] or 0).." / mail "..(mailCounts[k] or 0)))..((mailCounts[k] or 0)>0 and " (collect before buying)" or "").." | "..r.note,mode=="Supplies" and function() ui.command:SetText("qty "..r.name.." = "..r.qty);ui.command:SetFocus() end or (isAH and function() searchAH(r.name) end or nil),r.name)
    end
   end
   if mode=="Shopping" then table.insert(rows,1,line("|cffd99b49AH estimated subtotal: "..gold(total).."|r",unpriced.." lines unpriced or partial; excludes vendor/farm items. Browse minimums are not quantity quotes; verify prices in Buy tab.")) end
  elseif mode=="Market" then
   local names={};for k in pairs(db.market) do names[#names+1]=k end;table.sort(names)
-  for _,k in ipairs(names) do local r=db.market[k];local owned=counts[k] or 0; if known[k] or prereq[k] or db.custom[k] or supplyNames[k] or db.extra[k] then add((owned>0 and "OWNED " or "MISSING ")..(watch[k] or k).."  |  "..gold(r.min).." each","AH quantity "..r.qty..(r.auctionatorCache and " | Auctionator cached price; live quantity unknown" or r.browseOnly and " | Browse minimum; not a full price quote" or "").." | "..(known[k] and table.concat(known[k],"; ") or "Protected / custom")) end end
+  for _,k in ipairs(names) do local r=db.market[k];local owned=counts[k] or 0; if known[k] or prereq[k] or db.custom[k] or supplyNames[k] or db.extra[k] then add((owned>0 and "OWNED " or "MISSING ")..(watch[k] or k).."  |  "..gold(r.min).." each","AH quantity "..r.qty..(r.auctionatorCache and " | Auctionator cached price; live quantity unknown" or r.browseOnly and " | Browse minimum; not a full price quote" or "").." | "..(known[k] and table.concat(known[k],"; ") or "Protected / custom"),nil,watch[k] or k) end end
  end
  if query~="" then local filtered={}; for _,r in ipairs(rows) do if key(r.text.." "..(r.details or "")):find(key(query),1,true) then filtered[#filtered+1]=r end end;rows=filtered end
  return rows
@@ -919,8 +934,12 @@ refresh=function()
  ui.status:SetText(mode.." / "..selection.." | Bank: "..age(db.bankAt).." | Mail: "..age(db.mailAt).." | AH prices: "..age(db.marketAt).."\n"..(ahStatus or db.ahLastResult or (ahOpen and "AH open - Scan AH or Add AH Favorites" or "AH closed")).." | Last response: "..age(db.ahResponseAt))
  local rows=buildRows();local height=0
  for i,r in ipairs(rows) do local b=ui.rows[i];if not b then
-  b=CreateFrame("Button",nil,ui.child);b:SetWidth(790);b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight");b.head=b:CreateFontString(nil,"OVERLAY","GameFontHighlight");b.head:SetPoint("TOPLEFT",6,-5);b.head:SetWidth(775);b.head:SetJustifyH("LEFT");b.head:SetWordWrap(true);b.detail=b:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");b.detail:SetPoint("TOPLEFT",b.head,"BOTTOMLEFT",0,-3);b.detail:SetWidth(775);b.detail:SetJustifyH("LEFT");b.detail:SetTextColor(.7,.74,.8);b.detail:SetWordWrap(true);ui.rows[i]=b end
-  b:ClearAllPoints();b:SetPoint("TOPLEFT",ui.child,"TOPLEFT",0,-height);b.head:SetText(r.text);b.detail:SetText(r.details or "");local h=math.max(39,b.head:GetStringHeight()+b.detail:GetStringHeight()+13);b:SetHeight(h);height=height+h;b:SetScript("OnClick",r.action);b:Show()
+  b=CreateFrame("Button",nil,ui.child);b:SetWidth(790);b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight");b.head=b:CreateFontString(nil,"OVERLAY","GameFontHighlight");b.head:SetPoint("TOPLEFT",6,-5);b.head:SetWidth(775);b.head:SetJustifyH("LEFT");b.head:SetWordWrap(true);b.detail=b:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall");b.detail:SetPoint("TOPLEFT",b.head,"BOTTOMLEFT",0,-3);b.detail:SetWidth(775);b.detail:SetJustifyH("LEFT");b.detail:SetTextColor(.7,.74,.8);b.detail:SetWordWrap(true);b.icon=b:CreateTexture(nil,"ARTWORK");b.icon:SetSize(28,28);b.icon:SetPoint("TOPLEFT",6,-5);b.icon:SetTexCoord(.07,.93,.07,.93);ui.rows[i]=b end
+  b:ClearAllPoints();b:SetPoint("TOPLEFT",ui.child,"TOPLEFT",0,-height)
+  -- Rows are reused, so every refresh sets or clears the icon and the text beside it.
+  local inset=r.icon and 34 or 0;b.icon:SetShown(r.icon~=nil);if r.icon then b.icon:SetTexture(r.icon) end
+  b.head:ClearAllPoints();b.head:SetPoint("TOPLEFT",6+inset,-5);b.head:SetWidth(775-inset);b.detail:SetWidth(775-inset)
+  b.head:SetText(r.text);b.detail:SetText(r.details or "");local h=math.max(39,b.head:GetStringHeight()+b.detail:GetStringHeight()+13);b:SetHeight(h);height=height+h;b:SetScript("OnClick",r.action);b:Show()
  end
  for i=#rows+1,#ui.rows do ui.rows[i]:Hide() end
  ui.child:SetHeight(math.max(1,height));ui.scroll:UpdateScrollChildRect()

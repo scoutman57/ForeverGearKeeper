@@ -30,6 +30,7 @@ local function setup(saved)
  function methods:GetFrameLevel() return 1 end
  function methods:GetStringHeight() return 12 end
  methods.CreateFontString = frame
+ methods.CreateTexture = frame
  local env = setmetatable({
   ForeverGearKeeperDB = saved, SlashCmdList = {}, UISpecialFrames = {},
   print = function(message) messages[#messages + 1] = message end,
