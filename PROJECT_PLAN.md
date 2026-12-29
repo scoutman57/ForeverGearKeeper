@@ -1,6 +1,6 @@
 # ForeverGearKeeper — Project plan
 
-The baseline is v0.3.1 in `source/ForeverGearKeeper.toc`. The plan tracks 50 numbered addon items and the P0-0 repository organization task. Existing Lua features should be retained, not rewritten without evidence. Later release numbers are proposed.
+The baseline is v0.3.1 in `source/ForeverGearKeeper.toc`. The plan tracks 54 numbered addon items and the P0-0 repository organization task. Existing Lua features should be retained, not rewritten without evidence. Later release numbers are proposed.
 
 Checkboxes are evidence-based; completion reports distinguish code/static checks from owner live testing. Milestone dependencies and prompts are indexed in AGENT_PROMPTS.md.
 
@@ -42,6 +42,14 @@ P0-4 passed local and GitHub branch validation. The publishing path was tested w
 
 P0-5 local archives have been rebuilt and validated with the owner-requested automatic protection and per-copy Unlock. The owner test matrix, installation and rollback steps are in the [P0-5 report](development/reports/P0-5-completion-report.md). Owner live verification, acceptance and publication remain pending.
 
+- [ ] FGK-051 — **Release blocker.** Restore normal inventory use while FGK is enabled. (P0-6)
+  - [x] Remove native item locks and frames over item buttons.
+  - [x] Add regression tests that fail on the previous runtime.
+  - [x] Build matching local ZIPs and checksums.
+  - [ ] Owner confirms moving, equipping, banking, set switching and looting in the live client.
+
+P0-6 replaces the automatic native protection described in P0-2 and P0-5. See the [audit](development/reports/P0-6-engineering-audit.md) and [completion report](development/reports/P0-6-completion-report.md).
+
 ## v0.4.0 — Gear categories and equipment management
 
 - [ ] FGK-010 — Verify automatic creation of class-specific gear categories. (P1-1)
@@ -66,9 +74,11 @@ P0-5 local archives have been rebuilt and validated with the owner-requested aut
 
 - [ ] FGK-019 — Investigate account-wide and alternate-character inventory. (P2-1)
 
-- [ ] FGK-020 — Verify persistent GUID-based item locks. (P2-2)
+- [ ] FGK-020 — Verify persistent GUID-based item protection. (P2-2)
 
 - [ ] FGK-021 — Test selling, auctioning, trading and disenchanting protection. (P2-2)
+
+- [ ] FGK-052 — Design protection against selling and other disposal that never locks items or covers item buttons. (P2-2)
 
 - [ ] FGK-022 — Improve duplicate gear and replacement detection. (P2-2)
 
@@ -79,6 +89,10 @@ P0-5 local archives have been rebuilt and validated with the owner-requested aut
 - [ ] FGK-024 — Expand verified WoW Forever BiS datasets. (P3-1)
 
 - [ ] FGK-025 — Support pre-raid and raid-phase gear recommendations. (P3-1)
+
+- [ ] FGK-053 — Extend pre-raid rankings from three to five per slot, from verified sources. (P3-1)
+
+- [ ] FGK-054 — Add a verified Balance ranking list. (P3-1)
 
 - [ ] FGK-026 — Improve specialization-specific stat scoring. (P3-2)
 
