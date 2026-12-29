@@ -3,8 +3,9 @@ WoW Forever 1.60.1 / Interface 16001 / English client
 
 IMPORTANT: Read TESTING.txt first. FGK does not lock items. Protected items can
 always be moved, equipped, banked and switched by equipment sets. Protection
-cancels the destroy confirmation for a protected item. It does NOT block
-selling, trading, mailing, auctioning or disenchanting. Use Unprotect to exempt
+cancels the destroy confirmation for a protected item, and blocks right-click
+selling and disenchanting it. It does NOT block trading, mailing, auctioning,
+macros or other addons. Use Unprotect to exempt
 one copy, /fgk guard off to pause protection, or /fgk lockmode advisory for
 recommendations only. The notes below describe earlier releases; descriptions
 of automatic locks and merchant guards there no longer apply.

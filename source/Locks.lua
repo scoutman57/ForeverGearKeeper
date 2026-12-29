@@ -55,12 +55,13 @@ function A.setReview(e,decision)
  A.refreshProtection();A.openItem(e)
 end
 local function enforcing() local d=db();return d and d.guardEnabled~=false and d.lockMode~='preview' end
+A.enforcing=enforcing
 function A.refreshProtection()
  if A.updateMarkers then A.updateMarkers() end;if A.refreshBaganator then A.refreshBaganator() end;if A.refreshMain then A.refreshMain() end
 end
 local function reportOverride(e,value)
  local item=e.link or e.name;local text
- if value=='locked' then text='Protected '..item..'. You can still move, equip, bank and sell it.'
+ if value=='locked' then text='Protected '..item..'. You can still move, equip and bank it.'
  elseif value=='unlocked' then text='Unprotected '..item..'. It stays exempt from automatic protection.'
  else text='Automatic protection restored for '..item..'.' end
  if not enforcing() then text=text..' Protection is currently advisory or paused.' end
@@ -151,7 +152,7 @@ function A.managementCommand(cmd,rest)
  elseif cmd=='lockmode' then
   if rest=='advisory' then rest='preview' elseif rest=='automatic' or rest=='context' then rest='strict' end
   if rest~='preview' and rest~='strict' then
-   api.say('Use advisory (recommendations only) or automatic (also cancels destroying a protected item). Neither mode locks items.')
+   api.say('Use advisory (recommendations only) or automatic (also blocks destroying, vendoring and disenchanting protected items). Neither mode locks items.')
   else
    d.lockMode=rest
    if rest~='preview' then d.guardEnabled=true end
@@ -164,7 +165,7 @@ function A.managementCommand(cmd,rest)
   for b=0,4 do for i=1,safe(C_Container.GetContainerNumSlots,b) or 0 do local x=safe(C_Container.GetContainerItemInfo,b,i);if x and x.isLocked==true then n=n+1 end end end
   local widget=A.baganatorLockStatus and A.baganatorLockStatus()
   local mode=d.guardEnabled==false and d.lockMode~='preview' and 'Protection paused' or 'Mode '..modeLabel(d.lockMode)
-  api.say(mode..'; FGK does not lock items. Items the client reports as locked: '..n..' in bags.'..(widget and ' '..widget or ''))
+  api.say(mode..'; FGK does not lock items. Items the client reports as locked: '..n..' in bags.'..(A.guardStatus and ' '..A.guardStatus() or '')..(widget and ' '..widget or ''))
  elseif cmd=='locksize' then local n=tonumber(rest);if n then d.lockSize=math.max(8,math.min(20,n));A.refreshProtection() end
  elseif cmd=='markers' then d.showMarkers=rest=='on';A.refreshProtection()
  elseif cmd=='altclick' then d.altClick=rest~='off'

@@ -27,6 +27,22 @@ Destroy check, using a cheap item: /fgk protection, select it, choose Protect,
 then drag it out of the bags. The destroy prompt should close with a chat
 message, and the item should still be movable. Never confirm a destroy prompt.
 
+SALE AND DISENCHANT GUARD TEST - AFTER THE TEST ABOVE PASSES
+Use a cheap item you can afford to lose, set to Protect in /fgk protection.
+Repeat with Baganator on and off. To rule the guard out, use /fgk guard off.
+ 1. At a merchant, right-click it. Expect "Sale blocked" and no sale. If it does
+    sell, buy it back.
+ 2. With the merchant open, drag it to another bag slot, then onto your character
+    slot if it is gear. Hover it: the tooltip should still appear.
+ 3. Drag it onto the merchant. Expect a Buy back button. Click it, then check the
+    item is still protected; the client may treat it as a new copy.
+ 4. Close the merchant. Right-click must work normally again.
+ 5. With an enchanter: start Disenchant and click the item. Expect "Disenchant
+    blocked". Press Escape. Do this only with an item you can afford to lose.
+ 6. /fgk lockstatus should say both kinds of blocking are ready.
+Open /fgk and check the icons in each list. A question mark means the client has
+not identified that item yet.
+
 TOOLTIP AND ASSIGNMENT TEST
 - Hover Bleak Howler Armguards: separate Pre-Raid BiS: #3 Resto - Wrists,
   Recommendation, Lock, owned counts, history. Built-in list not universal BiS.
@@ -59,18 +75,19 @@ COMMANDS
 /fgk setrename OLD = NEW          rename custom category
 /fgk setdelete NAME               remove category (not the gear)
 /fgk loadout NAME                 request native snapshot of equipped gear
-/fgk lockmode advisory/automatic  recommendations only, or destroy protection
+/fgk lockmode advisory/automatic  recommendations only, or item protection
 /fgk lockstatus                   current mode and client-locked item count
 /fgk locksize 12                  padlock size (8–20 pixels; Baganator may scale)
 /fgk altclick off/on              toggle Alt+left-click protection shortcut
 /fgk markers on/off               optional classification/ownership markers
-/fgk guard off/on                 pause/resume destroy protection
+/fgk guard off/on                 pause/resume all protection
 /fgk reviewlock on/off            include REVIEW items in protection
 /fgk scan                         refresh inventory / native memberships
 
 LIMITATIONS
-FGK does not block selling, trading, mailing, auctioning or disenchanting.
-Destroy protection is inactive in combat, and in gamepad mode it only warns.
+FGK does not block trading, mailing, auctioning, gamepad menus, macros or other
+addons. Protection is inactive in combat, and in gamepad mode the destroy check
+only warns. The sale guard needs the default merchant window to be visible.
 No automatic buyback or automatic sale. Baganator's exact widgets require live
 validation.
 No guarantee of blocking every operation or a direct delete API. Do not assume

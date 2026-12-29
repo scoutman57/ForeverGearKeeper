@@ -19,7 +19,8 @@ local function setup(options)
  options = options or {}
  local addon, frames, timers, messages, hooks, widgets = {}, {}, {}, {}, {}, {}
  local calls = {lock = 0, unlock = 0, tooltips = 0, refresh = 0, clear = 0, infoScans = 0}
- local state = {combat = false, alt = false, ah = false, gamepad = false}
+ local state = {combat = false, alt = false, ah = false, gamepad = false, merchant = false}
+ local buyback, now = {}, 0
  local slots = {['0:1'] = {guid = 'a', id = 90001}, ['0:2'] = {guid = 'b', id = 90002}, ['6:1'] = {guid = 'bank', id = 90001}}
  local worn = {[1] = {guid = 'helm', id = 90003}}
  -- The client process keeps item locks across /reload, so the fixture can carry them over.
@@ -48,6 +49,12 @@ local function setup(options)
  function methods:SetFrameLevel(level) self.level = level end
  function methods:GetFrameLevel() return self.level end
  function methods:SetPoint(...) self.point = {...} end
+ function methods:SetAllPoints(target) self.covers = target end
+ function methods:SetMouseMotionEnabled(on) self.motion = on end
+ function methods:IsObjectType(kind) return self.kind == kind end
+ function methods:GetFrameStrata() return 'MEDIUM' end
+ if not options.noPassThrough then function methods:SetPassThroughButtons(...) self.pass = {};for _, b in ipairs({...}) do self.pass[b] = true end end
+ else function methods:SetPassThroughButtons() error('synthetic: unavailable') end end
  function methods:SetTexture(texture) self.texture = texture end
  function methods:SetText(text) self.text = text end
  function methods:GetText() return self.text or '' end
@@ -107,6 +114,11 @@ local function setup(options)
   InputUtil = {IsGamepadUIEnabled = function() return state.gamepad end},
   GetInventoryItemLink = function(_, slot) if worn[slot] then return linkFor(worn[slot].id) end end,
   CursorHasItem = function() return cursor ~= nil end,
+  GetTime = function() return now end, GetMouseFoci = function() return {state.hover} end,
+  MerchantFrame = {IsShown = function() return state.merchant end},
+  SpellCanTargetItem = function() return state.spell ~= nil end, C_Spell = {GetTargetSpellID = function() return state.spell or 0 end},
+  GetNumBuybackItems = function() return #buyback end, GetBuybackItemLink = function(i) return buyback[i] and linkFor(buyback[i].id) end,
+  BuybackItem = function(i) calls.buyback = (calls.buyback or 0) + 1;slots['0:3'] = table.remove(buyback, i) end,
   ClearCursor = function() calls.clear = calls.clear + 1;if cursor then locked[cursor.item.guid] = nil;cursor = nil end end,
   C_Cursor = {GetCursorItem = function() return cursor and cursor.loc end},
   hooksecurefunc = function(target, handler) assert(type(target) == 'string');hooks[target] = handler end,
@@ -129,6 +141,7 @@ local function setup(options)
     local id = tonumber(item) or tonumber(tostring(item):match('item:(%d+)'));local g = id and gear[id]
     if g and not g.uncached then return g.name, linkFor(id), 3, 60, nil, nil, nil, nil, g.equip, nil, 1, 4 end
    end,
+   GetItemIconByID = function(item) return tonumber(item) and 500000 + item or nil end,
    GetItemStats = function() return {ITEM_MOD_STAMINA_SHORT = 5} end,
    GetItemGUID = function(loc) local item = itemAt(loc);return item and item.guid end,
    IsLocked = function(loc) local item = itemAt(loc);return item ~= nil and locked[item.guid] == true end,
@@ -159,19 +172,21 @@ local function setup(options)
  local f = {addon = addon, env = env, calls = calls, state = state, slots = slots, worn = worn, locked = locked, frames = frames,
   buttons = buttons, widgets = widgets, hooks = hooks, wrist = wrist, messages = messages}
  function f.event(name, ...) for _, frame in ipairs(frames) do if frame.events[name] then frame.scripts.OnEvent(frame, name, ...) end end end
- function f.tick(seconds) for _, frame in ipairs(frames) do if frame.scripts.OnUpdate then frame.scripts.OnUpdate(frame, seconds or 1) end end end
+ function f.tick(seconds) now = now + (seconds or 1);for _, frame in ipairs(frames) do if frame.scripts.OnUpdate and frame.shown then frame.scripts.OnUpdate(frame, seconds or 1) end end end
  function f.timers() local due = timers;timers = {};for _, run in ipairs(due) do run() end;return #due end
  function f.settle() f.tick();f.timers();f.tick() end
  function f.command(text) env.SlashCmdList.FOREVERGEARKEEPER(text);return messages[#messages] end
  function f.entry(guid) for _, e in ipairs(addon.inventoryAPI.live()) do if e.guid == guid then return e end end end
  -- A press goes to the highest visible mouse-enabled frame anchored to the button.
- local function target(button)
+ local function target(button, mouseButton)
   local top = button
-  for _, frame in ipairs(frames) do if frame.parent == button and frame.mouse and frame:IsVisible() and frame.level > top.level then top = frame end end
+  for _, frame in ipairs(frames) do if (frame.parent == button or frame.covers == button) and frame.mouse and not (frame.pass and frame.pass[mouseButton]) and frame:IsVisible() and frame.level > top.level then top = frame end end
   return top
  end
+ function f.hover(button) state.hover = button;f.tick(.01) end
  function f.press(button, loc)
-  if target(button) ~= button then return false, 'click intercepted' end
+  f.hover(button)
+  if target(button, 'LeftButton') ~= button then return false, 'click intercepted' end
   if state.alt then env.HandleModifiedItemClick(linkFor(itemAt(loc).id), loc);return false, 'modified click' end
   local ok = pickup(loc);f.event('CURSOR_CHANGED');return ok
  end
@@ -180,6 +195,20 @@ local function setup(options)
   f.settle()
   local ok = f.press(toButton, to);f.event('BAG_UPDATE_DELAYED');f.settle();return ok
  end
+ -- A right-click sells at a merchant and equips elsewhere; any click targets an item spell.
+ function f.click(button, loc, mouseButton)
+  f.hover(button);local top = target(button, mouseButton)
+  if top ~= button then top.scripts.OnMouseUp(top, mouseButton);return 'blocked' end
+  if state.spell then slots[key(loc)] = nil;return 'cast' end
+  if mouseButton == 'RightButton' then
+   if state.merchant then f.sell(loc);return 'sold' end
+   return 'used'
+  end
+ end
+ function f.sell(loc) buyback[#buyback + 1] = slots[key(loc)];slots[key(loc)] = nil;f.event('BAG_UPDATE_DELAYED');f.settle() end
+ function f.merchant(open) state.merchant = open;f.event(open and 'MERCHANT_SHOW' or 'MERCHANT_CLOSED');f.settle() end
+ function f.target(spell) state.spell = spell;f.event('CURRENT_SPELL_CAST_CHANGED') end
+ function f.offer() local o = env.FGKBuybackOffer or nil;for _, frame in ipairs(frames) do if frame.name == 'FGKBuybackOffer' then o = frame end end;return o end
  function f.use(loc) local item = itemAt(loc);return item ~= nil and not locked[item.guid] end
  function f.equipSet() for _, item in pairs(slots) do if locked[item.guid] then return false end end;return true end
  function f.destroy(which)
@@ -218,7 +247,7 @@ for _, mode in ipairs(modes) do
 end
 for _, context in ipairs({'MERCHANT_SHOW', 'AUCTION_HOUSE_SHOW'}) do
  test('normal inventory works during ' .. context, function(f)
-  f.state.ah = context == 'AUCTION_HOUSE_SHOW';f.event(context);f.settle();normalInventory(f)
+  f.state.ah = context == 'AUCTION_HOUSE_SHOW';f.state.merchant = context == 'MERCHANT_SHOW';f.event(context);f.settle();normalInventory(f)
  end)
 end
 test('normal inventory works after manually protecting every copy', function(f)
@@ -372,6 +401,59 @@ end, {before = function(env)
   return frame
  end
 end})
+
+-- Sale and disenchant guard. 'a' is protected; 'b' is exempted.
+local function guarded(f) f.addon.setOverride(f.entry('a'), 'locked');f.addon.setOverride(f.entry('b'), 'unlocked') end
+test('a right-click cannot sell a protected item, and exempt items still sell', function(f)
+ guarded(f);f.merchant(true)
+ assert(f.click(f.buttons[1], f.bag(0, 1), 'RightButton') == 'blocked' and f.slots['0:1'].guid == 'a')
+ assert(f.messages[#f.messages]:find('Sale blocked', 1, true))
+ assert(f.click(f.buttons[2], f.bag(0, 2), 'RightButton') == 'sold')
+ assert(not f.offer(), 'an exempt sale needs no buyback offer')
+end)
+test('protected items can be moved and swapped while a merchant is open', function(f)
+ guarded(f);f.merchant(true);normalInventory(f)
+end)
+test('the shield is gone as soon as the merchant closes, even without a close event', function(f)
+ guarded(f);f.merchant(true);f.click(f.buttons[1], f.bag(0, 1), 'RightButton')
+ f.state.merchant = false;assert(f.click(f.buttons[1], f.bag(0, 1), 'RightButton') == 'used')
+ f.merchant(true);f.merchant(false);assert(f.click(f.buttons[1], f.bag(0, 1), 'RightButton') == 'used')
+end)
+test('the shield follows the item when a button is reused under a still mouse', function(f)
+ guarded(f);f.merchant(true);assert(f.click(f.buttons[1], f.bag(0, 1), 'RightButton') == 'blocked')
+ f.slots['0:1'], f.slots['0:2'] = f.slots['0:2'], f.slots['0:1']
+ assert(f.click(f.buttons[1], f.bag(0, 1), 'RightButton') == 'sold')
+end)
+test('Advisory, paused protection and combat never block a sale', function(f)
+ guarded(f);f.merchant(true)
+ local function sells() local item = f.slots['0:1'];assert(f.click(f.buttons[1], f.bag(0, 1), 'RightButton') == 'sold');f.slots['0:1'] = item end
+ f.command('lockmode advisory');sells();f.command('lockmode strict');f.command('guard off');sells()
+ f.command('guard on');f.state.combat = true;sells()
+end)
+test('without left-button pass-through no sale shield is created', function(f)
+ guarded(f);f.merchant(true);normalInventory(f)
+ assert(f.click(f.buttons[1], f.bag(0, 1), 'RightButton') == 'sold')
+ assert(f.command('lockstatus'):find('Sale blocking: unavailable', 1, true))
+end, {noPassThrough = true})
+test('Disenchant cannot target a protected item with either button', function(f)
+ guarded(f);f.target(13262)
+ for _, b in ipairs({'LeftButton', 'RightButton'}) do assert(f.click(f.buttons[1], f.bag(0, 1), b) == 'blocked') end
+ assert(f.slots['0:1'].guid == 'a' and f.click(f.buttons[2], f.bag(0, 2), 'LeftButton') == 'cast')
+ f.target(nil)
+ assert(f.press(f.buttons[1], f.bag(0, 1)), 'normal clicks return once the spell ends')
+end)
+test('enchants and armor kits can still target a protected item', function(f)
+ guarded(f);f.target(7418);assert(f.click(f.buttons[1], f.bag(0, 1), 'LeftButton') == 'cast')
+end)
+test('a sale the shield cannot see is offered back but never bought automatically', function(f)
+ guarded(f);f.merchant(true);f.sell(f.bag(0, 1))
+ local offer = f.offer();assert(offer and offer:IsShown() and not f.calls.buyback)
+ for _ = 1, 5 do f.event('MERCHANT_UPDATE');f.settle() end;assert(#f.addon.guardTest.offers() == 1 and not f.calls.buyback)
+ offer.buy.scripts.OnClick();assert(f.calls.buyback == 1 and f.slots['0:3'].guid == 'a' and not offer:IsShown())
+end)
+test('closing the merchant withdraws the buyback offer', function(f)
+ guarded(f);f.merchant(true);f.sell(f.bag(0, 1));f.merchant(false);assert(not f.offer():IsShown())
+end)
 
 print(string.format('%d passed, %d failed', passed, failed))
 if failed > 0 then os.exit(1) end

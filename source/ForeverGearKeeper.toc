@@ -14,3 +14,5 @@ Protection.lua
 Baganator.lua
 
 Minimap.lua
+
+Guard.lua

@@ -120,6 +120,7 @@ local function scan(automatic)
  db.baselineDone=true;if bankOpen and db.bankAt then db.bankBaselineDone=true end
  if A.updateMarkers then A.updateMarkers() end
  if A.refreshBaganator then A.refreshBaganator(automatic) end
+ if A.afterScan then A.afterScan() end
 end
 -- Utility gear is never classified solely by combat stats or item level.
 local utilityIDs={[273817]="Grave-digging tool",[7005]="Skinning tool",[12225]="Fishing pole"}
