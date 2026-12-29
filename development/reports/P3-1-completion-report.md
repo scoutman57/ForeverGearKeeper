@@ -29,7 +29,7 @@
 |---|---|---|
 | FGK-053: up to five pre-raid items per slot and specialization | Pass offline | 334 rows. Bear and Cat idols have three; Restoration two-handers and off-hands have four |
 | Several guides used and disagreements shown | Pass offline | BIS_SOURCES.md; `test_bis_data.py` |
-| Item IDs, names, stats, effects and set bonuses checked | Pass | 277 ranked names compared with Wowhead's WoW Forever tooltips on 2026-12-29 |
+| Item IDs, names, stats, effects and set bonuses checked | Pass | 276 ranked items compared with Wowhead's WoW Forever tooltips on 2026-12-29 |
 | Forever feral weapon rule | Pass offline | "feral weapons are rated by weapon DPS and not by speed" |
 | Pre-raid separate from owned estimate; no automatic assignment | Pass offline | "a listed item stays only a suggestion" |
 | FGK-024: other classes | Pending | Not in this request |
@@ -42,7 +42,7 @@
 - `python3 development/bis/build.py --check`: rankings match their sources.
 - `luac -p` 5.1.5 on every runtime file: no errors. `git diff --check`: clean.
 - Five deliberate faults were each caught: name-only matching, ignored suffix, low weapon DPS weight, name-only ownership and a raid source.
-- The transcription was compared with the saved guide pages. That found and fixed 24 missing entries, which moved five rows in two slots, and one wrong suffix.
+- The transcription was compared with the saved guide pages. That found and fixed 22 missing entries, which reordered Bear trinkets and Restoration feet. A test also caught one wrong suffix.
 - Not run: anything in the live client. The owner steps are "PRE-RAID LIST TEST" in TESTING.txt.
 
 ## Compatibility and safety
