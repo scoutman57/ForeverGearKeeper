@@ -1,7 +1,7 @@
 -- Run from the repository root with lua development/tests/p0-1.lua.
 -- An optional argument supplies a baseline Protection.lua for exact tooltip comparison.
 local name = 'Bleak Howler Armguards'
-local link = 'item:90001 [' .. name .. ']'
+local link = 'item:13208 [' .. name .. ']'
 local other = 'item:90002 [Synthetic Supply]'
 local now = 1700000000
 local passed, failed = 0, 0
@@ -59,7 +59,7 @@ local function setup(saved)
    GetItemStats = function(item) if item == link then return {ITEM_MOD_STAMINA_SHORT = 12} end end,
    GetItemInfo = function(item)
     if item == other or item == 90002 then return 'Synthetic Supply', other, 1, 1, nil, nil, nil, nil, '', nil, 0, 7 end
-    if item == link or item == 90001 then return name, link, 3, 60, nil, nil, nil, nil, 'INVTYPE_WRIST', nil, 1, 4 end
+    if item == link or item == 13208 then return name, link, 3, 60, nil, nil, nil, nil, 'INVTYPE_WRIST', nil, 1, 4 end
    end,
    GetItemGUID = function(location) return items[location] end,
    IsLocked = function(location) return locked[location] == true end,
@@ -69,12 +69,12 @@ local function setup(saved)
   C_EquipmentSet = {
    GetEquipmentSetIDs = function() return {1, 2} end,
    GetEquipmentSetInfo = function(id) return id == 1 and 'Exact loadout' or 'Unresolved loadout' end,
-   GetItemIDs = function() return {[9] = 90001} end,
+   GetItemIDs = function() return {[9] = 13208} end,
    GetItemLocations = function(id) return {[9] = id == 1 and 10 or -1} end,
   },
   EquipmentManager_UnpackLocation = function() return true, false, true, 1, 0 end,
   GetInboxNumItems = function() return 1, 1 end,
-  GetInboxItem = function(_, slot) if slot == 1 then return name, 90001, nil, 2, 3 end end,
+  GetInboxItem = function(_, slot) if slot == 1 then return name, 13208, nil, 2, 3 end end,
   GetInboxItemLink = function() return link end,
  }, {__index = _G})
  env._G = env
@@ -141,7 +141,7 @@ local bankOwner = {GetBankTabID = function() return 6 end, GetContainerSlotID = 
 local equippedOwner = {GetName = function() return 'CharacterWristSlot' end}
 local bagOwner = {GetBagID = function() return 0 end, GetID = function() return 1 end}
 local ownerParent = {GetParent = function() return bagOwner end}
-legacy.looted[90001] = {at = now - 60}
+legacy.looted[13208] = {at = now - 60}
 local baseline
 if arg[1] then
  local oldAddon = setmetatable({}, {__index = addon})

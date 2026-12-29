@@ -9,11 +9,12 @@ local source = (arg[1] or 'source') .. '/'
 local passed, failed = 0, 0
 
 local gear = {
- [90001] = {name = 'Bleak Howler Armguards', equip = 'INVTYPE_WRIST'},
+ [13208] = {name = 'Bleak Howler Armguards', equip = 'INVTYPE_WRIST'},
  [90002] = {name = 'Synthetic Bracers', equip = 'INVTYPE_WRIST'},
  [90003] = {name = 'Synthetic Helm', equip = 'INVTYPE_HEAD'},
- [90011] = {name = 'Feralheart Cowl', equip = 'INVTYPE_HEAD'},
- [90012] = {name = 'Living Crown', equip = 'INVTYPE_HEAD'},
+ [90020] = {name = 'Bleak Howler Armguards', equip = 'INVTYPE_WRIST'},
+ [226773] = {name = 'Feralheart Cowl', equip = 'INVTYPE_HEAD'},
+ [252561] = {name = 'Living Crown', equip = 'INVTYPE_HEAD'},
 }
 local function linkFor(id) return 'item:' .. id .. ' [' .. gear[id].name .. ']' end
 
@@ -23,7 +24,7 @@ local function setup(options)
  local calls = {lock = 0, unlock = 0, tooltips = 0, refresh = 0, clear = 0, infoScans = 0}
  local state = {combat = false, alt = false, ah = false, gamepad = false, merchant = false}
  local buyback, now = {}, 0
- local slots = {['0:1'] = {guid = 'a', id = 90001}, ['0:2'] = {guid = 'b', id = 90002}, ['6:1'] = {guid = 'bank', id = 90001}}
+ local slots = {['0:1'] = {guid = 'a', id = 13208}, ['0:2'] = {guid = 'b', id = 90002}, ['6:1'] = {guid = 'bank', id = 13208}}
  local worn = {[1] = {guid = 'helm', id = 90003}}
  -- The client process keeps item locks across /reload, so the fixture can carry them over.
  local locked = options.locked or {}
@@ -156,7 +157,7 @@ local function setup(options)
   C_TooltipInfo = {GetHyperlink = function() calls.tooltips = calls.tooltips + 1;return {lines = {{leftText = 'Item'}, {leftText = '+5 Stamina'}}} end},
   C_EquipmentSet = {
    GetEquipmentSetIDs = function() return {1} end, GetEquipmentSetInfo = function() return 'Raid' end,
-   GetItemIDs = function() return {[9] = 90001} end,
+   GetItemIDs = function() return {[9] = 13208} end,
    GetItemLocations = function() return {[9] = options.packed or 0x301} end,
   },
   -- The Forever client defines this and not EquipmentManager_UnpackLocation.
@@ -338,7 +339,7 @@ test('unchanged automatic scans do not redraw Baganator', function(f)
 end)
 test('unrelated and failed item loads do not cause a rescan loop', function(f)
  local before = f.calls.infoScans
- for _ = 1, 5 do f.event('GET_ITEM_INFO_RECEIVED', 12345, true);f.event('GET_ITEM_INFO_RECEIVED', 90001, false);f.settle() end
+ for _ = 1, 5 do f.event('GET_ITEM_INFO_RECEIVED', 12345, true);f.event('GET_ITEM_INFO_RECEIVED', 13208, false);f.settle() end
  assert(f.calls.infoScans == before)
 end)
 test('an item the inventory is waiting for does cause a rescan', function(f)
@@ -466,14 +467,14 @@ test('window lists show item icons, a placeholder when unknown, and none on head
  f.command('protection')
  assert(not window.rows[1].icon:IsShown(), 'heading')
  local seen = {};for i = 2, #window.rows do local row = window.rows[i];if row:IsShown() then assert(row.icon:IsShown());seen[row.icon.texture] = true end end
- assert(seen[590001] and seen[590002])
+ assert(seen[513208] and seen[590002])
  f.command('favorites');assert(window.rows[2].icon.texture:find('QuestionMark', 1, true))
  assert(not window.rows[1].icon:IsShown(), 'a reused row must clear its icon')
  for _, row in ipairs(f.addon.test.buildRows(true)) do assert(not row.icon) end
 end)
 
 -- Specialization view.
-local both = {slots = {['0:1'] = {guid = 'cowl', id = 90011}, ['0:2'] = {guid = 'crown', id = 90012}, ['0:3'] = {guid = 'b', id = 90002}}}
+local both = {slots = {['0:1'] = {guid = 'cowl', id = 226773}, ['0:2'] = {guid = 'crown', id = 252561}, ['0:3'] = {guid = 'b', id = 90002}}}
 local specNames = {'Bear', 'Cat', 'Resto', 'Balance', 'All'}
 local function window(f) for _, frame in ipairs(f.frames) do if frame.name == 'ForeverGearKeeperFrame' then return frame end end end
 local function pick(f, name) window(f).specs[name].scripts.OnClick() end
@@ -528,22 +529,64 @@ test('physical hit and crit gear is not rated as Balance gear', function(f)
  assert(rated('a') and not rated('b'))
 end, {before = function(env)
  env.C_Item.GetItemStats = function(link)
-  if link:find('90001', 1, true) then return {ITEM_MOD_SPELL_POWER_SHORT = 10} end
+  if link:find('13208', 1, true) then return {ITEM_MOD_SPELL_POWER_SHORT = 10} end
   return {ITEM_MOD_HIT_RATING_SHORT = 5, ITEM_MOD_AGILITY_SHORT = 20}
  end
 end})
-test('gear lists are complete, and Balance contains no known raid drops', function(f)
- for name, list in pairs(f.addon.gear) do
-  local expected, seen = {}, {}
+test('gear lists hold at most five sourced, identified, pre-raid items per slot', function(f)
+ for _, name in ipairs({'Bear', 'Cat', 'Resto', 'Balance'}) do
+  local list, count, seen = f.addon.gear[name], {}, {}
   for _, r in ipairs(list) do
-   assert(r.slot and r.name ~= '' and r.source ~= '' and r.why and r.note and r.method, name)
-   expected[r.slot] = (expected[r.slot] or 0) + 1;assert(r.rank == expected[r.slot] and r.rank <= 5, name .. ' ' .. r.name)
+   local label = name .. ' ' .. r.slot .. ' ' .. tostring(r.name)
+   assert(r.name ~= '' and r.source ~= '' and r.why ~= '' and r.note and r.method ~= '', label)
+   assert(math.type(r.id) == 'integer' and r.id > 0, label);assert(r.guides:find('#%d'), label)
+   count[r.slot] = (count[r.slot] or 0) + 1;assert(r.rank == count[r.slot] and r.rank <= 5, label)
    assert(not seen[r.slot .. r.name]);seen[r.slot .. r.name] = true
-   if name == 'Balance' then for _, raid in ipairs({'Hyjal Summit', 'Barrow Deeps', 'Onyxia'}) do assert(not r.source:find(raid, 1, true)) end end
+   for _, raid in ipairs({'Hyjal Summit', 'Barrow Deeps', 'Onyxia'}) do assert(not r.source:find(raid, 1, true), label) end
   end
+  for _, slot in ipairs({'Head', 'Neck', 'Shoulders', 'Back', 'Chest', 'Wrists', 'Hands', 'Waist', 'Legs', 'Feet', 'Ring 1', 'Ring 2', 'Trinket 1', 'Trinket 2', 'Weapon (2H)'}) do
+   assert((count[slot] or 0) >= 4, name .. ' ' .. slot)
+  end
+  assert(count.Idol >= 3)
+ for _, r in ipairs(list) do if r.rank == 1 and r.slot:find(' 1$') then assert(not seen[r.slot:gsub('1$', '2') .. r.name], r.name) end end
  end
  assert(#f.addon.consumables.Balance > 0)
 end)
+
+local function listed(f, id, name)
+ local out = {};for _, r in ipairs(f.addon.inventoryAPI.ranks({id = id, link = 'item:' .. id .. ' [' .. name .. ']', name = name})) do out[#out + 1] = r.role .. ' #' .. r.rank .. ' ' .. r.slot end
+ return table.concat(out, ', ')
+end
+test('an item is ranked by its ID, not by a name shared across versions', function(f)
+ assert(listed(f, 19595, "Dryad's Wrist Bindings"):find('Balance #2 Wrists', 1, true))
+ assert(listed(f, 19597, "Dryad's Wrist Bindings") == '')
+ assert(listed(f, 12543, 'Songstone of Ironforge') ~= '' and listed(f, 12543, 'Songstone of Ironforge') == listed(f, 12545, 'Eye of Orgrimmar'))
+ assert(listed(f, 13258, 'Slaghide Gauntlets of the Champion') == 'Bear #2 Hands' and listed(f, 13258, 'Slaghide Gauntlets of the Whale') == '')
+ assert(listed(f, 13258, 'Slaghide Gauntlets of Magic'):find('^Balance #%d Hands$'))
+end)
+local function weapons(link)
+ local id = tonumber(link:match('item:(%d+)'))
+ return id == 13208 and {'Speed 3.60', '(50.00 damage per second)'} or {'Speed 2.00', '(56.00 damage per second)'}
+end
+test('feral weapons are rated by weapon DPS and not by speed', function(f)
+ local function rank(guid, role) for _, r in ipairs(f.addon.inventoryAPI.ownedRanks(f.entry(guid))) do if r.role == role then return r.rank end end end
+ for _, role in ipairs({'Bear', 'Cat'}) do assert(rank('b', role) == 1 and rank('a', role) == 2, role) end
+end, {before = function(env)
+ env.C_Item.GetItemStats = function(link) return {ITEM_MOD_ATTACK_POWER_SHORT = link:find('13208', 1, true) and 80 or 0, ITEM_MOD_STAMINA_SHORT = 5} end
+ env.C_TooltipInfo.GetHyperlink = function(link) local l = weapons(link);return {lines = {{leftText = 'Weapon'}, {leftText = l[1]}, {leftText = l[2]}}} end
+end})
+test('a listed item stays only a suggestion, separate from the owned estimate', function(f)
+ local e = f.entry('cowl');local api, sets = f.addon.inventoryAPI, f.addon.sets
+ assert(#api.ranks(e) > 0 and #sets.recommend(e) > 0 and #sets.assigned(e) == 0)
+ for _, r in ipairs(api.ranks(e)) do assert(r.guides) end
+ for _, r in ipairs(api.ownedRanks(e)) do assert(not r.slot and not r.guides) end
+end, both)
+test('the Gear list names the guides and counts only the listed version as owned', function(f)
+ for _, b in ipairs(f.frames) do if b.text == 'Gear' and b.scripts.OnClick then window(f):Show();b.scripts.OnClick() end end
+ pick(f, 'Resto');local found
+ for _, row in ipairs(window(f).rows) do if row:IsShown() and row.head.text:find('Bleak Howler Armguards', 1, true) then found = row.head.text end end
+ assert(found and found:find('MISSING', 1, true), found)
+end, {slots = {['0:1'] = {guid = 'low', id = 90020}}})
 
 print(string.format('%d passed, %d failed', passed, failed))
 if failed > 0 then os.exit(1) end

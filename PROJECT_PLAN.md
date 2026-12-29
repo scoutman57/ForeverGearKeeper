@@ -90,10 +90,14 @@ P0-6 replaces the automatic native protection described in P0-2 and P0-5. See th
 ## v0.6.0 — Gear intelligence and BiS
 
 - [ ] FGK-024 — Expand verified WoW Forever BiS datasets. (P3-1)
+  - [x] Druid pre-raid lists for all four specializations, with checked item IDs and sources.
+  - [ ] Other classes, and owner live test.
 
 - [ ] FGK-025 — Support pre-raid and raid-phase gear recommendations. (P3-1)
 
 - [ ] FGK-053 — Extend pre-raid rankings from three to five per slot, from verified sources. (P3-1)
+  - [x] Up to five per slot from five guides, with offline tests. Idols (Bear, Cat) and Resto two-handers and off-hands have fewer because the guides list fewer.
+  - [ ] Owner live test.
 
 - [ ] FGK-054 — Add a Balance ranking list and working specialization views. Moved into v0.3.2 at the owner's request.
   - [x] Add the sourced pre-raid list, buttons, highlight and saved selection, with offline tests.

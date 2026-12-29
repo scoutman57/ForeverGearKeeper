@@ -3,7 +3,7 @@
 local source = (arg[1] or 'source') .. '/'
 local name = 'Bleak Howler Armguards'
 local key = name:lower()
-local link = 'item:90001 [' .. name .. ']'
+local link = 'item:13208 [' .. name .. ']'
 local auctionName = 'Synthetic AH Target'
 local auctionKey = auctionName:lower()
 local auctionLink = 'item:90002 [' .. auctionName .. ']'
@@ -89,7 +89,7 @@ local function setup(beforeLoad)
   },
   C_Item = {
    GetItemInfo = function(item)
-    if item == name or item == link or item == 90001 then
+    if item == name or item == link or item == 13208 then
      return name, link, 3, 60, nil, nil, nil, nil, 'INVTYPE_WRIST', nil, 1, 4
     end
     if item == auctionName or item == auctionLink or item == 90002 then
@@ -104,7 +104,7 @@ local function setup(beforeLoad)
   },
   GetInventoryItemLink = function(_, slot) if slot == 9 then return link end end,
   GetInboxNumItems = function() return 1, 1 end,
-  GetInboxItem = function(_, slot) if slot == 1 then return name, 90001, nil, 2, 3 end end,
+  GetInboxItem = function(_, slot) if slot == 1 then return name, 13208, nil, 2, 3 end end,
   GetInboxItemLink = function() return link end,
   C_Cursor = {GetCursorItem = function() return '0:1' end},
   StaticPopup_Show = noop,
@@ -196,7 +196,7 @@ test('standalone inventory, recommendations, assignments, review and cached coun
  f.event('MAIL_CLOSED')
  f.runTimers(.3)
  assert(f.db.bankAt and f.db.mailAt and f.addon.lockStatus(f.entry('bank-a')) == nil)
- assert(f.addon.inventoryAPI.idCounts(90001).Mail == 2)
+ assert(f.addon.inventoryAPI.idCounts(13208).Mail == 2)
  assert(#f.writes == 0)
 end)
 

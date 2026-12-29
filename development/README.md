@@ -14,6 +14,7 @@ lua development/tests/p0-1.lua
 lua development/tests/p0-2.lua
 lua development/tests/p0-3.lua
 lua development/tests/p0-6.lua
+python3 development/bis/build.py --check
 ```
 
 ## Build and verify release assets

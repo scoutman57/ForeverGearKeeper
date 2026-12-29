@@ -20,7 +20,7 @@ local function itemID(s) return s and tonumber(s:match("item:(%d+)")) end
 local function say(s) print("|cffd99b49FGK:|r "..s) end
 local function gold(n) if not n then return "--" end; return string.format("%.2fg",n/10000) end
 local function age(t) if not t then return "never" end; return date("%m/%d %H:%M",t) end
-for _,s in ipairs(specs) do for _,r in ipairs(A.gear[s]) do local k=key(r.name); known[k]=known[k] or {}; table.insert(known[k],s.." #"..r.rank.." "..r.slot); watch[k]=r.name end end
+for _,s in ipairs(specs) do for _,r in ipairs(A.gear[s]) do local k=key(r.name); known[k]=known[k] or {}; table.insert(known[k],s.." #"..r.rank.." "..r.slot); watch[k]=r.name;if r.altName then known[key(r.altName)]=known[k] end end end
 for _,n in ipairs(A.prereqs) do prereq[key(n)]=true;watch[key(n)]=n end
 for _,rows in pairs(A.consumables) do for _,r in ipairs(rows) do watch[key(r.name)]=r.name;supplyNames[key(r.name)]=true end end
 local function info(link)
@@ -259,8 +259,11 @@ end
 -- Ordinary gear: protect strong current options by role, not every historical item.
 -- Score only known stats. Scores are for retention, never automatic vendor approval.
 local profileWeights={
- Bear={STA=2.5,ARMOR=.12,AGI=1.5,STR=.65,DEFENSE=3,DODGE=15,HIT=12,CRIT=4,EXPERTISE=9,AP=.28,DPS=2},
- Cat={STA=.15,ARMOR=.01,AGI=1.1,STR=1,INT=.1,SPI=.1,AP=.42,HIT=11,CRIT=12,EXPERTISE=9,HASTE=6.5,DPS=4},
+ -- WoW Forever gives bears and cats their weapon's DPS and ignores its speed, so weapon DPS
+ -- is worth 14 attack power in both forms and speed is never scored.
+ -- Bear: Wowhead's WoW Forever tank weights (2026-12-06), with 10 rating as 1%.
+ Bear={STA=1,ARMOR=.174,AGI=.433,STR=.486,DEFENSE=.876,DODGE=1.07,HIT=6.88,CRIT=3.63,HASTE=3.58,EXPERTISE=17.76,AP=.221,DPS=3.093},
+ Cat={STA=.15,ARMOR=.01,AGI=1.1,STR=1,INT=.1,SPI=.1,AP=.42,HIT=11,CRIT=12,EXPERTISE=9,HASTE=6.5,DPS=5.88},
  Resto={STA=.2,INT=1,SPI=.9,HEAL=1,SPELL=.8,MP5=2.4,CRIT=3,HASTE=2},
  -- Spell power equivalents from Wowhead's WoW Forever Balance stat guide (2026-12-05).
  Balance={SPELL=1,HIT=11.73,CRIT=10.82,HASTE=9.66,PEN=1.98,INT=.27,SPI=.05},
@@ -399,9 +402,16 @@ local function recommendation(e)
  if e.quality<=2 and e.ilvl<45 and (e.sell or 0)>0 then return "SELL?","Low-level non-listed gear; manual review required before sale" end
  return "REVIEW","Unranked gear; potential upgrade, resistance, PvP or special effect" 
 end
+-- Some rewards share one name across level versions, so the item ID decides when both sides
+-- have one. A random-suffix item also needs the listed suffix in its name.
+local function isListed(r,e)
+ local id=e.id or itemID(e.link)
+ if r.id and id then return (id==r.id or id==r.alt) and (not r.suffix or key(r.name)==key(e.name)) end
+ return key(r.name)==key(e.name)
+end
 local function ranks(e)
  local out={};if UnitClass and select(2,UnitClass("player"))~="DRUID" then return out end
- for _,role in ipairs(specs) do for _,r in ipairs(A.gear[role] or {}) do if key(r.name)==key(e.name) then out[#out+1]={role=role,rank=r.rank,slot=r.slot,source=r.source} end end end;return out
+ for _,role in ipairs(specs) do for _,r in ipairs(A.gear[role] or {}) do if isListed(r,e) then out[#out+1]={role=role,rank=r.rank,slot=r.slot,source=r.source,guides=r.guides} end end end;return out
 end
 local function classification(e)
  local state,reason=recommendation(e)
@@ -827,10 +837,16 @@ local function buildRows(forExport)
  elseif mode=="Gear" then
   local list=selection=="All" and specs or {selection}
   local listed={}
+  local function have(r)
+   if not r.id or r.suffix then return counts[key(r.name)] or 0,mailCounts[key(r.name)] or 0 end
+   local owned,mailed=0,0
+   for _,id in ipairs({r.id,r.alt}) do local x=idCounts[id];if x then owned=owned+(x.Bag or 0)+(x.Bank or 0)+(x.Equipped or 0);mailed=mailed+(x.Mail or 0) end end
+   return owned,mailed
+  end
   for _,s in ipairs(list) do for _,r in ipairs(A.gear[s]) do
-   local k=key(r.name);listed[k]=true;local owned=counts[k] or 0;local mailed=mailCounts[k] or 0;local p=db.market[k]
+   local k=key(r.name);listed[k]=true;local owned,mailed=have(r);local p=db.market[k]
    local status=owned>0 and "|cff7dd69bOWNED|r " or mailed>0 and "|cff83c9ffIN MAIL|r " or "|cffffd28aMISSING|r "
-   add(status..s.." #"..r.rank.." "..r.slot..": "..r.name,r.source.." | "..(forExport and locationCounts(k) or ("Owned "..owned.." / Mail "..mailed))..(mailed>0 and " (collect first)" or "")..(p and " | AH low "..gold(p.min) or "").." | "..(r.why or "")..((r.note and r.note~="") and " | "..r.note or ""),nil,r.name)
+   add(status..s.." #"..r.rank.." "..r.slot..": "..r.name,r.source.." | "..(forExport and locationCounts(k) or ("Owned "..owned.." / Mail "..mailed))..(mailed>0 and " (collect first)" or "")..(p and " | AH low "..gold(p.min) or "").." | "..(r.why or "")..((r.note and r.note~="") and " | "..r.note or "")..(r.guides and " | Guides: "..r.guides or ""),nil,r.name)
   end end
   for _,e in ipairs(db.mail or {}) do if not listed[key(e.name)] and e.equip and e.equip~="" then local st,why=classification(e);local note,suggested=specText(e);add("|cff83c9ffIN MAIL|r "..e.name.." x"..e.qty..note,"Mailbox "..e.slot.." | "..st.." | "..why..suggested,nil,e.name) end end
  elseif mode=="Mail" then

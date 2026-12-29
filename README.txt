@@ -77,11 +77,16 @@ COMMANDS
 /fgk help                         Command summary
 
 DATA AND LIMITS
-- Bear and Resto use Saphrag's existing spreadsheet (Dec 24 2026), with its
-  uncertain acquisition notes preserved; Cat is a provisional guide-based list.
-- No profession-exclusive Engineering, Blacksmithing or Enchanting equipment
-  included as recommended targets. Tradable crafts are allowed. Not a complete
-  all-class database or dynamically verified profession filter. For English names.
+- Pre-raid lists hold up to five items per slot for Bear, Cat, Resto and Balance.
+  FGK combines five WoW Forever guides, linked below; no single guide publishes
+  this exact order. The Gear list shows each guide's own placement. Horde versions
+  of a reward count as the listed Alliance item.
+- Pre-raid lists and "Owned estimate" are separate. The estimate only compares
+  gear you own. Neither one ever assigns an item to a gear set.
+- Bears and cats get their weapon's DPS and ignore its speed in WoW Forever, so
+  the owned estimate does the same.
+- Some listed items need a profession to make or wear; the row says so. Druid only,
+  and random-suffix items match by English name.
 - Some quests compete: Mark of Tyranny vs Blackhand's Breadth; Fordring's Seal
   vs Mark of Fordring; Horn of Ve'han vs Ring of Nature's Cycles. Do not pursue
   already forfeited quest rewards. Ranked rows can be alternatives, not simultaneous
@@ -110,7 +115,21 @@ https://www.wowhead.com/forever/guide/classes/druid/balance/bis-gear
 https://www.wowhead.com/forever/guide/classes/druid/balance/stat-priority-pve-dps
 https://www.wowhead.com/forever/guide/classes/druid/balance/enchants-consumables-pve-dps
 https://www.method.gg/wow-forever/class-guides/feral-dps-druid/bis-gear-and-stats
-https://warperia.com/guides/forever-feral-druid-dps-pre-raid-bis/
+https://www.method.gg/wow-forever/class-guides/feral-tank-druid/bis-gear-and-stats
+https://www.method.gg/wow-forever/class-guides/restoration-druid/bis-gear-and-stats
+https://www.method.gg/wow-forever/class-guides/balance-druid/bis-gear-and-stats
+https://www.icy-veins.com/wow-forever/feral-druid-melee-dps-and-tank-pve-gear-best-in-slot
+https://www.icy-veins.com/wow-forever/restoration-druid-healer-pve-gear-best-in-slot
+https://www.icy-veins.com/wow-forever/balance-druid-ranged-dps-pve-gear-best-in-slot
+https://conquestcapped.com/guides/wow-forever/wow-forever-feral-tank-druid-bis/
+https://conquestcapped.com/guides/wow-forever/wow-forever-feral-druid-bis/
+https://conquestcapped.com/guides/wow-forever/wow-forever-restoration-druid-bis/
+https://conquestcapped.com/guides/wow-forever/wow-forever-balance-druid-bis/
+https://mobalytics.gg/wow-forever/bis-lists/feral-druid-tank
+https://mobalytics.gg/wow-forever/bis-lists/feral-druid-dps
+https://mobalytics.gg/wow-forever/bis-lists/restoration-druid
+https://mobalytics.gg/wow-forever/bis-lists/balance-druid
+https://worldofwarcraft.blizzard.com/en-gb/news/24301515/world-of-warcraft-forever-class-deep-dives-hunter-and-druid
 https://www.wowhead.com/forever/guide/classes/druid/feral/enchants-consumables-pve-tank
 https://www.wowhead.com/forever/guide/classes/druid/feral/enchants-consumables-pve-dps
 

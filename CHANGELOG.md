@@ -7,6 +7,10 @@ Includes every 0.3.1 correction below. Pending owner confirmation in the live cl
 - The specialization buttons now affect every gear list. In Inventory and Protection, the selected specialization's listed gear and best owned items (a stat estimate) come first, with rankings and suggested sets on each row. All restores the review-first order.
 - Added Balance, with pre-raid rankings, consumables and stat weights from Wowhead's WoW Forever Balance guides. Raid drops are excluded.
 - The selected specialization is highlighted and remembered per character.
+- Pre-raid rankings now hold up to five items per slot for Bear, Cat, Resto and Balance, combined from the Wowhead, Icy Veins, Method, Conquest Capped and Mobalytics WoW Forever guides. The Gear list shows which guides list each item and where. `development/BIS_SOURCES.md` has the sources, method and disagreements. The old hand-made lists are replaced.
+- Every ranked item has an item ID checked against Wowhead's WoW Forever database. Rankings match by ID, so a lower-level version with the same name is no longer ranked, and Horde versions of listed rewards are recognized.
+- Owned bear and cat gear is now scored by the WoW Forever weapon rule: weapon DPS counts as 14 attack power each and speed is ignored. Bear uses Wowhead's published tank weights. These estimates stay separate from the pre-raid lists.
+- Because the lists are longer, more owned items become KEEP, including some that could be sold before. Nine items left the lists and are no longer kept for that reason: Burst of Knowledge, Darkmoon Card: Maelstrom, Frozen Heart of the Mountain, Master's Belt, Gloves and Robe of Magic, Outlaw's Collar, Second Wind and Staff of Jordan. Manual protection and set assignments are unchanged.
 - Switching specialization changes only the view. It never changes assignments, protection, approvals or review decisions.
 - Balance now counts toward automatic protection in the same way as the other specializations, whichever one is selected. Owned items on the Balance list, or rated best for Balance in their slot, become KEEP.
 

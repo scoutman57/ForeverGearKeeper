@@ -1,0 +1,4404 @@
+{
+"812": {
+"name": "Glowing Brightwood Staff",
+"bind": "BoE",
+"level": 49,
+"dps": 38.06,
+"stats": "38.06 DPS; 15 Sta; 29 Int; 9 Spi; 15 Nature resist; 150 healing",
+"source": "Rare world BoE or AH",
+"method": "World drop / AH",
+"note": ""
+},
+"862": {
+"name": "Runed Ring",
+"bind": "BoE",
+"level": 45,
+"random": true,
+"stats": "random suffix; 7 spell power"
+},
+"873": {
+"name": "Staff of Jordan",
+"bind": "BoE",
+"level": 35,
+"dps": 29.86,
+"stats": "29.86 DPS; 20 Int; 10 Spi; 1.5% hit; 60 spell power"
+},
+"943": {
+"name": "Warden Staff",
+"bind": "BoE",
+"level": 43,
+"dps": 46.46,
+"stats": "46.46 DPS; 11 Sta; 260 bonus armor; 10 Defense",
+"source": "BoE; buy on the AH",
+"method": "World drop / AH",
+"note": ""
+},
+"1443": {
+"name": "Jeweled Amulet of Cainwyn",
+"bind": "BoE",
+"level": 55,
+"stats": "18 Int; 10 Spi; 18 healing",
+"source": "Rare world BoE or AH",
+"method": "World drop / AH",
+"note": ""
+},
+"1713": {
+"name": "Ankh of Life",
+"bind": "BoE",
+"level": 40,
+"stats": "12 Spi; Use: Heal your target for 810 to 990. (5 Min Cooldown)"
+},
+"2243": {
+"name": "Hand of Edward the Odd",
+"bind": "BoE",
+"level": 57,
+"dps": 29.69,
+"stats": "29.69 DPS; 13 Int; 10 Spi; 90 spell power; Chance on hit: Next spell cast within 4 sec will cast instantly",
+"source": "Rare world BoE or AH",
+"method": "World drop / AH",
+"note": "Its proc reportedly needs melee hits"
+},
+"2246": {
+"name": "Myrmidon's Signet",
+"bind": "BoE",
+"level": 53,
+"stats": "11 Str; 7 Agi; 17 Sta",
+"source": "Rare world BoE or AH",
+"method": "World drop / AH",
+"note": ""
+},
+"10144": {
+"name": "High Councillor's Sash",
+"bind": "BoE",
+"level": 55,
+"random": true,
+"stats": "random suffix"
+},
+"10147": {
+"name": "Mighty Armsplints",
+"bind": "BoE",
+"level": 55,
+"random": true,
+"stats": "random suffix"
+},
+"10152": {
+"name": "Mighty Leggings",
+"bind": "BoE",
+"level": 58,
+"random": true,
+"stats": "random suffix"
+},
+"10217": {
+"name": "Elegant Leggings",
+"bind": "BoE",
+"level": 56,
+"random": true,
+"stats": "random suffix"
+},
+"10248": {
+"name": "Master's Bracers",
+"bind": "BoE",
+"level": 57,
+"random": true,
+"stats": "random suffix",
+"source": "Rare world BoE or AH",
+"method": "World drop / AH",
+"note": "Other top-tier versions have the same stats",
+"suffix": "of Magic"
+},
+"10249": {
+"name": "Master's Cloak",
+"bind": "BoE",
+"level": 56,
+"random": true,
+"stats": "random suffix",
+"source": "Rare world BoE or AH",
+"method": "World drop / AH",
+"note": "Other top-tier versions have the same stats",
+"suffix": "of Magic"
+},
+"10250": {
+"name": "Master's Hat",
+"bind": "BoE",
+"level": 58,
+"random": true,
+"stats": "random suffix",
+"source": "Rare world BoE or AH",
+"method": "World drop / AH",
+"note": "Supreme, Eternal and Adventurer's versions have the same stats",
+"suffix": "of Magic"
+},
+"10251": {
+"name": "Master's Gloves",
+"bind": "BoE",
+"level": 58,
+"random": true,
+"stats": "random suffix"
+},
+"10252": {
+"name": "Master's Leggings",
+"bind": "BoE",
+"level": 59,
+"random": true,
+"stats": "random suffix",
+"source": "Rare world BoE or AH",
+"method": "World drop / AH",
+"note": "Other top-tier versions have the same stats",
+"suffix": "of Magic"
+},
+"10254": {
+"name": "Master's Robe",
+"bind": "BoE",
+"level": 60,
+"random": true,
+"stats": "random suffix"
+},
+"10255": {
+"name": "Master's Belt",
+"bind": "BoE",
+"level": 57,
+"random": true,
+"stats": "random suffix"
+},
+"10261": {
+"name": "Adventurer's Bandana",
+"bind": "BoE",
+"level": 58,
+"random": true,
+"stats": "random suffix"
+},
+"10263": {
+"name": "Adventurer's Shoulders",
+"bind": "BoE",
+"level": 58,
+"random": true,
+"stats": "random suffix"
+},
+"10264": {
+"name": "Adventurer's Tunic",
+"bind": "BoE",
+"level": 60,
+"random": true,
+"stats": "random suffix"
+},
+"10418": {
+"name": "Glimmering Mithril Insignia",
+"bind": "BoP",
+"level": 0,
+"stats": "100 bonus armor; Use: Increases all Resistances by 10 and grants Immunity to Fear for 30 sec. (10 Min Cooldown)",
+"source": "Blacksmithing quest: Did You Lose This?",
+"method": "Quest",
+"note": "Needs Blacksmithing 225 to equip"
+},
+"10783": {
+"name": "Atal'ai Spaulders",
+"bind": "BoP",
+"level": 47,
+"random": true,
+"stats": "random suffix; 80 bonus armor",
+"source": "Sunken Temple: six Atal'ai balcony minibosses; random suffix",
+"method": "Dungeon",
+"note": "",
+"suffix": "of the Champion"
+},
+"10829": {
+"name": "Dragon's Eye",
+"bind": "BoP",
+"level": 51,
+"stats": "15 Spi; 13 healing",
+"source": "Sunken Temple: Shade of Eranikus",
+"method": "Dungeon",
+"note": ""
+},
+"11302": {
+"name": "Uther's Strength",
+"bind": "BoE",
+"level": 47,
+"stats": "18 healing; 2% chance when struck in melee to gain a holy shield, absorbing 216 damage for 15 sec. This chance is doubled in..."
+},
+"11623": {
+"name": "Spritecaster Cape",
+"bind": "BoP",
+"level": 47,
+"stats": "5 Sta; 6 Int; 6 Spi; 14 spell power",
+"source": "BRD: Houndmaster Grebmar",
+"method": "Dungeon",
+"note": ""
+},
+"11626": {
+"name": "Blackveil Cape",
+"bind": "BoP",
+"level": 48,
+"stats": "6 Str; 14 Agi; 4 Spi",
+"source": "BRD: High Interrogator Gerstahn",
+"method": "Dungeon",
+"note": ""
+},
+"11662": {
+"name": "Ban'thok Sash",
+"bind": "BoP",
+"level": 49,
+"stats": "10 Sta; 10 Int; 1% hit; 12 spell power",
+"source": "BRD: Ok'thor the Breaker",
+"method": "Dungeon",
+"note": ""
+},
+"11669": {
+"name": "Naglering",
+"bind": "BoP",
+"level": 54,
+"stats": "10 Sta; 60 bonus armor; 5 Defense; When struck in combat inflicts 3 Arcane damage to the attacker",
+"source": "BRD: Golem Lord Argelmach",
+"method": "Dungeon",
+"note": "Do not duplicate unique-equipped rings"
+},
+"11735": {
+"name": "Ragefury Eyepatch",
+"bind": "BoP",
+"level": 52,
+"stats": "6 Str; 10 Sta; 2% crit",
+"source": "BRD: Hurley Blackbreath",
+"method": "Dungeon",
+"note": ""
+},
+"11809": {
+"name": "Flame Wrath",
+"bind": "BoP",
+"level": 51,
+"dps": 48.18,
+"stats": "48.18 DPS; 10 Str; 17 Sta; Chance on hit: Shoots a ring of fire dealing 133 to 175 Fire damage to all nearby enemies, and envelops the caster...",
+"source": "BRD: Ambassador Flamelash",
+"method": "Dungeon",
+"note": ""
+},
+"11810": {
+"name": "Force of Will",
+"bind": "BoP",
+"level": 55,
+"stats": "4 Defense; When struck in combat has a chance to reduce all damage taken by 51 for 10 sec. (30s cooldown)"
+},
+"11815": {
+"name": "Hand of Justice",
+"bind": "BoP",
+"level": 53,
+"stats": "12 AP; 1% chance on Melee hit to gain 1 extra attack. Attacks against Dwarves are 3 times as likely to activate this effect",
+"source": "BRD: Emperor Dagran Thaurissan",
+"method": "Dungeon",
+"note": ""
+},
+"11819": {
+"name": "Second Wind",
+"bind": "BoP",
+"level": 54,
+"stats": "15 healing; Use: Restores 63 Mana every 1 sec for 10 sec. This effect is doubled in Mountainous areas. (15 Min Cooldown)"
+},
+"11821": {
+"name": "Warstrife Leggings",
+"bind": "BoP",
+"level": 53,
+"stats": "8 Str; 7 Agi; 22 Sta; 7 Defense; 1% dodge",
+"source": "BRD: General Angerforge",
+"method": "Dungeon",
+"note": ""
+},
+"11822": {
+"name": "Omnicast Boots",
+"bind": "BoP",
+"level": 54,
+"stats": "8 Sta; 12 Int; 20 spell power",
+"source": "BRD: Golem Lord Argelmach",
+"method": "Dungeon",
+"note": ""
+},
+"11832": {
+"name": "Burst of Knowledge",
+"bind": "BoP",
+"level": 53,
+"stats": "8 mp5; Use: Reduces the Mana cost of all spells by 150 for 10 sec. (6 Min Cooldown)"
+},
+"11841": {
+"name": "Senior Designer's Pantaloons",
+"bind": "BoP",
+"level": 50,
+"stats": "8 Sta; 7 Int; 18 Spi; 37 healing",
+"source": "BRD: Fineous Darkvire",
+"method": "Dungeon",
+"note": "Padre's Trousers (Dire Maul West: Illyanna Ravenoak) another alternative"
+},
+"11874": {
+"name": "Clouddrift Mantle",
+"bind": "BoP",
+"level": 0,
+"stats": "12 Str; 12 Agi"
+},
+"11904": {
+"name": "Spirit of Aquementas",
+"bind": "BoP",
+"level": 0,
+"stats": "21 spell power",
+"source": "Quest: It's Dangerous to Go Alone",
+"method": "Quest",
+"note": ""
+},
+"11923": {
+"name": "The Hammer of Grace",
+"bind": "BoP",
+"level": 52,
+"dps": 25.0,
+"stats": "25.00 DPS; 124 healing; Dying heals all party members within 40 yds for 1082 to 1270"
+},
+"11925": {
+"name": "Ghostshroud",
+"bind": "BoP",
+"level": 52,
+"stats": "10 Str; 19 Agi; 18 Sta; 5 Shadow resist",
+"source": "BRD: Chest of The Seven",
+"method": "Dungeon",
+"note": ""
+},
+"11928": {
+"name": "Thaurissan's Royal Scepter",
+"bind": "BoP",
+"level": 55,
+"stats": "7 Sta; 6 Int; 10 Spi; 22 healing",
+"source": "BRD: Emperor Dagran Thaurissan",
+"method": "Dungeon",
+"note": ""
+},
+"12103": {
+"name": "Star of Mystaria",
+"bind": "BoP",
+"level": 58,
+"stats": "7 Sta; 7 Int; 7 Spi; 1.3% hit",
+"source": "Stratholme Live: Balnazzar",
+"method": "Dungeon",
+"note": ""
+},
+"12462": {
+"name": "Embrace of the Wind Serpent",
+"bind": "BoP",
+"level": 50,
+"stats": "10 Int; 30 Spi; 10 Nature resist; 33 healing",
+"source": "Sunken Temple: Avatar of Hakkar encounter",
+"method": "Dungeon",
+"note": "Rare drop; Robes of the Exalted are practical"
+},
+"12470": {
+"name": "Sandstalker Ankleguards",
+"bind": "BoP",
+"level": 42,
+"stats": "6 Str; 17 Agi; 3 Spi",
+"source": "Zul'Farrak: Zerillis",
+"method": "Dungeon",
+"note": ""
+},
+"12543": {
+"name": "Songstone of Ironforge",
+"bind": "BoP",
+"level": 0,
+"stats": "7 Int; 18 spell power; Your spells pierce 2 Magical Resistance",
+"source": "Quest: The Princess's Surprise",
+"method": "Quest",
+"note": "Horde equivalent: Eye of Orgrimmar"
+},
+"12544": {
+"name": "Thrall's Resolve",
+"bind": "BoP",
+"level": 0,
+"stats": "6 Str; 7 Sta; 150 bonus armor"
+},
+"12545": {
+"name": "Eye of Orgrimmar",
+"bind": "BoP",
+"level": 0,
+"stats": "7 Int; 18 spell power; Your spells pierce 2 Magical Resistance"
+},
+"12551": {
+"name": "Stoneshield Cloak",
+"bind": "BoE",
+"level": 51,
+"stats": "6 Sta; 150 bonus armor",
+"source": "Blackrock Depths BoE drop or AH; exact mob unverified",
+"method": "Dungeon / AH",
+"note": "Can farm for no purchase cost"
+},
+"12553": {
+"name": "Swiftwalker Boots",
+"bind": "BoP",
+"level": 54,
+"stats": "5 Str; 21 Agi; 8 Sta",
+"source": "BRD: Princess Moira Bronzebeard",
+"method": "Dungeon",
+"note": ""
+},
+"12554": {
+"name": "Hands of the Exalted Herald",
+"bind": "BoP",
+"level": 54,
+"stats": "13 Int; 12 Spi; 31 healing",
+"source": "BRD: Princess Moira Bronzebeard",
+"method": "Dungeon",
+"note": "Must kill princess; conflicts with rescue objective in same run"
+},
+"12587": {
+"name": "Eye of Rend",
+"bind": "BoP",
+"level": 58,
+"stats": "15 Str; 17 Sta; 0.5% hit; 1.5% crit",
+"source": "UBRS: Warchief Rend Blackhand",
+"method": "Dungeon",
+"note": ""
+},
+"12608": {
+"name": "Butcher's Apron",
+"bind": "BoP",
+"level": 53,
+"stats": "7 Sta; 15 Spi; 9 healing"
+},
+"12756": {
+"name": "Leggings of Arcana",
+"bind": "BoP",
+"level": 0,
+"stats": "20 Int; 26 Spi; 27 spell power"
+},
+"12757": {
+"name": "Breastplate of Bloodthirst",
+"bind": "BoP",
+"level": 0,
+"stats": "17 Str; 29 Agi; 20 Sta; 1% hit",
+"source": "Winterspring: Malyfous Darkhammer; Breastplate of Bloodthirst; 1 Pristine Hide of the Beast, 10 Frayed Abomination Stitchings, 5 Arcanite Bars, 5 Skin of Shadow",
+"method": "Quest / materials",
+"note": "50g fixed plus materials; full cost unknown"
+},
+"12927": {
+"name": "Truestrike Shoulders",
+"bind": "BoP",
+"level": 56,
+"stats": "10 Sta; 1.5% hit; 24 AP",
+"source": "UBRS: Pyroguard Emberseer",
+"method": "Dungeon",
+"note": ""
+},
+"12929": {
+"name": "Emberfury Talisman",
+"bind": "BoP",
+"level": 56,
+"stats": "8 Sta; 7 Fire resist; 1% crit; 6 spell power",
+"source": "UBRS: Pyroguard Emberseer",
+"method": "Dungeon",
+"note": ""
+},
+"12930": {
+"name": "Briarwood Reed",
+"bind": "BoP",
+"level": 55,
+"stats": "Increases damage and healing done by magical spells and effects by up to 15. This effect is doubled in Marsh and...; Unable to be tracked",
+"source": "Blackrock Spire: Jed Runewatcher (rare spawn)",
+"method": "Dungeon",
+"note": "Closest replacement for either trinket"
+},
+"12963": {
+"name": "Blademaster Leggings",
+"bind": "BoP",
+"level": 58,
+"stats": "2% dodge; 1% hit; 1% crit; 24 AP"
+},
+"12966": {
+"name": "Blackmist Armguards",
+"bind": "BoP",
+"level": 58,
+"stats": "5 Str; 13 Sta; 7 Shadow resist; 1% hit",
+"source": "UBRS: The Beast",
+"method": "Dungeon",
+"note": ""
+},
+"13001": {
+"name": "Maiden's Circle",
+"bind": "BoE",
+"level": 55,
+"stats": "7 Int; 6 Spi; 18 spell power",
+"source": "BoE; buy on the AH",
+"method": "World drop / AH",
+"note": ""
+},
+"13089": {
+"name": "Skibi's Pendant",
+"bind": "BoE",
+"level": 44,
+"stats": "5 Str; 13 Agi; 3 Spi",
+"source": "BoE; buy on the AH",
+"method": "World drop / AH",
+"note": ""
+},
+"13091": {
+"name": "Medallion of Grand Marshal Morris",
+"bind": "BoE",
+"level": 52,
+"stats": "7 Sta; 10 Defense",
+"source": "BoE; buy on the AH",
+"method": "World drop / AH",
+"note": ""
+},
+"13098": {
+"name": "Painweaver Band",
+"bind": "BoP",
+"level": 58,
+"stats": "9 Sta; 1% crit; 12 AP"
+},
+"13116": {
+"name": "Spaulders of the Unseen",
+"bind": "BoE",
+"level": 56,
+"stats": "22 Agi; 7 Sta; 4 Int"
+},
+"13120": {
+"name": "Deepfury Bracers",
+"bind": "BoE",
+"level": 50,
+"stats": "4 Str; 15 Agi; 4 Sta"
+},
+"13170": {
+"name": "Skyshroud Leggings",
+"bind": "BoP",
+"level": 55,
+"stats": "11 Sta; 12 Int; 30 spell power",
+"source": "LBRS: Highlord Omokk",
+"method": "Dungeon",
+"note": ""
+},
+"13177": {
+"name": "Talisman of Evasion",
+"bind": "BoP",
+"level": 55,
+"stats": "8 Agi; 6 Defense; 1% dodge"
+},
+"13178": {
+"name": "Rosewine Circle",
+"bind": "BoP",
+"level": 55,
+"stats": "6 mp5; 24 healing",
+"source": "LBRS: Urok Doomhowl",
+"method": "Dungeon",
+"note": ""
+},
+"13206": {
+"name": "Wolfshear Leggings",
+"bind": "BoP",
+"level": 56,
+"stats": "10 Sta; 25 Spi; 10 Nature resist; 26 healing"
+},
+"13208": {
+"name": "Bleak Howler Armguards",
+"bind": "BoP",
+"level": 56,
+"stats": "9 Int; 14 Spi; 15 healing",
+"source": "LBRS: Gizrul the Slavener",
+"method": "Dungeon",
+"note": ""
+},
+"13213": {
+"name": "Smolderweb's Eye",
+"bind": "BoP",
+"level": 55,
+"stats": "5 Nature resist; 1% hit; Use: Remove 1 Disarm effect from target ally. (8 Min Cooldown)",
+"source": "LBRS: Mother Smolderweb",
+"method": "Dungeon",
+"note": ""
+},
+"13252": {
+"name": "Cloudrunner Girdle",
+"bind": "BoP",
+"level": 55,
+"stats": "13 Str; 14 Agi; 120 bonus armor",
+"source": "LBRS: Quartermaster Zigris",
+"method": "Dungeon",
+"note": ""
+},
+"13253": {
+"name": "Hands of Power",
+"bind": "BoP",
+"level": 55,
+"stats": "9 Int; 8 Spi; 23 spell power",
+"source": "Blackrock Spire: Quartermaster Zigris",
+"method": "Dungeon",
+"note": ""
+},
+"13258": {
+"name": "Slaghide Gauntlets",
+"bind": "BoP",
+"level": 56,
+"random": true,
+"stats": "random suffix; 100 bonus armor",
+"source": "LBRS: Urok Doomhowl (summoned)",
+"method": "Dungeon",
+"note": "",
+"suffix": {
+"Bear": "of the Champion",
+"Balance": "of Magic"
+}
+},
+"13282": {
+"name": "Ogreseer Tower Boots",
+"bind": "BoP",
+"level": 54,
+"stats": "13 Int; 13 Spi; 26 healing",
+"source": "LBRS: Spirestone Lord Magus (rare spawn)",
+"method": "Dungeon",
+"note": ""
+},
+"13314": {
+"name": "Alanna's Embrace",
+"bind": "BoP",
+"level": 57,
+"stats": "20 Sta; 20 Int; 23 spell power; Your spells pierce 5 Magical Resistance",
+"source": "Scholomance: Ras Frostwhisper",
+"method": "Dungeon",
+"note": ""
+},
+"13340": {
+"name": "Cape of the Black Baron",
+"bind": "BoP",
+"level": 58,
+"stats": "15 Agi; 20 AP",
+"source": "Stratholme Undead: Baron Rivendare",
+"method": "Dungeon",
+"note": ""
+},
+"13345": {
+"name": "Seal of Rivendare",
+"bind": "BoP",
+"level": 58,
+"stats": "17 Int; 8 spell power"
+},
+"13346": {
+"name": "Robes of the Exalted",
+"bind": "BoP",
+"level": 58,
+"stats": "8 Int; 25 Spi; 40 healing",
+"source": "Stratholme Undead: Baron Rivendare",
+"method": "Dungeon",
+"note": ""
+},
+"13358": {
+"name": "Wyrmtongue Shoulders",
+"bind": "BoP",
+"level": 58,
+"stats": "23 Agi; 10 Sta"
+},
+"13360": {
+"name": "Gift of the Elven Magi",
+"bind": "BoP",
+"level": 58,
+"dps": 27.67,
+"stats": "27.67 DPS; 6 Sta; 10 Int; 7 Spi; 135 healing",
+"source": "Stratholme Live: Grand Crusader Dathrohan / Balnazzar",
+"method": "Dungeon",
+"note": ""
+},
+"13373": {
+"name": "Band of Flesh",
+"bind": "BoP",
+"level": 55,
+"stats": "6 Str; 3 Agi; 16 Sta; 40 bonus armor",
+"source": "Stratholme Undead: Ramstein the Gorger",
+"method": "Dungeon",
+"note": ""
+},
+"13378": {
+"name": "Songbird Blouse",
+"bind": "BoP",
+"level": 53,
+"stats": "14 Str; 10 Agi; 22 Sta; 7 Defense",
+"source": "Stratholme Live: Hearthsinger Forresten",
+"method": "Dungeon",
+"note": ""
+},
+"13386": {
+"name": "Archivist Cape",
+"bind": "BoP",
+"level": 56,
+"random": true,
+"stats": "random suffix; 4 mp5",
+"source": "Stratholme Live: Archivist Galford; useful healing suffix",
+"method": "Dungeon",
+"note": "",
+"suffix": "of Healing"
+},
+"13392": {
+"name": "The Postmaster's Seal",
+"bind": "BoP",
+"level": 56,
+"set": "The Postmaster (5 pieces)",
+"bonus": [
+[
+"2",
+"Increases run speed by 8%."
+],
+[
+"3",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"4",
+"Falling below 25% health grants Return to Sender, reflecting the next spell cast on you within 6 sec. Can only occur once every 3 min. (3m cooldown)"
+],
+[
+"5",
+"Improves your chance to hit by 1.0%."
+]
+],
+"stats": "6 Sta; 3 Int; 12 Spi; 13 spell power"
+},
+"13397": {
+"name": "Stoneskin Gargoyle Cape",
+"bind": "BoP",
+"level": 57,
+"stats": "7 Str; 8 Agi; 14 Sta; 50 bonus armor",
+"source": "Stratholme: Stonespine (rare spawn)",
+"method": "Dungeon",
+"note": ""
+},
+"13404": {
+"name": "Mask of the Unforgiven",
+"bind": "BoP",
+"level": 52,
+"stats": "13 Sta; 6 Defense; 2% hit; 1% crit",
+"source": "Stratholme: The Unforgiven",
+"method": "Dungeon",
+"note": ""
+},
+"13409": {
+"name": "Tearfall Bracers",
+"bind": "BoP",
+"level": 52,
+"random": true,
+"stats": "random suffix; 11 Shadow resist",
+"source": "Stratholme: The Unforgiven",
+"method": "Dungeon",
+"note": "Random suffix",
+"suffix": "of Magic"
+},
+"13937": {
+"name": "Headmaster's Charge",
+"bind": "BoP",
+"level": 57,
+"dps": 43.28,
+"stats": "43.28 DPS; 30 Sta; 20 Spi; 90 spell power; Use: Gives 20 additional intellect to party members within 30 yards. (10 Min Cooldown)",
+"source": "Scholomance: Darkmaster Gandling",
+"method": "Dungeon",
+"note": ""
+},
+"13944": {
+"name": "Tombstone Breastplate",
+"bind": "BoP",
+"level": 57,
+"stats": "12 Str; 12 Sta; 2% crit",
+"source": "Scholomance: Darkmaster Gandling",
+"method": "Dungeon",
+"note": ""
+},
+"13954": {
+"name": "Verdant Footpads",
+"bind": "BoP",
+"level": 57,
+"stats": "5 mp5; 38 healing; Increases damage done to Undead by magical spells and effects by up to 21",
+"source": "Stratholme: Stonespine (rare spawn)",
+"method": "Dungeon",
+"note": ""
+},
+"13958": {
+"name": "Wyrmthalak's Shackles",
+"bind": "BoP",
+"level": 0,
+"stats": "15 Spi; 20 healing",
+"source": "Quest: Maxwell's Mission (Horde: Warlord's Command), LBRS",
+"method": "Quest",
+"note": ""
+},
+"13960": {
+"name": "Heart of the Fiend",
+"bind": "BoP",
+"level": 56,
+"stats": "10 Sta; 10 Spi; 22 healing",
+"source": "Scholomance: Kirtonos the Herald (summoned)",
+"method": "Dungeon",
+"note": ""
+},
+"13964": {
+"name": "Witchblade",
+"bind": "BoP",
+"level": 57,
+"dps": 27.19,
+"stats": "27.19 DPS; 8 Int; 72 spell power; Your spells pierce 4 Magical Resistance",
+"source": "Scholomance: Darkmaster Gandling",
+"method": "Dungeon",
+"note": ""
+},
+"13965": {
+"name": "Blackhand's Breadth",
+"bind": "BoP",
+"level": 0,
+"stats": "Improves your chance to get a Critical Strike with Melee and Ranged attacks by 1.0%; Use: Marks your target, increasing your Critical Strike chance against them by 5% for 20 sec. This effect is doubled...",
+"source": "Quest: General Drakkisath's Demise, UBRS",
+"method": "Quest",
+"note": "Same quest as Mark of Tyranny and Eye of the Beast; expect to pick one"
+},
+"13966": {
+"name": "Mark of Tyranny",
+"bind": "BoP",
+"level": 0,
+"stats": "1% dodge; Use: Increases maximum health by 620 for 15 sec. This effect is doubled in Strongholds and Cities. (5 Min Cooldown)",
+"source": "Quest: General Drakkisath's Demise, UBRS",
+"method": "Quest",
+"note": "Same quest as Blackhand's Breadth and Eye of the Beast; expect to pick one"
+},
+"13968": {
+"name": "Eye of the Beast",
+"bind": "BoP",
+"level": 0,
+"stats": "Improves your chance to get a Critical Strike with Spells by 1.0%; Use: Increases your Spell Hit chance by 7% for 20 sec. (5 Min Cooldown)",
+"source": "Quest: General Drakkisath's Demise, UBRS",
+"method": "Quest",
+"note": "Same quest as Blackhand's Breadth and Mark of Tyranny; expect to pick one"
+},
+"14138": {
+"name": "Mooncloth Vest",
+"bind": "BoE",
+"level": 55,
+"stats": "20 Int; 19 Spi; 26 healing"
+},
+"14139": {
+"name": "Mooncloth Shoulders",
+"bind": "BoE",
+"level": 56,
+"stats": "9 Sta; 11 Spi; 37 healing",
+"source": "Tailoring 275; buy finished item or commission crafter",
+"method": "Craft / AH",
+"note": "No Tailoring required to equip"
+},
+"14140": {
+"name": "Mooncloth Circlet",
+"bind": "BoE",
+"level": 57,
+"stats": "13 Sta; 15 Spi; 51 healing",
+"source": "BoE; buy on the AH",
+"method": "World drop / AH",
+"note": ""
+},
+"14332": {
+"name": "Eternal Crown",
+"bind": "BoE",
+"level": 59,
+"random": true,
+"stats": "random suffix"
+},
+"14503": {
+"name": "Death's Clutch",
+"bind": "BoP",
+"level": 57,
+"stats": "10 Str; 10 Agi; 10 Sta; 10 Int; 0.6% hit"
+},
+"14539": {
+"name": "Bone Ring Helm",
+"bind": "BoP",
+"level": 57,
+"stats": "6 Str; 5 Agi; 30 Sta; 6 Int; 4 Defense",
+"source": "Scholomance: Rattlegore",
+"method": "Dungeon",
+"note": ""
+},
+"14553": {
+"name": "Sash of Mercy",
+"bind": "BoE",
+"level": 56,
+"stats": "14 Sta; 12 Spi; 53 healing",
+"source": "Rare world BoE or AH",
+"method": "World drop / AH",
+"note": ""
+},
+"14557": {
+"name": "The Lion Horn of Stormwind",
+"bind": "BoE",
+"level": 58,
+"stats": "8 Defense; When struck in combat has a 5% chance of increasing all party member's armor by 725 for 30 sec. This chance is...",
+"source": "Rare world BoE or AH",
+"method": "World drop / AH",
+"note": ""
+},
+"14638": {
+"name": "Cadaverous Leggings",
+"bind": "BoP",
+"level": 56,
+"set": "Cadaverous Garb (5 pieces)",
+"bonus": [
+[
+"3",
+"+10 Attack Power."
+],
+[
+"3",
+"Reduces the duration of all movement impairing effects on you by 10%."
+],
+[
+"4",
+"+5 All Resistances."
+],
+[
+"5",
+"Improves your chance to hit by 2.0%."
+]
+],
+"stats": "18 Sta; 0.5% dodge; 52 AP",
+"source": "Not listed by the guides",
+"method": "Unknown",
+"note": ""
+},
+"14641": {
+"name": "Cadaverous Walkers",
+"bind": "BoP",
+"level": 56,
+"set": "Cadaverous Garb (5 pieces)",
+"bonus": [
+[
+"3",
+"+10 Attack Power."
+],
+[
+"3",
+"Reduces the duration of all movement impairing effects on you by 10%."
+],
+[
+"4",
+"+5 All Resistances."
+],
+[
+"5",
+"Improves your chance to hit by 2.0%."
+]
+],
+"stats": "20 Sta; 40 bonus armor; 24 AP",
+"source": "Not listed by the guides",
+"method": "Unknown",
+"note": ""
+},
+"15060": {
+"name": "Living Leggings",
+"bind": "BoE",
+"level": 52,
+"stats": "8 Sta; 25 Spi; 5 Nature resist; 26 healing",
+"source": "BoE; buy on the AH",
+"method": "World drop / AH",
+"note": ""
+},
+"15061": {
+"name": "Living Shoulders",
+"bind": "BoE",
+"level": 49,
+"stats": "8 Sta; 13 Spi; 3 Nature resist; 31 healing",
+"source": "Leatherworking; buy finished item or commission crafter",
+"method": "Craft / AH",
+"note": ""
+},
+"15062": {
+"name": "Devilsaur Leggings",
+"bind": "BoE",
+"level": 55,
+"set": "Devilsaur Armor (2 pieces)",
+"bonus": [
+[
+"2",
+"Improves your chance to hit by 2.0%."
+]
+],
+"stats": "12 Sta; 1% crit; 46 AP",
+"source": "Leatherworking; buy finished item or commission crafter",
+"method": "Craft / AH",
+"note": ""
+},
+"15063": {
+"name": "Devilsaur Gauntlets",
+"bind": "BoE",
+"level": 53,
+"set": "Devilsaur Armor (2 pieces)",
+"bonus": [
+[
+"2",
+"Improves your chance to hit by 2.0%."
+]
+],
+"stats": "9 Sta; 1% crit; 28 AP",
+"source": "Leatherworking; buy finished item or commission crafter",
+"method": "Craft / AH",
+"note": ""
+},
+"15064": {
+"name": "Warbear Harness",
+"bind": "BoE",
+"level": 50,
+"stats": "11 Str; 18 Agi; 27 Sta",
+"source": "Leatherworking; buy finished item or commission crafter",
+"method": "Craft / AH",
+"note": ""
+},
+"15065": {
+"name": "Warbear Woolies",
+"bind": "BoE",
+"level": 52,
+"stats": "28 Str; 18 Agi; 12 Sta",
+"source": "Leatherworking 285; Timbermaw Hold recipe or AH",
+"method": "Craft / AH",
+"note": "AH price unknown; Warstrife Leggings (BRD: General Angerforge) free alternative"
+},
+"15066": {
+"name": "Ironfeather Breastplate",
+"bind": "BoE",
+"level": 53,
+"set": "Ironfeather Armor (2 pieces)",
+"bonus": [
+[
+"2",
+"Increases damage and healing done by magical spells and effects by up to 20."
+]
+],
+"stats": "12 Int; 28 Spi; 21 spell power",
+"source": "Leatherworking; buy finished item or commission crafter",
+"method": "Craft / AH",
+"note": ""
+},
+"15067": {
+"name": "Ironfeather Shoulders",
+"bind": "BoE",
+"level": 49,
+"set": "Ironfeather Armor (2 pieces)",
+"bonus": [
+[
+"2",
+"Increases damage and healing done by magical spells and effects by up to 20."
+]
+],
+"stats": "20 Int; 8 Spi; 15 spell power",
+"source": "Leatherworking; buy finished item or commission crafter",
+"method": "Craft / AH",
+"note": ""
+},
+"15411": {
+"name": "Mark of Fordring",
+"bind": "BoP",
+"level": 0,
+"stats": "1% crit; 26 AP",
+"source": "Tirion Fordring questline: In Dreams",
+"method": "Quest",
+"note": "Same quest as Fordring's Seal; expect to pick one"
+},
+"15421": {
+"name": "Shroud of the Exile",
+"bind": "BoP",
+"level": 0,
+"stats": "7 Sta; 10 Int; 7 Spi; 12 spell power",
+"source": "Not listed by the guides",
+"method": "Unknown",
+"note": ""
+},
+"15435": {
+"name": "Supreme Shoes",
+"bind": "BoE",
+"level": 58,
+"random": true,
+"stats": "random suffix",
+"source": "Rare world BoE or AH",
+"method": "World drop / AH",
+"note": "Other top-tier versions have the same stats",
+"suffix": "of Magic"
+},
+"15802": {
+"name": "Mooncloth Boots",
+"bind": "BoE",
+"level": 51,
+"stats": "14 Int; 13 Spi; 24 healing",
+"source": "Tailoring; buy finished item or commission crafter",
+"method": "Craft / AH",
+"note": "Boots of the Full Moon (Dire Maul North: Captain Kromcrush) free alternative"
+},
+"15805": {
+"name": "Penelope's Rose",
+"bind": "BoP",
+"level": 0,
+"stats": "11 Int; 10 Spi; 22 healing",
+"source": "Scholomance: Kirtonos the Herald quest chain",
+"method": "Quest",
+"note": ""
+},
+"15855": {
+"name": "Ring of Protection",
+"bind": "BoP",
+"level": 0,
+"stats": "9 Sta; 150 bonus armor",
+"source": "Eastern Plaguelands: Hidden Treasures",
+"method": "Quest",
+"note": ""
+},
+"16022": {
+"name": "Arcanite Dragonling",
+"bind": "BoE",
+"level": 50,
+"stats": "Use: Activates your Arcanite Dragonling to fight for you for 1 min. (1 Hour Cooldown)"
+},
+"16058": {
+"name": "Fordring's Seal",
+"bind": "BoP",
+"level": 0,
+"stats": "5 Sta; 6 Int; 37 healing",
+"source": "Tirion Fordring questline: In Dreams",
+"method": "Quest",
+"note": "Same quest as Mark of Fordring; expect to pick one"
+},
+"16692": {
+"name": "Devout Gloves",
+"bind": "BoE",
+"level": 54,
+"set": "Vestments of the Devout (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Increases damage and healing done by magical spells and effects by up to 18."
+],
+[
+"4",
+"When struck in combat has a 2% chance of shielding the wearer in a protective shield which will absorb 488 damage. Can only occur once every 60 sec. (Proc chance: 2%, 1m cooldown)"
+],
+[
+"5",
+"Your spellcasts have a 5% chance to energize you for 200 mana. (Proc chance: 5%)"
+],
+[
+"6",
+"Restores 8 mana per 5 sec."
+]
+],
+"stats": "8 Sta; 10 Int; 17 Spi; 15 healing"
+},
+"16694": {
+"name": "Devout Skirt",
+"bind": "BoP",
+"level": 56,
+"set": "Vestments of the Devout (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Increases damage and healing done by magical spells and effects by up to 18."
+],
+[
+"4",
+"When struck in combat has a 2% chance of shielding the wearer in a protective shield which will absorb 488 damage. Can only occur once every 60 sec. (Proc chance: 2%, 1m cooldown)"
+],
+[
+"5",
+"Your spellcasts have a 5% chance to energize you for 200 mana. (Proc chance: 5%)"
+],
+[
+"6",
+"Restores 8 mana per 5 sec."
+]
+],
+"stats": "12 Sta; 15 Int; 23 Spi; 24 healing",
+"source": "Stratholme Undead: Baron Rivendare",
+"method": "Dungeon",
+"note": ""
+},
+"16711": {
+"name": "Shadowcraft Boots",
+"bind": "BoP",
+"level": 54,
+"set": "Shadowcraft Armor (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"+30 Attack Power."
+],
+[
+"4",
+"When struck in combat, has a 5% chance to remove a Snare effect from yourself. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"5",
+"Chance on melee attack to restore 20 Energy."
+],
+[
+"6",
+"Restores 15 health per 5 sec."
+]
+],
+"stats": "21 Agi; 9 Sta; 0.3% hit"
+},
+"16717": {
+"name": "Wildheart Gloves",
+"bind": "BoE",
+"level": 54,
+"set": "Wildheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Increases damage and healing done by magical spells and effects by up to 18."
+],
+[
+"3",
+"+30 Attack Power."
+],
+[
+"4",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"5",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"6",
+"Restores 8 mana per 5 sec."
+]
+],
+"stats": "9 Int; 21 Spi; 11 healing",
+"source": "Stratholme: The Unforgiven; BoE, so also AH",
+"method": "Dungeon / AH",
+"note": "Also a Tier 0.5 turn-in piece"
+},
+"16718": {
+"name": "Wildheart Spaulders",
+"bind": "BoP",
+"level": 55,
+"set": "Wildheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Increases damage and healing done by magical spells and effects by up to 18."
+],
+[
+"3",
+"+30 Attack Power."
+],
+[
+"4",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"5",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"6",
+"Restores 8 mana per 5 sec."
+]
+],
+"stats": "9 Sta; 18 Int; 8 Spi; 20 healing",
+"source": "LBRS: Gizrul the Slavener",
+"method": "Dungeon",
+"note": "Also a Tier 0.5 turn-in piece"
+},
+"16720": {
+"name": "Wildheart Cowl",
+"bind": "BoP",
+"level": 57,
+"set": "Wildheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Increases damage and healing done by magical spells and effects by up to 18."
+],
+[
+"3",
+"+30 Attack Power."
+],
+[
+"4",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"5",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"6",
+"Restores 8 mana per 5 sec."
+]
+],
+"stats": "6 Str; 10 Sta; 20 Int; 20 Spi; 15 healing",
+"source": "Scholomance: Darkmaster Gandling",
+"method": "Dungeon",
+"note": "Also a Tier 0.5 turn-in piece"
+},
+"16721": {
+"name": "Shadowcraft Tunic",
+"bind": "BoP",
+"level": 58,
+"set": "Shadowcraft Armor (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"+30 Attack Power."
+],
+[
+"4",
+"When struck in combat, has a 5% chance to remove a Snare effect from yourself. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"5",
+"Chance on melee attack to restore 20 Energy."
+],
+[
+"6",
+"Restores 15 health per 5 sec."
+]
+],
+"stats": "26 Agi; 13 Sta; 12 Spi; 0.8% hit"
+},
+"17710": {
+"name": "Charstone Dirk",
+"bind": "BoP",
+"level": 49,
+"dps": 23.75,
+"stats": "23.75 DPS; 11 Int; 2 mp5; 116 healing"
+},
+"17713": {
+"name": "Blackstone Ring",
+"bind": "BoP",
+"level": 49,
+"stats": "6 Sta; 1% hit; 20 AP",
+"source": "Maraudon: Princess Theradras",
+"method": "Dungeon",
+"note": ""
+},
+"17721": {
+"name": "Gloves of the Greatfather",
+"bind": "BoE",
+"level": 33,
+"stats": "26 healing; Increases damage done by Nature spells and effects by up to 10",
+"source": "Crafted Winter's Veil item; BoE, so also AH",
+"method": "Craft / AH",
+"note": "Seasonal recipe; low item level"
+},
+"17774": {
+"name": "Mark of the Chosen",
+"bind": "BoP",
+"level": 0,
+"stats": "Has a 2% chance when struck in combat of increasing all stats by 21 for 1 min"
+},
+"17904": {
+"name": "Stormpike Insignia Rank 6",
+"bind": "BoP",
+"level": 0,
+"stats": "30 hp5; 10 Frost resist; 2% dodge; Use: Returns you to the sanctuary of Dun Baldar"
+},
+"17909": {
+"name": "Frostwolf Insignia Rank 6",
+"bind": "BoP",
+"level": 0,
+"stats": "30 hp5; 10 Frost resist; 2% dodge; Use: Returns you to the sanctuary of Frostwolf Keep"
+},
+"18048": {
+"name": "Mastersmith's Hammer",
+"bind": "BoP",
+"level": 55,
+"dps": 26.25,
+"stats": "26.25 DPS; 10 Sta; 1% hit; 68 spell power",
+"source": "UBRS: Goraluk Anvilcrack",
+"method": "Dungeon",
+"note": ""
+},
+"18102": {
+"name": "Dragonrider Boots",
+"bind": "BoP",
+"level": 58,
+"stats": "5 Sta; 16 Int; 8 Fire resist; 18 spell power",
+"source": "UBRS: Warchief Rend Blackhand",
+"method": "Dungeon",
+"note": ""
+},
+"18309": {
+"name": "Gloves of Restoration",
+"bind": "BoP",
+"level": 54,
+"stats": "13 Sta; 12 Int; 31 healing"
+},
+"18314": {
+"name": "Ring of Demonic Guile",
+"bind": "BoP",
+"level": 54,
+"stats": "10 Int; 4 mp5; 1% hit"
+},
+"18315": {
+"name": "Ring of Demonic Potency",
+"bind": "BoP",
+"level": 54,
+"stats": "10 Sta; 12 hp5; 7 Defense"
+},
+"18316": {
+"name": "Obsidian Bauble",
+"bind": "BoP",
+"level": 53,
+"stats": "9 Int; 0.5% crit; 15 spell power",
+"source": "Dire Maul: Pusillin",
+"method": "Dungeon",
+"note": ""
+},
+"18322": {
+"name": "Waterspout Boots",
+"bind": "BoP",
+"level": 53,
+"stats": "8 Int; 9 Spi; 22 spell power",
+"source": "Dire Maul: Hydrospawn",
+"method": "Dungeon",
+"note": ""
+},
+"18327": {
+"name": "Whipvine Cord",
+"bind": "BoP",
+"level": 54,
+"stats": "9 Int; 6 mp5; 29 healing"
+},
+"18350": {
+"name": "Amplifying Cloak",
+"bind": "BoP",
+"level": 56,
+"stats": "14 Spi; 15 spell power",
+"source": "Dire Maul West: Magister Kalendris",
+"method": "Dungeon",
+"note": ""
+},
+"18370": {
+"name": "Vigilance Charm",
+"bind": "BoP",
+"level": 57,
+"stats": "10 Str; Use: Increases your chance to Dodge by 20% for 20 sec or until you Dodge 3 attacks. (6 Min Cooldown)",
+"source": "Dire Maul West: Immol'thar",
+"method": "Dungeon",
+"note": ""
+},
+"18371": {
+"name": "Mindtap Talisman",
+"bind": "BoP",
+"level": 56,
+"stats": "6 mp5; Use: Tap your mind, restoring 1250 mana over 10 sec, but reducing Intellect by 60 for 2 min. (7 Min Cooldown)",
+"source": "Dire Maul West: Magister Kalendris",
+"method": "Dungeon",
+"note": ""
+},
+"18375": {
+"name": "Bracers of the Eclipse",
+"bind": "BoP",
+"level": 57,
+"stats": "10 Agi; 9 Sta; 24 AP",
+"source": "Dire Maul West: Prince Tortheldrin",
+"method": "Dungeon",
+"note": ""
+},
+"18377": {
+"name": "Quickdraw Gloves",
+"bind": "BoP",
+"level": 57,
+"stats": "7 Str; 8 Agi; 10 Sta; 9 Int; 7 Defense; 0.5% dodge",
+"source": "Dire Maul West: Immol'thar",
+"method": "Dungeon",
+"note": ""
+},
+"18381": {
+"name": "Evil Eye Pendant",
+"bind": "BoP",
+"level": 57,
+"stats": "15 Agi; 7 Defense"
+},
+"18385": {
+"name": "Robe of Everlasting Night",
+"bind": "BoP",
+"level": 57,
+"stats": "11 Sta; 13 Int; 5 Spi; 7 Shadow resist; 27 spell power",
+"source": "Dire Maul West: Immol'thar",
+"method": "Dungeon",
+"note": ""
+},
+"18386": {
+"name": "Padre's Trousers",
+"bind": "BoP",
+"level": 56,
+"stats": "20 Int; 7 mp5; 37 healing",
+"source": "Dire Maul West: Illyanna Ravenoak",
+"method": "Dungeon",
+"note": ""
+},
+"18390": {
+"name": "Tanglemoss Leggings",
+"bind": "BoP",
+"level": 57,
+"stats": "12 Sta; 19 Spi; 1% crit; 29 healing"
+},
+"18391": {
+"name": "Eyestalk Cord",
+"bind": "BoP",
+"level": 57,
+"stats": "9 Sta; 18 Int; 31 healing"
+},
+"18395": {
+"name": "Emerald Flame Ring",
+"bind": "BoP",
+"level": 57,
+"stats": "7 Sta; 12 Int; 8 Spi; 15 healing"
+},
+"18405": {
+"name": "Belt of the Archmage",
+"bind": "BoE",
+"level": 57,
+"stats": "10 Sta; 16 Int; 1% crit; 20 spell power",
+"source": "Tailoring; buy finished item or commission crafter",
+"method": "Craft / AH",
+"note": ""
+},
+"18413": {
+"name": "Cloak of Warding",
+"bind": "BoE",
+"level": 57,
+"stats": "170 bonus armor; 5 Defense",
+"source": "Tailoring 280; buy finished BoE or commission crafter",
+"method": "Craft / AH",
+"note": ""
+},
+"18420": {
+"name": "Bonecrusher",
+"bind": "BoP",
+"level": 0,
+"dps": 53.83,
+"stats": "53.83 DPS; 26 Str; 1% crit; +30 Attack Power against Undead",
+"source": "Quest: The Treasure of the Shen'dralar, Dire Maul West",
+"method": "Quest",
+"note": ""
+},
+"18470": {
+"name": "Royal Seal of Eldre'Thalas",
+"bind": "BoP",
+"level": 0,
+"stats": "15 Nature resist; 22 healing; Increases Spirit by 16 in Forest and Grassland areas",
+"source": "Dire Maul: The Emerald Dream class book; turn in at library",
+"method": "Quest / AH",
+"note": "Book can be farmed or bought; price unknown"
+},
+"18491": {
+"name": "Lorespinner",
+"bind": "BoP",
+"level": 0,
+"dps": 25.0,
+"stats": "25.00 DPS; 5 Sta; 6 Int; 5 Spi; 3 mp5; 124 healing",
+"source": "Quest: Lethtendris's Web, Dire Maul East",
+"method": "Quest",
+"note": "Same quest as Warpwood Bracers; expect to pick one"
+},
+"18495": {
+"name": "Redoubt Cloak",
+"bind": "BoP",
+"level": 58,
+"stats": "15 Sta; 7 Defense",
+"source": "Dire Maul North: Gordok Tribute Chest",
+"method": "Dungeon",
+"note": ""
+},
+"18497": {
+"name": "Sublime Wristguards",
+"bind": "BoP",
+"level": 55,
+"stats": "6 Sta; 10 Int; 6 Spi; 12 spell power",
+"source": "Dire Maul North: Guard Mol'dar or Guard Slip'kik",
+"method": "Dungeon",
+"note": ""
+},
+"18500": {
+"name": "Tarnished Elven Ring",
+"bind": "BoP",
+"level": 56,
+"stats": "10 Agi; 10 Arcane resist; 1% hit"
+},
+"18506": {
+"name": "Mongoose Boots",
+"bind": "BoE",
+"level": 57,
+"stats": "23 Agi; 9 Sta",
+"source": "Leatherworking; buy finished item or commission crafter",
+"method": "Craft / AH",
+"note": ""
+},
+"18507": {
+"name": "Boots of the Full Moon",
+"bind": "BoP",
+"level": 57,
+"stats": "12 Sta; 12 Int; 11 Spi; 26 healing",
+"source": "Dire Maul North: Captain Kromcrush",
+"method": "Dungeon",
+"note": ""
+},
+"18510": {
+"name": "Hide of the Wild",
+"bind": "BoE",
+"level": 57,
+"stats": "8 Sta; 10 Int; 42 healing",
+"source": "Leatherworking 300; pattern from Knot Thimblejack's Cache, Dire Maul North",
+"method": "Craft / AH",
+"note": "Pattern price previously ~215g; commission rather than buy pattern only for this"
+},
+"18511": {
+"name": "Shifting Cloak",
+"bind": "BoE",
+"level": 57,
+"stats": "17 Agi; 8 Sta; 1% dodge",
+"source": "BoE; buy on the AH",
+"method": "World drop / AH",
+"note": ""
+},
+"18525": {
+"name": "Bracers of Prosperity",
+"bind": "BoP",
+"level": 58,
+"stats": "8 Sta; 10 Int; 5 Spi; 22 healing"
+},
+"18531": {
+"name": "Unyielding Maul",
+"bind": "BoP",
+"level": 57,
+"dps": 52.97,
+"stats": "52.97 DPS; 15 Sta; 240 bonus armor; 11 Defense",
+"source": "Dire Maul North: Gordok Tribute Chest",
+"method": "Dungeon",
+"note": ""
+},
+"18537": {
+"name": "Counterattack Lodestone",
+"bind": "BoP",
+"level": 58,
+"stats": "+30 Attack Power, doubled against Mechanical units; Use: Energize the lodestone for 10 sec, heightening its magnetic pull and drawing in the weapon of the next melee...",
+"source": "Dire Maul North: Gordok Tribute Chest",
+"method": "Dungeon",
+"note": ""
+},
+"18637": {
+"name": "Major Recombobulator",
+"bind": "BoP",
+"level": 0,
+"stats": "Use: Dispels Polymorph effects on a friendly target. Also restores 625 to 1041 Health and 228 to 380 Mana. (5 Min..."
+},
+"18681": {
+"name": "Burial Shawl",
+"bind": "BoP",
+"level": 56,
+"stats": "4 Sta; 16 Int; 20 spell power",
+"source": "Scholomance: Instructor Malicia",
+"method": "Dungeon",
+"note": ""
+},
+"18698": {
+"name": "Tattered Leather Hood",
+"bind": "BoE",
+"level": 51,
+"stats": "10 Agi; 25 Sta; 1% hit"
+},
+"18700": {
+"name": "Malefic Bracers",
+"bind": "BoE",
+"level": 53,
+"stats": "6 Agi; 16 Sta; 2 Defense",
+"source": "BoE; buy on the AH",
+"method": "World drop / AH",
+"note": ""
+},
+"18716": {
+"name": "Ash Covered Boots",
+"bind": "BoP",
+"level": 56,
+"stats": "13 Agi; 13 Sta; 3 Defense; 1% dodge",
+"source": "Stratholme Live: Archivist Galford",
+"method": "Dungeon",
+"note": ""
+},
+"18717": {
+"name": "Hammer of the Grand Crusader",
+"bind": "BoP",
+"level": 58,
+"dps": 40.0,
+"stats": "40.00 DPS; 10 Sta; 26 Int; 17 Spi; 135 healing",
+"source": "Stratholme Live: Grand Crusader Dathrohan",
+"method": "Dungeon",
+"note": ""
+},
+"18723": {
+"name": "Animated Chain Necklace",
+"bind": "BoP",
+"level": 57,
+"stats": "8 Sta; 7 Spi; 33 healing",
+"source": "Stratholme Undead: Ramstein the Gorger",
+"method": "Dungeon",
+"note": ""
+},
+"18726": {
+"name": "Magistrate's Cuffs",
+"bind": "BoP",
+"level": 54,
+"stats": "15 Sta; 7 Defense",
+"source": "Stratholme Undead: Magistrate Barthilas",
+"method": "Dungeon",
+"note": ""
+},
+"18727": {
+"name": "Crimson Felt Hat",
+"bind": "BoP",
+"level": 54,
+"stats": "8 Sta; 10 Int; 10 Spi; 30 spell power",
+"source": "Stratholme Undead: Magistrate Barthilas",
+"method": "Dungeon",
+"note": ""
+},
+"18736": {
+"name": "Plaguehound Leggings",
+"bind": "BoE",
+"level": 57,
+"stats": "30 Agi; 9 Sta; 1% hit",
+"source": "Stratholme zone drop; BoE, so also AH",
+"method": "Dungeon / AH",
+"note": ""
+},
+"19044": {
+"name": "Might of the Timbermaw",
+"bind": "BoE",
+"level": 53,
+"stats": "21 Str; 14 Agi; 9 Sta",
+"source": "Leatherworking; buy finished item or commission crafter; Timbermaw Hold pattern",
+"method": "Craft / AH",
+"note": ""
+},
+"19047": {
+"name": "Wisdom of the Timbermaw",
+"bind": "BoE",
+"level": 53,
+"stats": "14 Int; 9 Spi; 31 healing",
+"source": "Tailoring 255; pattern from Meilosh at Timbermaw Hold Honored",
+"method": "Craft / AH",
+"note": "Finished BoE; no Tailoring needed"
+},
+"19049": {
+"name": "Timbermaw Brawlers",
+"bind": "BoE",
+"level": 56,
+"stats": "21 Str; 14 Agi; 9 Sta",
+"source": "Leatherworking; buy finished item or commission crafter; Timbermaw Hold pattern",
+"method": "Craft / AH",
+"note": ""
+},
+"19050": {
+"name": "Mantle of the Timbermaw",
+"bind": "BoE",
+"level": 56,
+"stats": "13 Int; 1% crit; 17 spell power",
+"source": "Tailoring; buy finished item or commission crafter",
+"method": "Craft / AH",
+"note": ""
+},
+"19058": {
+"name": "Golden Mantle of the Dawn",
+"bind": "BoE",
+"level": 56,
+"stats": "13 Str; 11 Agi; 20 Sta",
+"source": "Leatherworking 300; Argent Dawn reputation pattern",
+"method": "Craft / AH",
+"note": "Estimate; confirm recipe and materials"
+},
+"19059": {
+"name": "Argent Shoulders",
+"bind": "BoE",
+"level": 56,
+"stats": "7 Spi; 5 Shadow resist; 25 spell power",
+"source": "Tailoring; buy finished item or commission crafter",
+"method": "Craft / AH",
+"note": ""
+},
+"19106": {
+"name": "Ice Barbed Spear",
+"bind": "BoP",
+"level": 0,
+"dps": 53.89,
+"stats": "53.89 DPS; 13 Str; 21 Agi; 20 Sta",
+"source": "Alterac Valley quest: Hero of the Stormpike",
+"method": "Quest",
+"note": ""
+},
+"19120": {
+"name": "Rune of the Guard Captain",
+"bind": "BoP",
+"level": 0,
+"stats": "0.7% hit; +14 Attack Power. This effect is tripled in Forest and Grassland areas"
+},
+"19288": {
+"name": "Darkmoon Card: Blue Dragon",
+"bind": "BoP",
+"level": 60,
+"stats": "3% chance on successful spellcast to increase your Spirit by 150 for 15 sec",
+"source": "Darkmoon Faire: Beasts Deck",
+"method": "Deck / AH",
+"note": "Prior Alliance market estimate"
+},
+"19289": {
+"name": "Darkmoon Card: Maelstrom",
+"bind": "BoP",
+"level": 60,
+"stats": "Chance to strike your melee target with lightning for 200 to 300 Nature damage. Deals 2 times as much damage to..."
+},
+"19308": {
+"name": "Tome of Arcane Domination",
+"bind": "BoP",
+"level": 55,
+"stats": "3 mp5; Increases damage done by Arcane spells and effects by up to 31"
+},
+"19312": {
+"name": "Lei of the Lifegiver",
+"bind": "BoP",
+"level": 55,
+"stats": "11 Sta; 5 mp5; 37 healing",
+"source": "Alterac Valley: Stormpike Guard Exalted; Thanthaldis Snowgleam",
+"method": "Reputation",
+"note": "Prior vendor estimate"
+},
+"19315": {
+"name": "Therazane's Touch",
+"bind": "BoP",
+"level": 55,
+"stats": "29 spell power",
+"source": "Alterac Valley: Gaelden Hammersmith",
+"method": "Reputation",
+"note": ""
+},
+"19323": {
+"name": "The Unstoppable Force",
+"bind": "BoP",
+"level": 55,
+"dps": 56.53,
+"stats": "56.53 DPS; 18 Str; 17 Sta; 2% crit; Chance on hit: Stuns target for 1 sec",
+"source": "Alterac Valley: Stormpike Guard, Exalted",
+"method": "Reputation",
+"note": ""
+},
+"19325": {
+"name": "Don Julio's Band",
+"bind": "BoP",
+"level": 55,
+"stats": "10 Sta; 1% hit; 1% crit; 14 AP",
+"source": "Alterac Valley: Stormpike Guard, Exalted",
+"method": "Reputation",
+"note": ""
+},
+"19426": {
+"name": "Orb of the Darkmoon",
+"bind": "BoP",
+"level": 60,
+"stats": "11 Sta; 8 Spi; 22 spell power",
+"source": "Darkmoon Faire: 1,200 tickets",
+"method": "Tickets",
+"note": ""
+},
+"19491": {
+"name": "Amulet of the Darkmoon",
+"bind": "BoP",
+"level": 60,
+"stats": "10 Str; 19 Agi; 10 Sta",
+"source": "Darkmoon Faire: 1,200 tickets",
+"method": "Tickets",
+"note": ""
+},
+"19510": {
+"name": "Legionnaire's Band",
+"bind": "BoP",
+"level": 58,
+"stats": "12 Str; 11 Agi; 8 Sta"
+},
+"19514": {
+"name": "Protector's Band",
+"bind": "BoP",
+"level": 58,
+"stats": "12 Str; 11 Agi; 8 Sta",
+"source": "Warsong Gulch: Silverwing Sentinels, Honored",
+"method": "Reputation",
+"note": "Lower-level versions share this name"
+},
+"19526": {
+"name": "Battle Healer's Cloak",
+"bind": "BoP",
+"level": 58,
+"stats": "11 Sta; 8 Spi; 26 healing"
+},
+"19530": {
+"name": "Caretaker's Cape",
+"bind": "BoP",
+"level": 58,
+"stats": "11 Sta; 8 Spi; 26 healing"
+},
+"19587": {
+"name": "Forest Stalker's Bracers",
+"bind": "BoP",
+"level": 60,
+"stats": "11 Str; 19 Agi; 8 Sta",
+"source": "Warsong Gulch: Silverwing Sentinels, Exalted",
+"method": "Reputation",
+"note": "Lower-level versions share this name"
+},
+"19595": {
+"name": "Dryad's Wrist Bindings",
+"bind": "BoP",
+"level": 60,
+"stats": "8 Sta; 8 Int; 7 Spi; 22 spell power",
+"source": "Warsong Gulch: Silverwing Sentinels, Exalted",
+"method": "Reputation",
+"note": "Lower-level versions share this name"
+},
+"20045": {
+"name": "Highlander's Leather Girdle",
+"bind": "BoP",
+"level": 58,
+"set": "The Highlander's Purpose (3 pieces)",
+"bonus": [
+[
+"2",
+"+5 Stamina."
+],
+[
+"3",
+"Improves your chance to get a critical strike with melee attacks by 1.0%."
+]
+],
+"stats": "7 Sta; 60 bonus armor; 1% crit; 34 AP"
+},
+"20047": {
+"name": "Highlander's Cloth Girdle",
+"bind": "BoP",
+"level": 58,
+"set": "The Highlander's Intent (3 pieces)",
+"bonus": [
+[
+"2",
+"+5 Stamina."
+],
+[
+"3",
+"Improves your chance to get a critical strike with spells by 1.0%."
+]
+],
+"stats": "7 Sta; 6 Int; 100 bonus armor; 1% crit; 14 spell power",
+"source": "Arathi Basin: The League of Arathor, Honored",
+"method": "Reputation",
+"note": "Horde equivalent: Defiler's Cloth Girdle"
+},
+"20059": {
+"name": "Highlander's Leather Shoulders",
+"bind": "BoP",
+"level": 60,
+"set": "The Highlander's Purpose (3 pieces)",
+"bonus": [
+[
+"2",
+"+5 Stamina."
+],
+[
+"3",
+"Improves your chance to get a critical strike with melee attacks by 1.0%."
+]
+],
+"stats": "18 Agi; 17 Sta; 110 bonus armor; 30 AP",
+"source": "Arathi Basin: The League of Arathor, Exalted",
+"method": "Reputation",
+"note": "Lower-level versions may share this name"
+},
+"20069": {
+"name": "Ironbark Staff",
+"bind": "BoP",
+"level": 55,
+"dps": 42.06,
+"stats": "42.06 DPS; 18 Sta; 15 Int; 120 bonus armor; 2% crit; 88 spell power",
+"source": "Arathi Basin: The League of Arathor, Exalted",
+"method": "Reputation",
+"note": ""
+},
+"20070": {
+"name": "Sageclaw",
+"bind": "BoP",
+"level": 55,
+"dps": 28.82,
+"stats": "28.82 DPS; 8 Sta; 30 bonus armor; 1% crit; 88 spell power",
+"source": "Arathi Basin: The League of Arathor, Exalted",
+"method": "Reputation",
+"note": "Guide rates staves higher. Horde equivalent: Mindfang"
+},
+"20071": {
+"name": "Talisman of Arathor",
+"bind": "BoP",
+"level": 58,
+"stats": "12 Sta; Use: Absorbs 693 to 847 physical damage. Lasts 15 sec. (3 Min Cooldown)"
+},
+"20072": {
+"name": "Defiler's Talisman",
+"bind": "BoP",
+"level": 58,
+"stats": "12 Sta; Use: Absorbs 693 to 847 physical damage. Lasts 15 sec. (3 Min Cooldown)"
+},
+"20073": {
+"name": "Cloak of the Honor Guard",
+"bind": "BoP",
+"level": 60,
+"stats": "5 Agi; 11 Sta; 34 AP"
+},
+"20163": {
+"name": "Defiler's Cloth Girdle",
+"bind": "BoP",
+"level": 58,
+"set": "The Defiler's Intent (3 pieces)",
+"bonus": [
+[
+"2",
+"+5 Stamina."
+],
+[
+"3",
+"Improves your chance to get a critical strike with spells by 1.0%."
+]
+],
+"stats": "7 Sta; 6 Int; 100 bonus armor; 1% crit; 14 spell power"
+},
+"20190": {
+"name": "Defiler's Leather Girdle",
+"bind": "BoP",
+"level": 58,
+"set": "The Defiler's Purpose (3 pieces)",
+"bonus": [
+[
+"2",
+"+5 Stamina."
+],
+[
+"3",
+"Improves your chance to get a critical strike with melee attacks by 1.0%."
+]
+],
+"stats": "7 Sta; 60 bonus armor; 1% crit; 34 AP"
+},
+"20194": {
+"name": "Defiler's Leather Shoulders",
+"bind": "BoP",
+"level": 60,
+"set": "The Defiler's Purpose (3 pieces)",
+"bonus": [
+[
+"2",
+"+5 Stamina."
+],
+[
+"3",
+"Improves your chance to get a critical strike with melee attacks by 1.0%."
+]
+],
+"stats": "18 Agi; 17 Sta; 110 bonus armor; 30 AP"
+},
+"20214": {
+"name": "Mindfang",
+"bind": "BoP",
+"level": 55,
+"dps": 28.82,
+"stats": "28.82 DPS; 8 Sta; 30 bonus armor; 1% crit; 88 spell power"
+},
+"20220": {
+"name": "Ironbark Staff",
+"bind": "BoP",
+"level": 55,
+"dps": 42.06,
+"stats": "42.06 DPS; 18 Sta; 15 Int; 120 bonus armor; 2% crit; 88 spell power"
+},
+"22149": {
+"name": "Beads of Ogre Mojo",
+"bind": "BoP",
+"level": 0,
+"stats": "7 Sta; 12 Int; 13 spell power"
+},
+"22150": {
+"name": "Beads of Ogre Might",
+"bind": "BoP",
+"level": 0,
+"stats": "7 Sta; 1% hit; 24 AP",
+"source": "Dire Maul: Falrin's Vendetta; 25 Ogre Warbeads",
+"method": "Quest",
+"note": ""
+},
+"22204": {
+"name": "Wristguards of Renown",
+"bind": "BoP",
+"level": 55,
+"stats": "9 Str; 10 Agi; 10 Sta"
+},
+"22231": {
+"name": "Kayser's Boots of Precision",
+"bind": "BoP",
+"level": 56,
+"stats": "11 Sta; 18 Int; 1% hit; 4 spell power"
+},
+"22241": {
+"name": "Dark Warder's Pauldrons",
+"bind": "BoP",
+"level": 52,
+"stats": "11 Str; 17 Agi; 7 Sta",
+"source": "BRD: Warder Stilgiss",
+"method": "Dungeon",
+"note": ""
+},
+"22245": {
+"name": "Soot Encrusted Footwear",
+"bind": "BoP",
+"level": 51,
+"stats": "8 Sta; 9 Int; 14 Spi; 20 healing"
+},
+"22247": {
+"name": "Faith Healer's Boots",
+"bind": "BoP",
+"level": 58,
+"stats": "10 Sta; 12 Int; 12 Spi; 24 healing"
+},
+"22253": {
+"name": "Tome of the Lost",
+"bind": "BoP",
+"level": 58,
+"stats": "8 Sta; 7 Int; 18 spell power",
+"source": "Blackrock Spire: General Drakkisath",
+"method": "Dungeon",
+"note": ""
+},
+"22255": {
+"name": "Magma Forged Band",
+"bind": "BoP",
+"level": 52,
+"stats": "7 Str; 12 Agi; 7 Sta",
+"source": "BRD: Secret Safe",
+"method": "Dungeon",
+"note": ""
+},
+"22267": {
+"name": "Spellweaver's Turban",
+"bind": "BoP",
+"level": 60,
+"stats": "13 Spi; 1% hit; 33 spell power",
+"source": "UBRS: General Drakkisath",
+"method": "Dungeon",
+"note": ""
+},
+"22268": {
+"name": "Draconic Infused Emblem",
+"bind": "BoP",
+"level": 58,
+"stats": "15 Fire resist; Chance on harmful spellcast to increase your spell damage and healing by up to 35 for 10 sec. This spell damage...",
+"source": "UBRS: General Drakkisath",
+"method": "Dungeon",
+"note": ""
+},
+"22269": {
+"name": "Shadow Prowler's Cloak",
+"bind": "BoP",
+"level": 58,
+"stats": "16 Agi; 9 Sta",
+"source": "UBRS: General Drakkisath",
+"method": "Dungeon",
+"note": ""
+},
+"22272": {
+"name": "Forest's Embrace",
+"bind": "BoP",
+"level": 0,
+"stats": "9 Int; 8 Spi; 6 mp5; 44 healing",
+"source": "Druid quest: A Better Ingredient (Sunken Temple chain)",
+"method": "Quest",
+"note": "Same quest as Grizzled Pelt; expect to pick one"
+},
+"22274": {
+"name": "Grizzled Pelt",
+"bind": "BoP",
+"level": 0,
+"stats": "17 Str; 16 Agi; 13 Sta",
+"source": "Druid quest: A Better Ingredient (Sunken Temple chain)",
+"method": "Quest",
+"note": "Same quest as Forest's Embrace; expect to pick one"
+},
+"22315": {
+"name": "Hammer of Revitalization",
+"bind": "BoP",
+"level": 56,
+"dps": 26.67,
+"stats": "26.67 DPS; 5 Sta; 5 mp5; 131 healing",
+"source": "Dire Maul East: Isalien (summoned T0.5 boss)",
+"method": "Dungeon",
+"note": ""
+},
+"22319": {
+"name": "Tome of Divine Right",
+"bind": "BoP",
+"level": 56,
+"stats": "6 Sta; 6 Int; 4 mp5; 26 healing",
+"source": "LBRS: Mor Grayhoof (summoned T0.5 boss)",
+"method": "Dungeon",
+"note": ""
+},
+"22321": {
+"name": "Heart of Wyrmthalak",
+"bind": "BoP",
+"level": 56,
+"stats": "13 Fire resist; Melee and Ranged attacks have a chance to deal 112 to 168 Fire damage. Deals 3 times as much damage to Orcs",
+"source": "LBRS: Overlord Wyrmthalak",
+"method": "Dungeon",
+"note": ""
+},
+"22329": {
+"name": "Scepter of Interminable Focus",
+"bind": "BoP",
+"level": 58,
+"stats": "8 Int; 8 Spi; 0.5% hit; 1% crit",
+"source": "Stratholme Live: Sothos and Jarien (summoned T0.5 bosses)",
+"method": "Dungeon",
+"note": ""
+},
+"22331": {
+"name": "Band of the Steadfast Hero",
+"bind": "BoP",
+"level": 57,
+"stats": "7 Str; 12 Sta; 7 Defense"
+},
+"22334": {
+"name": "Band of Mending",
+"bind": "BoP",
+"level": 57,
+"stats": "7 Sta; 7 Int; 6 Spi; 31 healing",
+"source": "Stratholme Live: Sothos and Jarien (summoned T0.5 bosses)",
+"method": "Dungeon",
+"note": ""
+},
+"22335": {
+"name": "Lord Valthalak's Staff of Command",
+"bind": "BoP",
+"level": 58,
+"dps": 40.0,
+"stats": "40.00 DPS; 21 Sta; 21 Int; 1% hit; 72 spell power",
+"source": "UBRS: Lord Valthalak (summoned)",
+"method": "Dungeon",
+"note": ""
+},
+"22337": {
+"name": "Shroud of Domination",
+"bind": "BoP",
+"level": 58,
+"stats": "17 Str; 8 Sta"
+},
+"22339": {
+"name": "Rune Band of Wizardry",
+"bind": "BoP",
+"level": 58,
+"stats": "7 Sta; 7 Arcane resist; 1% hit; 13 spell power",
+"source": "UBRS: Lord Valthalak (summoned)",
+"method": "Dungeon",
+"note": ""
+},
+"22340": {
+"name": "Pendant of Celerity",
+"bind": "BoP",
+"level": 58,
+"stats": "10 Agi; 10 Frost resist; 1% hit",
+"source": "UBRS: Lord Valthalak (summoned)",
+"method": "Dungeon",
+"note": ""
+},
+"22394": {
+"name": "Staff of Metanoia",
+"bind": "BoP",
+"level": 57,
+"dps": 39.29,
+"stats": "39.29 DPS; 15 Sta; 15 Int; 22 Spi; 135 healing",
+"source": "Scholomance: Jandice Barov",
+"method": "Dungeon",
+"note": ""
+},
+"22397": {
+"name": "Idol of Ferocity",
+"bind": "BoP",
+"level": 52,
+"stats": "Reduces the energy cost of Claw and Rake by 2",
+"source": "BRD: Lord Roccor",
+"method": "Dungeon",
+"note": ""
+},
+"22398": {
+"name": "Idol of Rejuvenation",
+"bind": "BoP",
+"level": 57,
+"stats": "Increases the initial healing of Regrowth by 5% when cast on a target affected by your Rejuvenation",
+"source": "LBRS: Mor Grayhoof (summoned T0.5 boss)",
+"method": "Dungeon",
+"note": ""
+},
+"22403": {
+"name": "Nacreous Shell Necklace",
+"bind": "BoP",
+"level": 56,
+"stats": "7 Sta; 8 Int; 1% hit; 9 spell power",
+"source": "Stratholme: Cannon Master Willey",
+"method": "Dungeon",
+"note": ""
+},
+"22405": {
+"name": "Mantle of the Scarlet Crusade",
+"bind": "BoP",
+"level": 56,
+"stats": "11 Sta; 12 Int; 12 Spi; 20 healing",
+"source": "Stratholme Live: Cannon Master Willey",
+"method": "Dungeon",
+"note": ""
+},
+"22406": {
+"name": "Redemption",
+"bind": "BoP",
+"level": 56,
+"dps": 38.81,
+"stats": "38.81 DPS; 12 Spi; 12 mp5; 131 healing",
+"source": "Stratholme Live: Cannon Master Willey",
+"method": "Dungeon",
+"note": ""
+},
+"22433": {
+"name": "Don Mauricio's Band of Domination",
+"bind": "BoP",
+"level": 58,
+"stats": "10 Sta; 1% crit; 11 spell power",
+"source": "Scholomance: Darkmaster Gandling",
+"method": "Dungeon",
+"note": ""
+},
+"22472": {
+"name": "Boots of Ferocity",
+"bind": "BoP",
+"level": 56,
+"stats": "12 Str; 9 Agi; 13 Sta; 6 Defense",
+"source": "Dire Maul East: Isalien, summoned T0.5 boss",
+"method": "Dungeon",
+"note": ""
+},
+"22740": {
+"name": "Outrider's Leather Pants",
+"bind": "BoP",
+"level": 60,
+"stats": "28 Agi; 27 Sta; 60 bonus armor; 1% crit"
+},
+"22741": {
+"name": "Outrider's Lizardhide Pants",
+"bind": "BoP",
+"level": 60,
+"stats": "22 Str; 10 Agi; 22 Sta; 22 Int; 9 Spi; 90 bonus armor; 11 spell power"
+},
+"22747": {
+"name": "Outrider's Silk Leggings",
+"bind": "BoP",
+"level": 60,
+"stats": "23 Sta; 19 Int; 10 Spi; 100 bonus armor; 28 spell power"
+},
+"22749": {
+"name": "Sentinel's Leather Pants",
+"bind": "BoP",
+"level": 60,
+"stats": "28 Agi; 27 Sta; 60 bonus armor; 1% crit",
+"source": "Warsong Gulch: Silverwing Sentinels, Exalted",
+"method": "Reputation",
+"note": ""
+},
+"22750": {
+"name": "Sentinel's Lizardhide Pants",
+"bind": "BoP",
+"level": 60,
+"stats": "22 Str; 10 Agi; 22 Sta; 22 Int; 9 Spi; 90 bonus armor; 11 spell power",
+"source": "Warsong Gulch: Silverwing Sentinels, Exalted; Alliance quartermaster",
+"method": "Reputation",
+"note": "Price approximate; reputation grind"
+},
+"22752": {
+"name": "Sentinel's Silk Leggings",
+"bind": "BoP",
+"level": 60,
+"stats": "23 Sta; 19 Int; 10 Spi; 100 bonus armor; 28 spell power",
+"source": "Warsong Gulch: Silverwing Sentinels, Exalted",
+"method": "Reputation",
+"note": ""
+},
+"23125": {
+"name": "Chains of the Lich",
+"bind": "BoP",
+"level": 55,
+"stats": "22 spell power",
+"source": "Balzaphon; location not listed by the guides",
+"method": "Dungeon",
+"note": ""
+},
+"23197": {
+"name": "Idol of the Moon",
+"bind": "BoE",
+"level": 60,
+"stats": "Increases the damage of your Moonfire spell by up to 33",
+"source": "Dire Maul; BoE, so also AH",
+"method": "Dungeon / AH",
+"note": ""
+},
+"23198": {
+"name": "Idol of Brutality",
+"bind": "BoP",
+"level": 60,
+"stats": "Reduces the Rage cost of Maul and Swipe by 2",
+"source": "Stratholme Undead: Magistrate Barthilas",
+"method": "Dungeon",
+"note": ""
+},
+"220606": {
+"name": "Idol of the Dream",
+"bind": "BoP",
+"level": 55,
+"stats": "Increases the duration of Rip by 2 sec",
+"source": "Enchanting, binds when picked up",
+"method": "Enchanting BoP",
+"note": "Enchanters only"
+},
+"226772": {
+"name": "Feralheart Sash",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "10 Sta; 14 Int; 1% crit; 11 spell power",
+"source": "Tier 0.5 questline, stage 2",
+"method": "T0.5",
+"note": ""
+},
+"226773": {
+"name": "Feralheart Cowl",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "15 Sta; 18 Int; 12 Spi; 1% crit; 26 spell power",
+"source": "Tier 0.5 questline, stage 4",
+"method": "T0.5",
+"note": ""
+},
+"226774": {
+"name": "Feralheart Galoshes",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "11 Sta; 16 Int; 10 Spi; 22 spell power",
+"source": "Tier 0.5 questline, stage 3",
+"method": "T0.5",
+"note": ""
+},
+"226775": {
+"name": "Feralheart Wraps",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "8 Sta; 11 Int; 10 Spi; 8 spell power",
+"source": "Tier 0.5 questline, stage 1",
+"method": "T0.5",
+"note": ""
+},
+"226776": {
+"name": "Feralheart Vest",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "17 Sta; 18 Int; 26 spell power; Your spells pierce 6 Magical Resistance",
+"source": "Tier 0.5 questline, stage 4",
+"method": "T0.5",
+"note": ""
+},
+"226777": {
+"name": "Feralheart Hands",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "11 Sta; 13 Int; 12 Spi; 19 spell power",
+"source": "Tier 0.5 questline, stage 2",
+"method": "T0.5",
+"note": ""
+},
+"226778": {
+"name": "Feralheart Spaulders",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "11 Sta; 12 Int; 1% hit; 19 spell power",
+"source": "Tier 0.5 questline, stage 3",
+"method": "T0.5",
+"note": ""
+},
+"226779": {
+"name": "Feralheart Kilt",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "13 Sta; 16 Int; 11 Spi; 25 spell power",
+"source": "Tier 0.5 questline, stage 3",
+"method": "T0.5",
+"note": ""
+},
+"226780": {
+"name": "Feralheart Cord",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "12 Sta; 13 Int; 12 Spi; 2 mp5; 20 healing",
+"source": "Tier 0.5 questline",
+"method": "T0.5",
+"note": ""
+},
+"226781": {
+"name": "Feralheart Sandals",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "11 Sta; 13 Int; 20 Spi; 2 mp5; 20 healing",
+"source": "Deliana after stage 3; Wildheart Boots — LBRS: Mother Smolderweb",
+"method": "T0.5 vendor",
+"note": "Vendor estimate"
+},
+"226782": {
+"name": "Feralheart Bindings",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "8 Sta; 9 Int; 11 Spi; 18 healing",
+"source": "Deliana after stage 1; Wildheart Bracers from dungeon trash or AH",
+"method": "T0.5 vendor",
+"note": "Vendor estimate"
+},
+"226783": {
+"name": "Feralheart Embrace",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "16 Sta; 16 Int; 15 Spi; 140 bonus armor; 37 healing",
+"source": "Tier 0.5 questline",
+"method": "T0.5",
+"note": ""
+},
+"226784": {
+"name": "Feralheart Gauntlets",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "10 Sta; 11 Int; 18 Spi; 24 healing",
+"source": "Deliana after stage 2; Wildheart Gloves — Stratholme: The Unforgiven or AH",
+"method": "T0.5 vendor",
+"note": "Vendor estimate"
+},
+"226785": {
+"name": "Feralheart Mantle",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "12 Sta; 13 Int; 12 Spi; 22 healing",
+"source": "Deliana after stage 3; Wildheart Spaulders — LBRS: Gizrul the Slavener",
+"method": "T0.5 vendor",
+"note": "Vendor estimate"
+},
+"226786": {
+"name": "Feralheart Headdress",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "16 Sta; 17 Int; 16 Spi; 1% crit; 33 healing",
+"source": "Deliana, Ironforge after stage 4; Wildheart Cowl — Scholomance: Darkmaster Gandling",
+"method": "T0.5 vendor",
+"note": "Vendor price estimate"
+},
+"226787": {
+"name": "Feralheart Pants",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "15 Sta; 16 Int; 18 Spi; 31 healing",
+"source": "Deliana after stage 3; Wildheart Kilt — Stratholme: Baron Rivendare",
+"method": "T0.5 vendor",
+"note": "Vendor estimate"
+},
+"226788": {
+"name": "Feralheart Bands",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "10 Str; 8 Agi; 9 Sta; 9 Int",
+"source": "Tier 0.5 questline, stage 1",
+"method": "T0.5",
+"note": ""
+},
+"226789": {
+"name": "Feralheart Girdle",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "10 Str; 10 Agi; 11 Sta; 11 Int; 0.7% hit",
+"source": "Tier 0.5 questline, stage 2",
+"method": "T0.5",
+"note": ""
+},
+"226790": {
+"name": "Feralheart Epaulets",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "10 Str; 10 Agi; 11 Sta; 11 Int; 0.5% crit",
+"source": "Tier 0.5 questline, stage 3",
+"method": "T0.5",
+"note": ""
+},
+"226791": {
+"name": "Feralheart Trousers",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "16 Str; 10 Agi; 17 Sta; 12 Int; 9 Spi",
+"source": "Tier 0.5 questline, stage 3",
+"method": "T0.5",
+"note": ""
+},
+"226792": {
+"name": "Feralheart Cap",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "17 Str; 16 Agi; 17 Sta; 14 Int; 1% crit",
+"source": "Tier 0.5 questline, stage 4",
+"method": "T0.5",
+"note": ""
+},
+"226793": {
+"name": "Feralheart Fists",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "12 Str; 12 Agi; 10 Sta; 10 Int; 8 Spi",
+"source": "Tier 0.5 questline, stage 2",
+"method": "T0.5",
+"note": ""
+},
+"226794": {
+"name": "Feralheart Walkers",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "12 Str; 11 Agi; 13 Sta; 12 Int; 10 Spi",
+"source": "Tier 0.5 questline, stage 3",
+"method": "T0.5",
+"note": ""
+},
+"226795": {
+"name": "Feralheart Tunic",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "16 Str; 15 Agi; 17 Sta; 12 Int; 11 Spi; 1% crit",
+"source": "Tier 0.5 questline, stage 4",
+"method": "T0.5",
+"note": ""
+},
+"226796": {
+"name": "Feralheart Wristguards",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "8 Str; 5 Agi; 16 Sta; 3 Defense",
+"source": "An Earnest Proposition; Wildheart Bracers — dungeon trash or AH",
+"method": "T0.5",
+"note": "Stage 1"
+},
+"226797": {
+"name": "Feralheart Waistguard",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "11 Str; 9 Agi; 18 Sta; 7 Defense",
+"source": "Just Compensation; Wildheart Belt — LBRS: Quartermaster Zigris / Scholomance: The Ravenian or AH",
+"method": "T0.5",
+"note": "Stage 2"
+},
+"226798": {
+"name": "Feralheart Pauldrons",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "12 Str; 8 Agi; 18 Sta; 50 bonus armor; 5 Defense",
+"source": "Anthion's Parting Words; Wildheart Spaulders — LBRS: Gizrul the Slavener",
+"method": "T0.5",
+"note": "Stage 3"
+},
+"226799": {
+"name": "Feralheart Legguards",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "16 Str; 9 Agi; 31 Sta; 9 Defense",
+"source": "Anthion's Parting Words; Wildheart Kilt — Stratholme Undead: Baron Rivendare",
+"method": "T0.5",
+"note": "Stage 3"
+},
+"226801": {
+"name": "Feralheart Faceguard",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "18 Str; 11 Agi; 30 Sta; 70 bonus armor; 4 Defense",
+"source": "Saving the Best for Last; Wildheart Cowl — Scholomance: Darkmaster Gandling",
+"method": "T0.5",
+"note": "Stage 4; shared quest budget"
+},
+"226802": {
+"name": "Feralheart Grips",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "11 Str; 7 Agi; 15 Sta; 7 Defense; 1% dodge",
+"source": "Just Compensation; Wildheart Gloves — Stratholme: The Unforgiven or AH",
+"method": "T0.5",
+"note": "Stage 2"
+},
+"226803": {
+"name": "Feralheart Treads",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "12 Str; 7 Agi; 26 Sta; 3 Defense",
+"source": "Anthion's Parting Words; Wildheart Boots — LBRS: Mother Smolderweb",
+"method": "T0.5",
+"note": "Stage 3"
+},
+"226804": {
+"name": "Feralheart Armor",
+"bind": "BoP",
+"level": 0,
+"set": "Feralheart Raiment (8 pieces)",
+"bonus": [
+[
+"2",
+"+8 All Resistances."
+],
+[
+"3",
+"Restores 8 mana per 5 sec."
+],
+[
+"4",
+"Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+],
+[
+"5",
+"When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec. (Proc chance: 5%, 1m cooldown)"
+],
+[
+"6",
+"Increases damage and healing done by magical spells and effects by up to 23."
+],
+[
+"6",
+"+40 Attack Power."
+]
+],
+"stats": "18 Str; 12 Agi; 29 Sta; 120 bonus armor; 5 Defense",
+"source": "Saving the Best for Last; Wildheart Vest — UBRS: General Drakkisath",
+"method": "T0.5",
+"note": "Stage 4"
+},
+"249396": {
+"name": "Mystic Mushroom",
+"bind": "BoP",
+"level": 20,
+"stats": "Increases Spirit by 5%",
+"source": "Enchanting, binds when picked up",
+"method": "Enchanting BoP",
+"note": "Enchanters only"
+},
+"249441": {
+"name": "Talons of Wrath",
+"bind": "BoP",
+"level": 40,
+"stats": "Causes Wrath to have a 50% chance to restore 35 Mana",
+"source": "Enchanting, binds when picked up",
+"method": "Enchanting BoP",
+"note": "Enchanters only"
+},
+"249470": {
+"name": "Molten Heart of the Mountain",
+"bind": "BoP",
+"level": 50,
+"stats": "7 Fire resist; 7 Nature resist; 7 Frost resist; 7 Shadow resist; +2 Weapon Damage; Use: Increases Attack Power by 55 for 15 sec. This effect is doubled in Volcanic areas. (5 Min Cooldown)"
+},
+"249473": {
+"name": "Dormant Heart of the Mountain",
+"bind": "BoP",
+"level": 50,
+"stats": "7 Fire resist; 7 Nature resist; 7 Frost resist; 7 Shadow resist; Your casts of Greater Heal, Healing Touch, Healing Wave, or Holy Light in combat grant up to 40 increased healing...",
+"source": "Enchanting, binds when picked up",
+"method": "Enchanting BoP",
+"note": "Enchanters only"
+},
+"250619": {
+"name": "Legionite Glaive",
+"bind": "BoP",
+"level": 58,
+"dps": 53.91,
+"stats": "53.91 DPS; 16 Agi; 1% hit; 54 AP",
+"source": "Blacksmithing, binds when picked up",
+"method": "Blacksmithing BoP",
+"note": "Blacksmiths only"
+},
+"252468": {
+"name": "Prowler's Leather Boots",
+"bind": "BoP",
+"level": 47,
+"stats": "13 Str; 11 Agi; 9 Sta"
+},
+"252469": {
+"name": "Skulker's Leather Boots",
+"bind": "BoP",
+"level": 47,
+"stats": "11 Str; 13 Agi; 9 Sta",
+"source": "Leatherworking, binds when picked up",
+"method": "Leatherworking BoP",
+"note": "Leatherworkers only"
+},
+"252470": {
+"name": "Warden's Leather Boots",
+"bind": "BoP",
+"level": 47,
+"stats": "11 Str; 13 Sta; 93 bonus armor",
+"source": "Leatherworking 235; Azeroth Commerce Authority Honored; 90 Merchant's Favor pattern",
+"method": "Leatherworking BoP",
+"note": "Pattern cost excluded"
+},
+"252474": {
+"name": "Skulker's Leather Waistguard",
+"bind": "BoP",
+"level": 50,
+"stats": "12 Str; 14 Agi; 10 Sta",
+"source": "Leatherworking, binds when picked up",
+"method": "Leatherworking BoP",
+"note": "Leatherworkers only"
+},
+"252475": {
+"name": "Warden's Leather Waistguard",
+"bind": "BoP",
+"level": 50,
+"stats": "12 Str; 14 Sta; 102 bonus armor",
+"source": "Leatherworking 250; Azeroth Commerce Authority Honored; 90 Merchant's Favor pattern",
+"method": "Leatherworking BoP",
+"note": "Cloudrunner Girdle (LBRS: Quartermaster Zigris) is a free fallback"
+},
+"252483": {
+"name": "Dawn Armor",
+"bind": "BoE",
+"level": 56,
+"stats": "37 Agi; 1% hit; 1% crit",
+"source": "Leatherworking; buy finished item or commission crafter",
+"method": "Craft / AH",
+"note": ""
+},
+"252484": {
+"name": "Timbermaw Tunic",
+"bind": "BoE",
+"level": 56,
+"stats": "33 Str; 18 Agi; 1% crit",
+"source": "Leatherworking; buy finished item or commission crafter",
+"method": "Craft / AH",
+"note": ""
+},
+"252485": {
+"name": "Warbear Helm",
+"bind": "BoE",
+"level": 56,
+"stats": "18 Str; 14 Agi; 33 Sta",
+"source": "Leatherworking 300; recipe attributed to Dire Maul: Eldreth Seether",
+"method": "Craft / AH",
+"note": "Recipe source and price need confirmation"
+},
+"252486": {
+"name": "Ironfeather Leggings",
+"bind": "BoE",
+"level": 56,
+"stats": "18 Int; 1% crit; 38 spell power",
+"source": "Leatherworking; buy finished item or commission crafter",
+"method": "Craft / AH",
+"note": ""
+},
+"252540": {
+"name": "Skulker's Leather Bracers",
+"bind": "BoP",
+"level": 45,
+"stats": "7 Str; 9 Agi; 6 Sta; 5 Spi"
+},
+"252541": {
+"name": "Warden's Leather Bracers",
+"bind": "BoP",
+"level": 45,
+"stats": "7 Str; 6 Agi; 9 Sta; 52 bonus armor",
+"source": "Leatherworking 225; Azeroth Commerce Authority Honored; 90 Merchant's Favor pattern",
+"method": "Leatherworking BoP",
+"note": "Confirm pattern cost and material requirements"
+},
+"252542": {
+"name": "Skycaller's Leather Bracers",
+"bind": "BoP",
+"level": 45,
+"stats": "6 Sta; 7 Int; 5 Spi; 10 spell power"
+},
+"252548": {
+"name": "Skulker's Leather Gauntlets",
+"bind": "BoP",
+"level": 50,
+"stats": "9 Str; 14 Agi; 9 Sta; 6 Spi"
+},
+"252549": {
+"name": "Warden's Leather Gauntlets",
+"bind": "BoP",
+"level": 50,
+"stats": "9 Str; 9 Agi; 14 Sta; 62 bonus armor",
+"source": "Leatherworking 250; Merchant's Favor recipe",
+"method": "Leatherworking BoP",
+"note": "Material estimate; pattern cost excluded"
+},
+"252551": {
+"name": "Mender's Leather Gauntlets",
+"bind": "BoP",
+"level": 50,
+"stats": "6 Sta; 9 Int; 9 Spi; 31 healing",
+"source": "Leatherworking 250; Mender's recipe",
+"method": "Leatherworking BoP",
+"note": "Confirm recipe availability, materials and equip requirement"
+},
+"252561": {
+"name": "Living Crown",
+"bind": "BoE",
+"level": 56,
+"stats": "18 Int; 14 Spi; 73 healing",
+"source": "Leatherworking 300; buy finished item or craft; pattern previously attributed to Dire Maul: Warpwood Treant",
+"method": "Craft / AH",
+"note": "Prior finished price ~285g; pattern ~20g; recipe source unverified"
+},
+"254095": {
+"name": "Gilded Gloves",
+"bind": "BoP",
+"level": 50,
+"stats": "9 Sta; 10 Int; 8 Spi; 29 healing"
+},
+"254137": {
+"name": "Earthenweave Crown",
+"bind": "BoE",
+"level": 56,
+"stats": "18 Spi; 40 healing"
+},
+"260205": {
+"name": "Highborne Research Tablet",
+"bind": "BoP",
+"level": 0,
+"stats": "Chance on hit to deal 69 to 81 Arcane damage. Deals 2 times as much damage to Naga and Satyrs"
+},
+"260211": {
+"name": "Panic Hands",
+"bind": "BoP",
+"level": 0,
+"stats": "13 Str; 13 Agi; 13 Sta",
+"source": "Quest: Deadliest Catch, Azshara",
+"method": "Quest",
+"note": "Same quest as Bad Hat; expect to pick one"
+},
+"260212": {
+"name": "Bad Hat",
+"bind": "BoP",
+"level": 0,
+"stats": "17 Int; 17 Spi; 37 healing",
+"source": "Quest: Deadliest Catch, Azshara",
+"method": "Quest",
+"note": "Same quest as Panic Hands; expect to pick one"
+},
+"260216": {
+"name": "Ouroboros Ring",
+"bind": "BoP",
+"level": 0,
+"stats": "7 Str; 13 Sta; 100 bonus armor",
+"source": "Blackmaw Reclamation; Blackmaw Hold, Timbermaw Hold Neutral",
+"method": "Quest",
+"note": ""
+},
+"270124": {
+"name": "Warpwood Bracers",
+"bind": "BoP",
+"level": 0,
+"stats": "10 Str; 10 Agi; 9 hp5",
+"source": "Quest: Lethtendris's Web, Dire Maul East",
+"method": "Quest",
+"note": "Same quest as Lorespinner; expect to pick one"
+},
+"270225": {
+"name": "Jewel of the Guard Captain",
+"bind": "BoP",
+"level": 0,
+"stats": "0.5% crit; Increases damage and healing done by magical spells and effects by up to 8. This effect is tripled in Forest and..."
+},
+"270275": {
+"name": "Cleansed Vilebranch Medallion",
+"bind": "BoP",
+"level": 0,
+"stats": "0.7% hit; +14 Attack Power. This effect is tripled in Forest and Grassland areas"
+},
+"270276": {
+"name": "Cleansed Vilebranch Icon",
+"bind": "BoP",
+"level": 0,
+"stats": "0.5% crit; Increases damage and healing done by magical spells and effects by up to 8. This effect is tripled in Forest and...",
+"source": "Quest: Saving Sharpbeak",
+"method": "Quest",
+"note": ""
+},
+"271948": {
+"name": "Theramore Gloves",
+"bind": "BoP",
+"level": 60,
+"stats": "11 Str; 27 Agi; 15 Sta",
+"source": "Theramore Expeditionary Force, Exalted",
+"method": "Reputation",
+"note": ""
+},
+"271954": {
+"name": "Theramore Shoulders",
+"bind": "BoP",
+"level": 60,
+"stats": "15 Sta; 27 Int; 12 spell power"
+},
+"271955": {
+"name": "Theramore Pauldrons",
+"bind": "BoP",
+"level": 60,
+"stats": "27 Agi; 12 Sta; 1% crit",
+"source": "Theramore Expeditionary Force, Exalted",
+"method": "Reputation",
+"note": ""
+},
+"272099": {
+"name": "Raider Gloves",
+"bind": "BoP",
+"level": 60,
+"stats": "11 Str; 27 Agi; 15 Sta"
+},
+"272104": {
+"name": "Darkspear Shoulders",
+"bind": "BoP",
+"level": 60,
+"stats": "15 Sta; 27 Int; 12 spell power"
+},
+"272105": {
+"name": "Darkspear Pauldrons",
+"bind": "BoP",
+"level": 60,
+"stats": "27 Agi; 12 Sta; 1% crit"
+},
+"272396": {
+"name": "Shifter's Belt",
+"bind": "BoP",
+"level": 60,
+"stats": "14 Str; 24 Agi; 11 Sta",
+"source": "Pix Xizzix, Booty Bay",
+"method": "Reals",
+"note": ""
+},
+"272398": {
+"name": "Caretaker's Cord",
+"bind": "BoP",
+"level": 60,
+"stats": "14 Sta; 24 Spi; 23 healing",
+"source": "Pix Xizzix, Booty Bay: 100 Reals",
+"method": "Reals",
+"note": ""
+},
+"272401": {
+"name": "Elunite Cord",
+"bind": "BoP",
+"level": 60,
+"stats": "11 Sta; 24 Int; 16 spell power",
+"source": "Pix Xizzix, Booty Bay: 100 Reals",
+"method": "Reals",
+"note": ""
+},
+"272406": {
+"name": "Channeler's Ring",
+"bind": "BoP",
+"level": 60,
+"stats": "14 Int; 1% hit; 9 spell power",
+"source": "Pix Xizzix, Booty Bay: 75 Reals",
+"method": "Reals",
+"note": "Skip if you own Rune Band of Wizardry"
+},
+"272407": {
+"name": "Blessed Band of Light",
+"bind": "BoP",
+"level": 60,
+"stats": "10 Sta; 8 Spi; 31 healing",
+"source": "Pix Xizzix, Booty Bay: 75 Reals",
+"method": "Reals",
+"note": ""
+},
+"272408": {
+"name": "Cutthroat's Signet",
+"bind": "BoP",
+"level": 60,
+"stats": "14 Agi; 8 Sta; 1% hit",
+"source": "Pix Xizzix, Booty Bay",
+"method": "Reals",
+"note": ""
+},
+"272409": {
+"name": "Ring of Awareness",
+"bind": "BoP",
+"level": 60,
+"stats": "8 Str; 10 Sta; 9 Defense",
+"source": "Pix Xizzix, Booty Bay: 75 Reals",
+"method": "Reals",
+"note": ""
+},
+"272411": {
+"name": "Arcanoweave Cloak",
+"bind": "BoP",
+"level": 60,
+"stats": "8 Int; 1% hit; 16 spell power",
+"source": "Pix Xizzix, Booty Bay: 75 Reals",
+"method": "Reals",
+"note": "Guide suggests buying this first"
+},
+"272413": {
+"name": "Drape of Recovery",
+"bind": "BoP",
+"level": 60,
+"stats": "8 Sta; 4 mp5; 31 healing",
+"source": "Pix Xizzix, Booty Bay: 75 Reals",
+"method": "Reals",
+"note": ""
+},
+"272414": {
+"name": "Howler's Furs",
+"bind": "BoP",
+"level": 60,
+"stats": "8 Sta; 1% hit; 28 AP",
+"source": "Pix Xizzix, Booty Bay",
+"method": "Reals",
+"note": ""
+},
+"272415": {
+"name": "Stalwart Cloak",
+"bind": "BoP",
+"level": 60,
+"stats": "14 Sta; 80 bonus armor; 1% hit",
+"source": "Pix Xizzix, Booty Bay: 75 Reals",
+"method": "Reals",
+"note": ""
+},
+"272427": {
+"name": "Howling Idol",
+"bind": "BoP",
+"level": 60,
+"stats": "Reduces the cooldown of your Shifting Power ability by 0.5 sec",
+"source": "Pix Xizzix, Booty Bay",
+"method": "Reals",
+"note": ""
+},
+"272428": {
+"name": "Enraged Idol",
+"bind": "BoP",
+"level": 60,
+"stats": "Your Enrage ability generates an additional 10 Rage over its duration",
+"source": "Pix Xizzix, Booty Bay: 50 Reals",
+"method": "Reals",
+"note": ""
+},
+"272429": {
+"name": "Idol of Synthesis",
+"bind": "BoP",
+"level": 60,
+"stats": "Each of your heal over time effects on the target reduces the remaining cooldown on Swiftmend by 1 sec when you cast it",
+"source": "Pix Xizzix, Booty Bay: 50 Reals",
+"method": "Reals",
+"note": ""
+},
+"272430": {
+"name": "Swarming Idol",
+"bind": "BoP",
+"level": 60,
+"stats": "Increases the duration of your Insect Swarm ability by 2 sec",
+"source": "Pix Xizzix, Booty Bay: 50 Reals",
+"method": "Reals",
+"note": "Also level with the best raid idol"
+},
+"272437": {
+"name": "Adaptive Combat Assistant",
+"bind": "BoP",
+"level": 60,
+"stats": "1.1% expertise; Use: Absorbs 450 damage for 15 sec. If this shield expires before 15 sec, 90 to 110 Nature damage will be dealt to...",
+"source": "Pix Xizzix, Booty Bay: 125 Reals",
+"method": "Reals",
+"note": "Only one Undermine trinket can be worn"
+},
+"272438": {
+"name": "Weakness Analyzer",
+"bind": "BoP",
+"level": 60,
+"stats": "18 spell power; Use: Increases your critical strike chance with all spells and attacks by 5% for 20 sec or until you deal a...",
+"source": "Pix Xizzix, Booty Bay: 125 Reals",
+"method": "Reals",
+"note": "Only one Undermine trinket can be worn"
+},
+"272439": {
+"name": "Serenity Field",
+"bind": "BoP",
+"level": 60,
+"stats": "21 healing; Use: Increases Spirit by 72 for 15 sec. (6 Min Cooldown)",
+"source": "Pix Xizzix, Booty Bay: 125 Reals",
+"method": "Reals",
+"note": "Only one Undermine trinket can be worn"
+},
+"272440": {
+"name": "Defender's Grip Stabilizer",
+"bind": "BoP",
+"level": 60,
+"stats": "13 Defense; Use: Increases your Block chance by 8% for 15 sec. This effect is doubled in Strongholds and Cities. (6 Min Cooldown)"
+},
+"272754": {
+"name": "Premier Knight-Captain's Beasthide Bracers",
+"bind": "BoP",
+"level": 60,
+"stats": "12 Str; 7 Agi; 21 Sta"
+},
+"275607": {
+"name": "Swarmtender's Gloves",
+"bind": "BoE",
+"level": 53,
+"stats": "20 Spi; 7 Nature resist; 16 healing",
+"source": "BoE; buy on the AH",
+"method": "World drop / AH",
+"note": "How it is made or dropped is not listed by the guides"
+},
+"275736": {
+"name": "Horn of Ve'han",
+"bind": "BoP",
+"level": 0,
+"stats": "10 Sta; 5 Defense; 1.3% hit",
+"source": "Mount Hyjal quest: Work Well Done",
+"method": "Quest",
+"note": ""
+},
+"275738": {
+"name": "Jereman's Bauble",
+"bind": "BoP",
+"level": 0,
+"stats": "11 Int; 7 Spi; 15 spell power"
+},
+"275740": {
+"name": "Ring of Nature's Cycles",
+"bind": "BoP",
+"level": 0,
+"stats": "14 Spi; 9 hp5; 20 healing",
+"source": "Quest: The Staff of the Mountain chain",
+"method": "Quest",
+"note": ""
+},
+"276072": {
+"name": "Soulwoven Drape",
+"bind": "BoP",
+"level": 56,
+"stats": "8 Sta; 12 Spi; 20 healing",
+"source": "Scholomance: Vectus",
+"method": "Dungeon",
+"note": ""
+},
+"276404": {
+"name": "Masterwork Crimson Hammer",
+"bind": "BoP",
+"level": 55,
+"dps": 26.25,
+"stats": "26.25 DPS; 10 Sta; 10 Spi; 127 healing",
+"source": "Stratholme: Crimson Hammersmith (summoned)",
+"method": "Dungeon",
+"note": ""
+},
+"276744": {
+"name": "Zarla's Snack Pouch",
+"bind": "BoP",
+"level": 50,
+"stats": "13 Nature resist; 11 spell power; Use: Calls forth a Black Dragon Whelp to protect you in battle for a short period of time. (15 Min Cooldown)"
+},
+"276884": {
+"name": "Verek's Loyal Wraps",
+"bind": "BoP",
+"level": 51,
+"stats": "14 Spi; 20 healing",
+"source": "BRD: Verek",
+"method": "Dungeon",
+"note": ""
+},
+"279250": {
+"name": "Idol of Swiftness",
+"bind": "BoE",
+"level": 60,
+"stats": "Reduces the cooldown of your Swiftmend spell by 3 sec",
+"source": "Enchanting; BoE, so also AH",
+"method": "Craft / AH",
+"note": "Uses Malleable Essence of Nature; where that drops is unverified"
+},
+"279251": {
+"name": "Idol of the Ursine Twins",
+"bind": "BoE",
+"level": 60,
+"stats": "Your Lacerate hits have a 10% chance to reset the cooldown on Primal Bite",
+"source": "Enchanting; BoE, so also AH",
+"method": "Craft / AH",
+"note": "Recipe and materials are not listed by the guide"
+},
+"279252": {
+"name": "Elderwild Waistcord",
+"bind": "BoE",
+"level": 60,
+"stats": "21 Sta; 18 Spi; 30 healing",
+"source": "Leatherworking; BoE, so also AH",
+"method": "Craft / AH",
+"note": "Uses Malleable Essence of Nature; where that drops is unverified"
+},
+"279253": {
+"name": "Outlaw's Collar",
+"bind": "BoE",
+"level": 60,
+"stats": "21 Agi; 31 Sta; 1.5% crit"
+},
+"279254": {
+"name": "Elderwild Pants",
+"bind": "BoE",
+"level": 60,
+"stats": "27 Sta; 24 Spi; 40 healing"
+},
+"279910": {
+"name": "Beastslayer's Trident",
+"bind": "BoP",
+"level": 0,
+"dps": 53.03,
+"stats": "53.03 DPS; 26 Agi; 1.6% hit; +33 Attack Power against Beasts",
+"source": "Quest: Mapping the Way Forward",
+"method": "Quest",
+"note": ""
+},
+"280018": {
+"name": "Hammer of Thundering Hooves",
+"bind": "BoP",
+"level": 58,
+"dps": 53.94,
+"stats": "53.94 DPS; 24 Str; 17 Sta; 1% crit"
+},
+"280023": {
+"name": "Nanaya's Control Spire",
+"bind": "BoP",
+"level": 58,
+"dps": 40.0,
+"stats": "40.00 DPS; 19 Int; 7 mp5; 72 spell power; Your spells pierce 6 Magical Resistance",
+"source": "The Shaper's Terrace: Nanaya",
+"method": "Dungeon",
+"note": ""
+},
+"280032": {
+"name": "Bolt's Charged Eyeball",
+"bind": "BoP",
+"level": 58,
+"stats": "Dealing damage has a chance to deal 60 Nature damage to you or your current target. Deals 3 times as much damage to..."
+},
+"280057": {
+"name": "Robes of Dark Summons",
+"bind": "BoP",
+"level": 54,
+"stats": "14 Sta; 1.8% hit; 21 spell power",
+"source": "Blackmaw Hold: Impaan the Imprisoner",
+"method": "Dungeon",
+"note": ""
+},
+"280059": {
+"name": "Tuskblade Halberd",
+"bind": "BoP",
+"level": 55,
+"dps": 51.39,
+"stats": "51.39 DPS; 14 Agi; 18 Sta; 2% expertise",
+"source": "Blackmaw Hold: Bonesnout the Unbroken",
+"method": "Dungeon",
+"note": ""
+},
+"280065": {
+"name": "Behemoth Bones",
+"bind": "BoP",
+"level": 56,
+"stats": "34 AP; Use: Crack open the bone, healing yourself for 480 to 530 and your nearest ally for 480 to 530. (5 Min Cooldown)",
+"source": "Blackmaw Hold: Blackmaw Behemoth",
+"method": "Dungeon",
+"note": ""
+},
+"280071": {
+"name": "Flamebreak Talisman",
+"bind": "BoP",
+"level": 56,
+"stats": "17 Fire resist; Use: Increase your agility by 33 for 30 sec. If there is an elemental nearby, gain an additional 33. (5 Min Cooldown)",
+"source": "Blackmaw Hold: Unbound Spirit",
+"method": "Dungeon",
+"note": ""
+},
+"280077": {
+"name": "Fist of Revelation",
+"bind": "BoP",
+"level": 52,
+"dps": 25.0,
+"stats": "25.00 DPS; 6 Sta; 9 Spi; 0.6% hit; 124 healing",
+"source": "Gortek the Apprentice; location not listed by the guides",
+"method": "Dungeon",
+"note": ""
+},
+"280082": {
+"name": "Staff of Sorrow",
+"bind": "BoP",
+"level": 52,
+"dps": 36.25,
+"stats": "36.25 DPS; 15 Int; 21 Spi; 1.5% hit; 66 spell power",
+"source": "Blackmaw Hold: Mopes",
+"method": "Dungeon",
+"note": ""
+},
+"284079": {
+"name": "High Clerist's Seal",
+"bind": "BoP",
+"level": 60,
+"stats": "11 Sta; 14 Spi; 16 healing",
+"source": "Scarlet High Clerist; location not listed by the guides",
+"method": "Dungeon",
+"note": ""
+},
+"287018": {
+"name": "Compound Gloves",
+"bind": "BoE",
+"level": 47,
+"stats": "15 Sta; 1% hit; 11 spell power",
+"source": "BoE; buy on the AH",
+"method": "World drop / AH",
+"note": "How it is made or dropped is not listed by the guides"
+},
+"287019": {
+"name": "Defias Enforcer's Mask",
+"bind": "BoE",
+"level": 48,
+"set": "Defias Enforcer's Garb (5 pieces)",
+"bonus": [
+[
+"2",
+"+10 Fire Resistance."
+],
+[
+"3",
+"+15 Stamina."
+],
+[
+"4",
+"Increased Swords +1."
+],
+[
+"5",
+"Melee attacks have a chance to increase your Critical Strike chance by 2% for 20 sec. This effect is doubled in swamps. (10s cooldown)"
+]
+],
+"stats": "20 Sta; 1% expertise; 30 AP",
+"source": "BoE; buy on the AH",
+"method": "World drop / AH",
+"note": "How it is made or dropped is not listed by the guides"
+},
+"287020": {
+"name": "Defias Enforcer's Chest",
+"bind": "BoE",
+"level": 49,
+"set": "Defias Enforcer's Garb (5 pieces)",
+"bonus": [
+[
+"2",
+"+10 Fire Resistance."
+],
+[
+"3",
+"+15 Stamina."
+],
+[
+"4",
+"Increased Swords +1."
+],
+[
+"5",
+"Melee attacks have a chance to increase your Critical Strike chance by 2% for 20 sec. This effect is doubled in swamps. (10s cooldown)"
+]
+],
+"stats": "14 Str; 22 Agi; 11 Sta"
+},
+"287034": {
+"name": "Grove Subjugator's Blade",
+"bind": "BoE",
+"level": 55,
+"dps": 26.39,
+"stats": "26.39 DPS; 6 Sta; -10 Spi; 1% crit; 68 spell power",
+"source": "BoE; buy on the AH",
+"method": "World drop / AH",
+"note": "How it is made or dropped is not listed by the guides"
+},
+"287040": {
+"name": "Dinosaur Hide Belt",
+"bind": "BoE",
+"level": 56,
+"stats": "12 Agi; 18 Sta; 100 bonus armor",
+"source": "The Shaper's Terrace: trash BoE or AH",
+"method": "Dungeon / AH",
+"note": "Expensive; farmable"
+},
+"287046": {
+"name": "Pylon Poker",
+"bind": "BoE",
+"level": 56,
+"dps": 52.21,
+"stats": "52.21 DPS; 25 Str; 16 Spi; 1% hit"
+}
+}

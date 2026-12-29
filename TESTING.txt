@@ -50,8 +50,18 @@ SPECIALIZATION VIEW TEST
   item before and after: nothing about them should change.
 - Choose Balance, /reload, and reopen /fgk. Balance should still be selected.
 
+PRE-RAID LIST TEST
+- In Gear, choose each specialization. Rows should run from #1 up to #5 per slot
+  and end with the guides that list the item. Idols and some weapons have fewer.
+- Hover a listed item you own. Its Pre-Raid BiS line should match the Gear list,
+  and the Owned estimate should be a separate line.
+- If you own a lower-level Dryad's Wrist Bindings, Forest Stalker's Bracers or
+  Protector's Band, it should show no Pre-Raid BiS line.
+- Check Protection and To Vendor: more items may now say KEEP. No item should have
+  been added to a gear set.
+
 TOOLTIP AND ASSIGNMENT TEST
-- Hover Bleak Howler Armguards: separate Pre-Raid BiS: #3 Resto - Wrists,
+- Hover Bleak Howler Armguards: separate Pre-Raid BiS: #2 Resto - Wrists,
   Recommendation, Lock, owned counts, history. Built-in list not universal BiS.
 - Hover Mark of Hakkar: inspect recommendation and lock state.
 - Compare Shadowcraft Belt copies. Only a verified GUID can receive individual
@@ -100,8 +110,8 @@ validation.
 No guarantee of blocking every operation or a direct delete API. Do not assume
 automatic protection covers equipped gear, unclaimed mail, or another character.
 Recommendations use the existing Druid BiS dataset and heuristic scores; other
-classes have categories, not verified class-specific BiS datasets. No expanded
-verified top-ten rankings, exact simulator, or automated set-bonus optimization.
+classes have categories, not verified class-specific BiS datasets. No exact
+simulator, or automated set-bonus optimization.
 Gear assignments and overrides are per-character, by GUID. Mail attachments
 and inaccessible bank items are read-only until a live copy is available. No
 cross-computer/alt sync, quest reward recording, or account-wide database yet.
