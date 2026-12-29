@@ -78,7 +78,10 @@ P0-6 replaces the automatic native protection described in P0-2 and P0-5. See th
 
 - [ ] FGK-021 — Test selling, auctioning, trading and disenchanting protection. (P2-2)
 
-- [ ] FGK-052 — Design protection against selling and other disposal that never locks items or covers item buttons. (P2-2)
+- [ ] FGK-052 — Protect against accidental selling and disenchanting without locking items. Moved into v0.3.1 at the owner's request. (P0-6)
+  - [x] Build the merchant and Disenchant guard, with offline tests.
+  - [ ] Owner live test.
+  - [ ] Decide whether trading, mailing and auctioning need a guard. (P2-2)
 
 - [ ] FGK-022 — Improve duplicate gear and replacement detection. (P2-2)
 
