@@ -2,7 +2,7 @@
 
 Current baseline: v0.3.1. Prioritize correction and real-account testing before expansion. Later versions are planning targets, not release commitments.
 
-- **v0.3.1 — Corrections and stabilization** includes P0-0 Project Organization and 10 numbered addon items. The runtime lives in `source/`. P0-4 will package it into install-ready GitHub release ZIPs, followed by owner live testing and approved publication.
+- **v0.3.1 — Corrections and stabilization** includes P0-0 Project Organization and 10 numbered addon items. The runtime lives in `source/`. P0-4 will package it into install-ready GitHub release ZIPs, followed by owner live testing and approved publication. P0-6 repairs the inventory defect that blocks that approval.
 - **v0.4.0 — Gear categories and equipment management**: 7 checklist items.
 - **v0.5.0 — Inventory and protection**: 7 checklist items.
 - **v0.6.0 — Gear intelligence and BiS**: 7 checklist items.

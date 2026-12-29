@@ -13,6 +13,7 @@ for file in source/*.lua development/tests/*.lua; do luac -p "$file" || exit; do
 lua development/tests/p0-1.lua
 lua development/tests/p0-2.lua
 lua development/tests/p0-3.lua
+lua development/tests/p0-6.lua
 ```
 
 ## Build and verify release assets

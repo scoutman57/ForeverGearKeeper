@@ -27,22 +27,34 @@ end
 local function clear(b)
  local m=marked[b];if m then m.tag:Hide();m.count:Hide();m.lock:Hide() end
 end
+-- Regions belong to the item button itself. Never parent a frame to an item button: it can
+-- take the mouse and block the client's click and drag handling.
 local function create(b)
- local overlay=CreateFrame("Frame",nil,b);overlay:SetAllPoints();overlay:SetFrameLevel(b:GetFrameLevel()+4);overlay:EnableMouse(false)
- local tag=overlay:CreateFontString(nil,"OVERLAY","GameFontNormalSmall");tag:SetPoint("TOPLEFT",1,-1);tag:SetShadowOffset(1,-1)
- local count=overlay:CreateFontString(nil,"OVERLAY","GameFontNormalSmall");count:SetPoint("TOPRIGHT",-1,-1);count:SetTextColor(.65,.9,1);count:SetShadowOffset(1,-1)
- local lock=overlay:CreateTexture(nil,"OVERLAY");lock:SetPoint("BOTTOMLEFT",1,1);lock:SetTexture("Interface\\AddOns\\ForeverGearKeeper\\Media\\Lock.tga");lock:SetSize(12,12)
- if A.attachLockClick then A.attachLockClick(b,function()return getEntry(b)end) end
+ local tag=b:CreateFontString(nil,"OVERLAY","GameFontNormalSmall");tag:SetPoint("TOPLEFT",1,-1);tag:SetShadowOffset(1,-1)
+ local count=b:CreateFontString(nil,"OVERLAY","GameFontNormalSmall");count:SetPoint("TOPRIGHT",-1,-1);count:SetTextColor(.65,.9,1);count:SetShadowOffset(1,-1)
+ local lock=b:CreateTexture(nil,"OVERLAY");lock:SetPoint("BOTTOMLEFT",1,1);lock:SetTexture("Interface\\AddOns\\ForeverGearKeeper\\Media\\Lock.tga");lock:SetSize(12,12)
  marked[b]={tag=tag,count=count,lock=lock};return marked[b]
+end
+-- Classification reads tooltips and compares gear, so polls reuse it until inventory or
+-- a protection decision changes.
+local classified,classifiedFor={},nil
+local function classify(e)
+ if not e.guid then return api.classification(e) end
+ local state=classified[e.guid];if not state then state=api.classification(e);classified[e.guid]=state end
+ return state
 end
 local function update(b)
  if not b or not b.IsShown or not b:IsShown() then return end
- local e=getEntry(b);if not e then clear(b);return end
- local state=api.classification(e);local m=marked[b] or create(b);local d=states[state] or states.REVIEW
- local db=api.db();m.tag:SetText(d[1]);m.tag:SetTextColor(d[2],d[3],d[4]);m.tag:SetShown(db.showMarkers==true and state~="OTHER")
+ local db=api.db();local e=getEntry(b);if not e then clear(b);return end
+ local locked=A.lockStatus(e)==true
+ if not locked and db.showMarkers~=true then clear(b);return true end
+ local m=marked[b] or create(b)
+ m.lock:SetSize(db.lockSize or 12,db.lockSize or 12);m.lock:SetShown(locked)
+ if db.showMarkers~=true then m.tag:Hide();m.count:Hide();return true end
+ local state=classify(e);local d=states[state] or states.REVIEW
+ m.tag:SetText(d[1]);m.tag:SetTextColor(d[2],d[3],d[4]);m.tag:SetShown(db.showMarkers==true and state~="OTHER")
  local bags,bank,equip,mail=api.counts(api.key(e.name));local total=bags+bank+equip+(mail or 0)
  m.count:SetText("x"..math.max(total,e.qty));m.count:SetShown(db.showMarkers==true and state~="OTHER")
- m.lock:SetSize(db.lockSize or 12,db.lockSize or 12);m.lock:SetShown(A.lockStatus(e)==true)
  return true
 end
 local function isFrame(value)
@@ -80,8 +92,11 @@ local function bankPanel(panel)
  end
  pcall(walk,panel,0)
 end
-function A.updateMarkers()
+function A.updateMarkers(poll)
  if not api.db() then return end
+ -- A held item is locked by the client itself; leave the icons alone until it is dropped.
+ if CursorHasItem and CursorHasItem() then return end
+ if not poll or classifiedFor~=api.live() then classified={};classifiedFor=api.live() end
  for b in pairs(marked) do clear(b) end
  for n in pairs(equipmentSlots) do local b=_G[n];if b and b:IsVisible() then update(b) end end
  local combined=ContainerFrameCombinedBags
@@ -173,9 +188,9 @@ local function tooltip(tip,data)
  local resistance=api.resistance(e);if resistance and not reason:find(resistance,1,true) then tip:AddLine(resistance,.65,.9,.65,true) end
  if db.keep[api.key(e.name)] then tip:AddLine("Manual protection: legacy item name",.65,.9,.65,true) end
  local locked,mode=A.lockPolicy(e)
- local actual,source=A.lockStatus(e)
+ local actual=A.lockStatus(e)
  if state~="OTHER" or locked or actual~=nil or e.guid and db.lockOverrides[e.guid] then
-  if actual==true then tip:AddLine("Locked: Yes ("..source..")",1,.18,.18)
+  if actual==true then tip:AddLine("Locked: Yes (client or another addon)",1,.18,.18)
   elseif actual==false then tip:AddLine("Locked: No",.55,.55,.55)
   else tip:AddLine("Locked: Unknown",.55,.55,.55) end
   tip:AddLine("Status: "..A.reviewStatus(e),1,.82,.2,true)
@@ -222,6 +237,6 @@ f:SetScript("OnUpdate",function(_,dt)
  local visible=merchant or (CharacterFrame and CharacterFrame:IsShown()) or (_G.BankPanel and _G.BankPanel:IsShown()) or (BankFrame and BankFrame:IsShown()) or (ContainerFrameCombinedBags and ContainerFrameCombinedBags:IsShown())
  if not visible then for i=1,13 do local frame=_G["ContainerFrame"..i];if frame and frame:IsShown() then visible=true;break end end end
  if not visible and ContainerFrameContainer and ContainerFrameContainer.ContainerFrames then for _,b in pairs(ContainerFrameContainer.ContainerFrames) do if b:IsShown() then visible=true;break end end end
- if visible then A.updateMarkers() end
+ if visible then A.updateMarkers(true) end
 end)
 A.protectionTest={location=location,getEntry=getEntry,tooltip=tooltip}

@@ -1,10 +1,13 @@
 FOREVER GEAR KEEPER 0.3.1 (real-account test build)
 WoW Forever 1.60.1 / Interface 16001 / English client
 
-IMPORTANT: Read TESTING.txt first. FGK automatically locks verified protected
-bag and open-bank items when the native API is available. Use FGK's Unlock
-button to exempt one copy. Use /fgk guard off to pause FGK protection.
-The notes below describe earlier releases.
+IMPORTANT: Read TESTING.txt first. FGK does not lock items. Protected items can
+always be moved, equipped, banked and switched by equipment sets. Protection
+cancels the destroy confirmation for a protected item. It does NOT block
+selling, trading, mailing, auctioning or disenchanting. Use Unprotect to exempt
+one copy, /fgk guard off to pause protection, or /fgk lockmode advisory for
+recommendations only. The notes below describe earlier releases; descriptions
+of automatic locks and merchant guards there no longer apply.
 
 INSTALL
 Latest packaged release (available once a release with the ZIP is published):
@@ -251,4 +254,4 @@ With Auctionator loaded, FGK never sends browse, pagination, or full-scan reques
   inventory ownership and acquisition history remain visible.
 - Preview is now named Advisory. Use /fgk lockmode advisory; the legacy
   /fgk lockmode preview command and saved preview value remain compatible.
-  Native locking, protection rules and existing settings are unchanged.
+  Superseded: 0.3.1 no longer uses native item locks (see the top of this file).

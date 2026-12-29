@@ -1,0 +1,377 @@
+-- Run from the repository root with lua development/tests/p0-6.lua.
+-- An optional argument selects another runtime directory, for before/after comparison.
+--
+-- Earlier suites treated a native lock as a boolean with no consequences. This fixture
+-- models what the 1.60.1 client does with one: a locked item cannot be picked up, used or
+-- swapped, and an equipment set containing one is refused. It also delivers clicks to the
+-- topmost mouse-enabled frame. It remains a model, not evidence of live-client behavior.
+local source = (arg[1] or 'source') .. '/'
+local passed, failed = 0, 0
+
+local gear = {
+ [90001] = {name = 'Bleak Howler Armguards', equip = 'INVTYPE_WRIST'},
+ [90002] = {name = 'Synthetic Bracers', equip = 'INVTYPE_WRIST'},
+ [90003] = {name = 'Synthetic Helm', equip = 'INVTYPE_HEAD'},
+}
+local function linkFor(id) return 'item:' .. id .. ' [' .. gear[id].name .. ']' end
+
+local function setup(options)
+ options = options or {}
+ local addon, frames, timers, messages, hooks, widgets = {}, {}, {}, {}, {}, {}
+ local calls = {lock = 0, unlock = 0, tooltips = 0, refresh = 0, clear = 0, infoScans = 0}
+ local state = {combat = false, alt = false, ah = false, gamepad = false}
+ local slots = {['0:1'] = {guid = 'a', id = 90001}, ['0:2'] = {guid = 'b', id = 90002}, ['6:1'] = {guid = 'bank', id = 90001}}
+ local worn = {[1] = {guid = 'helm', id = 90003}}
+ -- The client process keeps item locks across /reload, so the fixture can carry them over.
+ local locked = options.locked or {}
+ local cursor, popup
+ for slot, item in pairs(options.slots or {}) do slots[slot] = item end
+
+ local methods, noop = {}, function() end
+ local function region(kind, name, parent)
+  local r = setmetatable({kind = kind, name = name, parent = parent, events = {}, scripts = {}, shown = true, level = 1,
+   mouse = kind == 'Button' or kind == 'CheckButton'},
+   {__index = function(_, key) return methods[key] or (key:match('^Set') and noop or nil) end})
+  frames[#frames + 1] = r
+  return r
+ end
+ function methods:RegisterEvent(event) self.events[event] = true end
+ function methods:SetScript(script, handler) self.scripts[script] = handler end
+ function methods:GetName() return self.name end
+ function methods:GetParent() return self.parent end
+ function methods:Show() self.shown = true end
+ function methods:Hide() self.shown = false end
+ function methods:SetShown(shown) self.shown = not not shown end
+ function methods:IsShown() return self.shown end
+ function methods:IsVisible() return self.shown and (not self.parent or self.parent:IsVisible()) end
+ function methods:EnableMouse(on) self.mouse = on end
+ function methods:SetFrameLevel(level) self.level = level end
+ function methods:GetFrameLevel() return self.level end
+ function methods:SetPoint(...) self.point = {...} end
+ function methods:SetTexture(texture) self.texture = texture end
+ function methods:SetText(text) self.text = text end
+ function methods:GetText() return self.text or '' end
+ function methods:SetChecked(value) self.checked = value end
+ function methods:GetChecked() return self.checked end
+ function methods:GetStringHeight() return 12 end
+ function methods:GetWidth() return 120 end
+ function methods:GetHeight() return 120 end
+ function methods:CreateTexture() return region('Texture', nil, self) end
+ function methods:CreateFontString() return region('FontString', nil, self) end
+ for _, key in ipairs({'RegisterForClicks', 'RegisterForDrag', 'ClearAllPoints', 'UpdateScrollChildRect', 'AddLine'}) do methods[key] = noop end
+
+ local function key(loc) return loc.equipmentSlotIndex and loc.equipmentSlotIndex or loc.bagID .. ':' .. loc.slotIndex end
+ local function itemAt(loc) if loc.equipmentSlotIndex then return worn[loc.equipmentSlotIndex] end;return slots[key(loc)] end
+ local function location(bag, slot)
+  return {bagID = bag, slotIndex = slot, GetBagAndSlot = function(self) return self.bagID, self.slotIndex end,
+   IsBagAndSlot = function(self) return self.bagID ~= nil end}
+ end
+ local function equipped(slot) return {equipmentSlotIndex = slot, GetBagAndSlot = noop, IsBagAndSlot = function() return false end} end
+
+ local function pickup(loc)
+  local item = itemAt(loc)
+  if cursor then
+   -- Dropping: refused when the destination holds a locked item other than the one held.
+   if item and item ~= cursor.item and locked[item.guid] then return false end
+   local from = cursor.loc
+   locked[cursor.item.guid] = nil
+   local function put(where, value) if where.equipmentSlotIndex then worn[where.equipmentSlotIndex] = value else slots[key(where)] = value end end
+   put(from, item ~= cursor.item and item or nil);put(loc, cursor.item)
+   cursor = nil
+   return true
+  end
+  if not item or locked[item.guid] then return false end
+  cursor = {item = item, loc = loc};locked[item.guid] = true
+  return true
+ end
+
+ local bags = region('Frame', 'ContainerFrameCombinedBags')
+ local buttons = {}
+ for slot = 1, 3 do
+  local b = region('Button', nil, bags);b.level = 5;buttons[slot] = b
+  b.GetBagID = function() return 0 end;b.GetID = function() return slot end
+ end
+ bags.EnumerateValidItems = function() return ipairs(buttons) end
+ local wrist = region('Button', 'CharacterWristSlot');wrist.level = 5
+ wrist.GetID = function() return 9 end
+ local env
+ env = setmetatable({
+  ForeverGearKeeperDB = options.db, SlashCmdList = {}, UISpecialFrames = {}, UIParent = region('Frame'),
+  Minimap = region('Minimap'), GameTooltip = region('GameTooltip'),
+  ContainerFrameCombinedBags = bags, CharacterWristSlot = wrist, CreateFrame = region,
+  C_Timer = {After = function(_, run) timers[#timers + 1] = run end},
+  print = function(message) messages[#messages + 1] = message end,
+  time = function() return 1700000000 end, date = os.date, UnitClass = function() return 'Druid', 'DRUID' end,
+  InCombatLockdown = function() return state.combat end, IsAltKeyDown = function() return state.alt end,
+  AuctionHouseFrame = {IsShown = function() return state.ah end},
+  InputUtil = {IsGamepadUIEnabled = function() return state.gamepad end},
+  GetInventoryItemLink = function(_, slot) if worn[slot] then return linkFor(worn[slot].id) end end,
+  CursorHasItem = function() return cursor ~= nil end,
+  ClearCursor = function() calls.clear = calls.clear + 1;if cursor then locked[cursor.item.guid] = nil;cursor = nil end end,
+  C_Cursor = {GetCursorItem = function() return cursor and cursor.loc end},
+  hooksecurefunc = function(target, handler) assert(type(target) == 'string');hooks[target] = handler end,
+  StaticPopup_Show = function(which, text, _, data)
+   popup = which;if hooks.StaticPopup_Show then hooks.StaticPopup_Show(which, text, nil, data) end
+  end,
+  StaticPopup_Hide = function() calls.popupHide = (calls.popupHide or 0) + 1;popup = nil end,
+  HandleModifiedItemClick = function(link, loc) if hooks.HandleModifiedItemClick then hooks.HandleModifiedItemClick(link, loc) end;return false end,
+  ItemLocation = {CreateFromBagAndSlot = function(_, bag, slot) return location(bag, slot) end,
+   CreateFromEquipmentSlot = function(_, slot) return equipped(slot) end},
+  C_Container = {
+   GetContainerNumSlots = function(bag) if bag == 0 then calls.infoScans = calls.infoScans + 1 end;return bag == 0 and (options.size or 3) or bag == 6 and 1 or 0 end,
+   GetContainerItemInfo = function(bag, slot)
+    local item = slots[bag .. ':' .. slot]
+    if item then return {hyperlink = linkFor(item.id), stackCount = 1, itemID = item.id, isLocked = locked[item.guid] == true} end
+   end,
+  },
+  C_Item = {
+   GetItemInfo = function(item)
+    local id = tonumber(item) or tonumber(tostring(item):match('item:(%d+)'));local g = id and gear[id]
+    if g and not g.uncached then return g.name, linkFor(id), 3, 60, nil, nil, nil, nil, g.equip, nil, 1, 4 end
+   end,
+   GetItemStats = function() return {ITEM_MOD_STAMINA_SHORT = 5} end,
+   GetItemGUID = function(loc) local item = itemAt(loc);return item and item.guid end,
+   IsLocked = function(loc) local item = itemAt(loc);return item ~= nil and locked[item.guid] == true end,
+   LockItem = function(loc) calls.lock = calls.lock + 1;locked[itemAt(loc).guid] = true end,
+   UnlockItem = function(loc) calls.unlock = calls.unlock + 1;locked[itemAt(loc).guid] = nil end,
+  },
+  C_TooltipInfo = {GetHyperlink = function() calls.tooltips = calls.tooltips + 1;return {lines = {{leftText = 'Item'}, {leftText = '+5 Stamina'}}} end},
+  C_EquipmentSet = {
+   GetEquipmentSetIDs = function() return {1} end, GetEquipmentSetInfo = function() return 'Raid' end,
+   GetItemIDs = function() return {[9] = 90001} end,
+   GetItemLocations = function() return {[9] = options.packed or 0x301} end,
+  },
+  -- The Forever client defines this and not EquipmentManager_UnpackLocation.
+  EquipmentManager_GetLocationData = function(packed)
+   assert(packed == 0x301);return {isPlayer = true, isBank = false, isBags = true, slot = 1, bag = 0}
+  end,
+  Baganator = {Constants = {RefreshReason = {ItemWidgets = 1}}, API = {
+   RegisterCornerWidget = function(_, id, update, init) widgets[id] = {update = update, init = init} end,
+   RegisterItemSetSource = function(_, _, callback) widgets.vendor = callback end,
+   RequestItemButtonsRefresh = function() calls.refresh = calls.refresh + 1 end,
+  }},
+ }, {__index = _G})
+ env._G = env
+ if options.before then options.before(env) end
+ for line in io.lines(source .. 'ForeverGearKeeper.toc') do
+  if line:match('%.lua$') then assert(loadfile(source .. line, 't', env))('ForeverGearKeeper', addon) end
+ end
+ local f = {addon = addon, env = env, calls = calls, state = state, slots = slots, worn = worn, locked = locked, frames = frames,
+  buttons = buttons, widgets = widgets, hooks = hooks, wrist = wrist, messages = messages}
+ function f.event(name, ...) for _, frame in ipairs(frames) do if frame.events[name] then frame.scripts.OnEvent(frame, name, ...) end end end
+ function f.tick(seconds) for _, frame in ipairs(frames) do if frame.scripts.OnUpdate then frame.scripts.OnUpdate(frame, seconds or 1) end end end
+ function f.timers() local due = timers;timers = {};for _, run in ipairs(due) do run() end;return #due end
+ function f.settle() f.tick();f.timers();f.tick() end
+ function f.command(text) env.SlashCmdList.FOREVERGEARKEEPER(text);return messages[#messages] end
+ function f.entry(guid) for _, e in ipairs(addon.inventoryAPI.live()) do if e.guid == guid then return e end end end
+ -- A press goes to the highest visible mouse-enabled frame anchored to the button.
+ local function target(button)
+  local top = button
+  for _, frame in ipairs(frames) do if frame.parent == button and frame.mouse and frame:IsVisible() and frame.level > top.level then top = frame end end
+  return top
+ end
+ function f.press(button, loc)
+  if target(button) ~= button then return false, 'click intercepted' end
+  if state.alt then env.HandleModifiedItemClick(linkFor(itemAt(loc).id), loc);return false, 'modified click' end
+  local ok = pickup(loc);f.event('CURSOR_CHANGED');return ok
+ end
+ function f.drag(fromButton, from, toButton, to)
+  if not f.press(fromButton, from) then return false end
+  f.settle()
+  local ok = f.press(toButton, to);f.event('BAG_UPDATE_DELAYED');f.settle();return ok
+ end
+ function f.use(loc) local item = itemAt(loc);return item ~= nil and not locked[item.guid] end
+ function f.equipSet() for _, item in pairs(slots) do if locked[item.guid] then return false end end;return true end
+ function f.destroy(which)
+  popup = nil;env.StaticPopup_Show(which or 'DELETE_ITEM', '', nil, {itemGUID = cursor and cursor.item.guid or f.gamepadGUID})
+  if popup and not cursor and not state.gamepad then popup = nil end -- the dialog hides itself once the cursor is empty
+  return popup ~= nil
+ end
+ f.bag, f.equipped, f.heldGUID = location, equipped, function() return cursor and cursor.item.guid end
+ f.db = function() return env.ForeverGearKeeperDB end
+ f.event('ADDON_LOADED', 'ForeverGearKeeper');f.event('PLAYER_LOGIN');f.settle()
+ return f
+end
+
+local function test(label, run, options)
+ local ok, err = xpcall(function() run(setup(options)) end, debug.traceback)
+ if ok then passed = passed + 1 else failed = failed + 1;print('FAIL ' .. label .. ': ' .. err) end
+end
+
+local function normalInventory(f)
+ assert(f.drag(f.buttons[1], f.bag(0, 1), f.buttons[3], f.bag(0, 3)), 'bag to empty bag slot')
+ assert(f.slots['0:3'].guid == 'a' and not f.slots['0:1'])
+ assert(f.drag(f.buttons[3], f.bag(0, 3), f.buttons[2], f.bag(0, 2)), 'swap two bag items')
+ assert(f.slots['0:2'].guid == 'a' and f.slots['0:3'].guid == 'b')
+ assert(f.drag(f.buttons[2], f.bag(0, 2), f.wrist, f.equipped(9)), 'bag to character slot')
+ assert(f.worn[9].guid == 'a')
+ assert(f.drag(f.wrist, f.equipped(9), f.buttons[1], f.bag(0, 1)), 'character slot to bag')
+ assert(f.slots['0:1'].guid == 'a' and f.use(f.bag(0, 1)) and f.equipSet(), 'right-click use and equipment set')
+end
+
+local modes = {
+ {'fresh profile'}, {'advisory', 'lockmode advisory'}, {'automatic', 'lockmode strict'}, {'legacy context', 'lockmode context'},
+ {'guard off', 'guard off'}, {'review lock', 'reviewlock on'}, {'markers', 'markers on'}, {'alt-click enabled', 'altclick on'},
+}
+for _, mode in ipairs(modes) do
+ test('normal inventory works: ' .. mode[1], function(f) if mode[2] then f.command(mode[2]);f.settle() end;normalInventory(f) end)
+end
+for _, context in ipairs({'MERCHANT_SHOW', 'AUCTION_HOUSE_SHOW'}) do
+ test('normal inventory works during ' .. context, function(f)
+  f.state.ah = context == 'AUCTION_HOUSE_SHOW';f.event(context);f.settle();normalInventory(f)
+ end)
+end
+test('normal inventory works after manually protecting every copy', function(f)
+ for _, guid in ipairs({'a', 'b'}) do assert(f.addon.setOverride(f.entry(guid), 'locked')) end
+ f.settle();normalInventory(f)
+end)
+test('bag and bank moves work with the bank open', function(f)
+ f.event('BANKFRAME_OPENED');f.settle()
+ assert(f.drag(f.buttons[1], f.bag(0, 1), f.buttons[3], f.bag(6, 2)) and f.slots['6:2'].guid == 'a', 'deposit')
+ assert(f.drag(f.buttons[1], f.bag(6, 1), f.buttons[3], f.bag(0, 1)) and f.slots['0:1'].guid == 'bank', 'withdraw')
+end)
+
+test('FGK never calls the native lock or unlock APIs', function(f)
+ for _, command in ipairs({'lockmode strict', 'guard on', 'reviewlock on', 'lockmode context', 'lockmode advisory', 'guard off', 'scan'}) do f.command(command);f.settle() end
+ for _, event in ipairs({'MERCHANT_SHOW', 'BANKFRAME_OPENED', 'BANKFRAME_CLOSED', 'PLAYER_REGEN_ENABLED', 'PLAYER_LOGOUT'}) do f.event(event);f.settle() end
+ assert(f.calls.lock == 0 and f.calls.unlock == 0)
+end)
+
+test('changing to Advisory and reloading leaves nothing locked, in or out of combat', function(f)
+ f.state.combat = true
+ f.command('lockmode advisory');f.event('PLAYER_LOGOUT')
+ local reloaded = setup({db = f.db(), locked = f.locked, slots = f.slots})
+ assert(f.db().lockMode == 'preview');normalInventory(reloaded)
+end)
+
+test('no frame is ever attached to an item button', function(f)
+ f.command('lockmode strict');f.command('markers on');f.command('altclick on')
+ f.state.alt = true;f.event('MODIFIER_STATE_CHANGED');f.settle()
+ for _, frame in ipairs(f.frames) do
+  local onItem = frame.parent == f.wrist;for _, b in ipairs(f.buttons) do onItem = onItem or frame.parent == b end
+  assert(not onItem or frame.kind == 'Texture' or frame.kind == 'FontString', frame.kind .. ' covers an item button')
+ end
+end)
+
+test('a stuck Alt state cannot swallow a drag', function(f)
+ f.command('altclick on')
+ f.state.alt = true;f.event('MODIFIER_STATE_CHANGED');f.settle()
+ f.state.alt = false -- released while the client was unfocused: no event, no tick yet
+ assert(f.press(f.buttons[1], f.bag(0, 1)))
+end)
+
+test('opt-in Alt-click toggles protection without moving the item', function(f)
+ f.command('altclick on');f.state.alt = true
+ f.press(f.buttons[1], f.bag(0, 1));assert(f.db().lockOverrides.a == 'unlocked')
+ f.press(f.buttons[1], f.bag(0, 1));assert(f.db().lockOverrides.a == 'locked' and not f.heldGUID())
+ f.command('altclick off');f.press(f.buttons[1], f.bag(0, 1));assert(f.db().lockOverrides.a == 'locked')
+ f.command('altclick on');f.command('lockmode advisory');f.press(f.buttons[1], f.bag(0, 1));assert(f.db().lockOverrides.a == 'locked')
+ f.command('lockmode strict');f.state.ah = true;f.press(f.buttons[1], f.bag(0, 1));assert(f.db().lockOverrides.a == 'locked')
+end)
+
+test('destroying a protected item is cancelled and leaves it movable', function(f)
+ f.press(f.buttons[1], f.bag(0, 1))
+ assert(not f.destroy() and not f.heldGUID() and f.messages[#f.messages]:find('Destroy cancelled', 1, true))
+ assert(not f.calls.popupHide, 'must not drive the shared dialog from addon code')
+ normalInventory(f)
+end)
+test('exempt items, Advisory, paused protection and combat leave the destroy dialog alone', function(f)
+ local function untouched() f.press(f.buttons[1], f.bag(0, 1));assert(f.destroy('DELETE_GOOD_ITEM') and f.heldGUID() == 'a');f.env.ClearCursor() end
+ f.command('lockmode advisory');untouched()
+ f.command('lockmode strict');f.command('guard off');untouched()
+ f.command('guard on');f.state.combat = true;untouched();f.state.combat = false
+ f.addon.setOverride(f.entry('a'), 'unlocked');untouched()
+end)
+test('a gamepad destroy dialog produces a warning rather than a false success', function(f)
+ f.state.gamepad = true;f.gamepadGUID = 'a'
+ assert(f.destroy() and f.messages[#f.messages]:find('is protected', 1, true) and f.calls.clear == 0)
+end)
+
+test('scans, marker updates and Baganator refreshes wait while an item is held', function(f)
+ assert(f.press(f.buttons[1], f.bag(0, 1)))
+ local scans, refreshes = f.calls.infoScans, f.calls.refresh
+ f.event('BAG_UPDATE_DELAYED');for _ = 1, 5 do f.settle() end
+ assert(f.calls.infoScans == scans and f.calls.refresh == refreshes)
+ for _, frame in ipairs(f.frames) do assert(not (frame.texture and frame.texture:find('Lock.tga', 1, true) and frame.parent == f.buttons[1] and frame:IsShown()), 'padlock on a held item') end
+ assert(f.press(f.buttons[3], f.bag(0, 3)));f.settle();f.settle()
+ assert(f.calls.infoScans > scans and f.entry('a').slot == '0:3')
+end)
+test('unchanged automatic scans do not redraw Baganator', function(f)
+ f.event('BAG_UPDATE_DELAYED');f.settle();local before = f.calls.refresh
+ for _ = 1, 5 do f.event('BAG_UPDATE_DELAYED');f.settle() end
+ assert(f.calls.refresh == before)
+ f.addon.setOverride(f.entry('a'), 'unlocked');f.settle();assert(f.calls.refresh > before)
+end)
+test('unrelated and failed item loads do not cause a rescan loop', function(f)
+ local before = f.calls.infoScans
+ for _ = 1, 5 do f.event('GET_ITEM_INFO_RECEIVED', 12345, true);f.event('GET_ITEM_INFO_RECEIVED', 90001, false);f.settle() end
+ assert(f.calls.infoScans == before)
+end)
+test('an item the inventory is waiting for does cause a rescan', function(f)
+ gear[90003].uncached = nil
+ assert(not f.entry('helm').quality)
+ f.event('GET_ITEM_INFO_RECEIVED', 90003, true);f.settle();assert(f.entry('helm').quality == 3)
+end, {before = function() gear[90003].uncached = true end})
+
+local many = {}
+for i = 1, 60 do many['0:' .. i] = {guid = 'many' .. i, id = 91000 + i};gear[91000 + i] = {name = 'Bulk Bracers ' .. i, equip = 'INVTYPE_WRIST'} end
+test('open bags do not reclassify items on every poll', function(f)
+ f.command('markers on');f.tick();local before = f.calls.tooltips
+ for _ = 1, 20 do f.tick() end
+ assert(f.calls.tooltips - before <= 10, (f.calls.tooltips - before) .. ' tooltip reads during 20 idle polls')
+end, {slots = many, size = 60})
+test('one scan of 60 comparable items reads each tooltip a bounded number of times', function(f)
+ f.command('markers on');f.command('protection');f.calls.tooltips = 0
+ f.command('scan');assert(f.calls.tooltips <= 200, f.calls.tooltips .. ' tooltip reads')
+end, {slots = many, size = 60})
+
+test('actual locks from another source are displayed, counted and never released', function(f)
+ local icon
+ f.locked.b = true;f.command('scan')
+ for _, frame in ipairs(f.frames) do if frame.texture and frame.texture:find('Lock.tga', 1, true) and frame.parent == f.buttons[2] then icon = frame end end
+ assert(icon and icon:IsShown() and icon.point[1] == 'BOTTOMLEFT')
+ assert(f.addon.nativeStatus(f.entry('b')):find('^Yes') and f.addon.nativeStatus(f.entry('a')) == 'No')
+ assert(f.command('lockstatus'):find('Items the client reports as locked: 1', 1, true))
+ f.addon.setOverride(f.entry('b'), 'unlocked');f.command('lockmode advisory');assert(f.locked.b)
+end)
+
+test('Baganator plain-table locations resolve to the exact copy', function(f)
+ local button = f.env.CreateFrame('Button');local widget = f.widgets.fgk_small_lock;local texture = widget.init(button)
+ local details = {itemLocation = {bagID = 0, slotIndex = 2}, itemLink = linkFor(90002), itemCount = 1, guid = 'b'}
+ assert(widget.update(texture, details) == false and f.addon.baganatorEntry(button).guid == 'b')
+ f.locked.b = true;assert(widget.update(texture, details) == true);f.locked.b = nil
+ f.addon.setOverride(f.entry('b'), 'unlocked');f.addon.inventoryAPI.toggleVendor(f.entry('b'))
+ assert(f.widgets.vendor({bagID = 0, slotIndex = 2}, 'b', linkFor(90002))[1].name == 'To Vendor')
+ for _, frame in ipairs(f.frames) do assert(frame.parent ~= button or frame.kind == 'Texture') end
+end)
+
+test('native equipment sets resolve through the Forever location API', function(f)
+ assert(f.addon.sets.saved(f.entry('a'))[1] == 'Raid' and #f.addon.sets.possible(f.entry('a')) == 0)
+ assert(not next(f.db().gearAssignments), 'recommendations and saved sets must not assign gear')
+end)
+
+test('existing decisions survive, and Advisory is never switched on the player', function(f)
+ local d = f.db()
+ assert(d.lockMode == 'preview' and d.lockOverrides.a == 'locked' and d.gearAssignments.b.Test and d.reviewDecisions.a == 'Keep' and d.keep['synthetic bracers'])
+ f.command('guard on');assert(d.lockMode == 'preview')
+end, {db = {lockMode = 'preview', guardEnabled = true, lockOverrides = {a = 'locked'}, gearCategories = {Test = true},
+ gearAssignments = {b = {Test = true}}, reviewDecisions = {a = 'Keep'}, keep = {['synthetic bracers'] = true}}})
+
+-- The client isolates handler errors, so a failure during window construction leaves
+-- whatever was created so far. A shown 850x570 mouse-enabled frame would cover the bags.
+test('a window that fails to build cannot stay over the screen', function(f)
+ for _, frame in ipairs(f.frames) do assert(frame.name ~= 'ForeverGearKeeperFrame' or not frame:IsShown()) end
+end, {before = function(env)
+ local create = env.CreateFrame
+ env.CreateFrame = function(kind, name, parent, template)
+  if template == 'UIPanelScrollFrameTemplate' then error('synthetic missing template') end
+  local frame = create(kind, name, parent, template)
+  frame.SetScript = function(self, script, handler)
+   self.scripts[script] = script == 'OnEvent' and function(...) pcall(handler, ...) end or handler
+  end
+  return frame
+ end
+end})
+
+print(string.format('%d passed, %d failed', passed, failed))
+if failed > 0 then os.exit(1) end

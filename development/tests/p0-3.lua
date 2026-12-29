@@ -106,9 +106,10 @@ local function setup(beforeLoad)
   C_Cursor = {GetCursorItem = function() return '0:1' end},
   StaticPopup_Show = noop,
   StaticPopup_Hide = function() calls.popupHides = calls.popupHides + 1 end,
+  HandleModifiedItemClick = noop,
   ClearCursor = function() calls.clears = calls.clears + 1 end,
   hooksecurefunc = function(target, handler)
-   assert(target == 'StaticPopup_Show' and not hooks[target])
+   assert((target == 'StaticPopup_Show' or target == 'HandleModifiedItemClick') and not hooks[target])
    hooks[target] = handler
   end,
  }
@@ -406,45 +407,6 @@ test('late Auctionator load ignores an outstanding replicate response', function
  assert(not f.calls.replicateReads and f.calls.replicate == 1)
 end)
 
-test('Context lock and Alt-click do not take over AH or combat clicks', function(f)
- local button = f.newFrame('Button')
- local original = function() end
- button:SetScript('OnClick', original)
- f.addon.attachLockClick(button, function() return f.entry('bag-a') end)
- local overlay = f.frames[#f.frames]
- f.command('lockmode context')
- f.event('MODIFIER_STATE_CHANGED')
- assert(overlay:IsShown())
- f.visible.combat = true
- f.event('PLAYER_REGEN_DISABLED')
- assert(not overlay:IsShown())
- overlay.scripts.OnClick()
- f.openAH()
- assert(not next(f.db.lockOverrides) and #f.writes == 0 and not overlay:IsShown())
- f.visible.combat = false
- f.event('PLAYER_REGEN_ENABLED')
- assert(f.locked['0:1'] and not overlay:IsShown())
- overlay.scripts.OnClick()
- assert(not next(f.db.lockOverrides) and f.locked['0:1'])
- f.visible.combat = true
- f.closeAH()
- assert(f.locked['0:1'])
- f.visible.combat = false
- f.event('PLAYER_REGEN_ENABLED')
- assert(table.concat(f.writes, ',') == 'lock:0:1,unlock:0:1')
- assert(f.locked['0:2'] and button.scripts.OnClick == original)
-end)
-
-test('logout releases owned locks only outside combat', function(f)
- f.command('lockmode strict')
- f.visible.combat = true
- f.event('PLAYER_LOGOUT')
- assert(f.locked['0:1'] and #f.writes == 1)
- f.visible.combat = false
- f.event('PLAYER_LOGOUT')
- assert(not f.locked['0:1'] and f.locked['0:2'] and #f.writes == 2)
-end)
-
 test('destructive APIs stay intact and the secure popup hook is conditional', function(f)
  local popup = assert(f.hooks.StaticPopup_Show)
  popup('DELETE_ITEM')
@@ -464,7 +426,7 @@ test('destructive APIs stay intact and the secure popup hook is conditional', fu
  rawset(f.env, 'C_Item', native)
  assert(f.calls.popupHides == 0 and f.calls.clears == 0)
  popup('DELETE_ITEM')
- assert(f.calls.popupHides == 1 and f.calls.clears == 1)
+ assert(f.calls.popupHides == 0 and f.calls.clears == 1 and #f.writes == 0)
  for label, initial in pairs(f.globals) do
   assert(f.env[label] == initial, label .. ' was replaced')
  end

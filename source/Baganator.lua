@@ -3,8 +3,11 @@ local api=A.inventoryAPI
 local installedSet,installedWidget,installedMarkers=false,false,false
 local buttonResolvers=setmetatable({},{__mode='k'})
 local function fromLocation(loc,guid,link)
- if not api.db() or not loc or not loc.GetBagAndSlot or not loc.IsBagAndSlot or not loc:IsBagAndSlot() then return end
- local bag,slot=loc:GetBagAndSlot();if type(bag)~='number' or type(slot)~='number' then return end
+ if not api.db() or type(loc)~='table' then return end
+ -- Baganator passes a plain {bagID,slotIndex} table rather than an ItemLocation object.
+ local bag,slot=loc.bagID,loc.slotIndex
+ if type(loc.GetBagAndSlot)=='function' then bag,slot=loc:GetBagAndSlot() end
+ if type(bag)~='number' or type(slot)~='number' then return end
  local E=Enum and Enum.BagIndex or {};local where
  if bag>=0 and bag<=4 then where='Bag' elseif api.bankOpen() and bag>=(E.CharacterBankTab_1 or 6) and bag<=(E.CharacterBankTab_9 or 14) then where='Bank' else return end
  local x=C_Container.GetContainerItemInfo(bag,slot);if not x or not x.hyperlink or (link and x.hyperlink~=link) then return end
@@ -28,12 +31,11 @@ local function iconUpdate(t,details)
  if not details or not details.itemLink then return false end
  local loc,guid,link=details.itemLocation,details.itemGUID or details.guid,details.itemLink
  local e=fromLocation(loc,guid,link)
- -- Aggregate and cached widgets never receive an exact-copy lock or click override.
+ -- Aggregate and cached widgets never receive an exact-copy lock.
  if not e or (details.itemCount and details.itemCount>e.qty) then return false end
  guid=e.guid
  if parent then
-  local resolve=function()return fromLocation(loc,guid,link)end;buttonResolvers[parent]=resolve
-  if A.attachLockClick then A.attachLockClick(parent,function()local r=buttonResolvers[parent];return r and r()end) end
+  buttonResolvers[parent]=function()return fromLocation(loc,guid,link)end
  end
  t:SetSize(api.db().lockSize or 12,api.db().lockSize or 12)
  return A.lockStatus(e)==true
@@ -60,8 +62,20 @@ local function register()
  end
  if not installedMarkers and type(b.RegisterCornerWidget)=='function' then installedMarkers=pcall(b.RegisterCornerWidget,'FGK Classification','fgk_protection',markerUpdate,markerInit,{corner='top_left',priority=1}) end
 end
-function A.refreshBaganator()
+-- Baganator draws new and moved items itself. A widget refresh re-lays its buttons, so
+-- automatic scans request one only when something FGK contributes has changed.
+local drawn
+local function signature()
+ local d=api.db();local parts={tostring(d.showMarkers),tostring(d.lockSize)}
+ for _,e in ipairs(api.live()) do if e.guid and (e.where=='Bag' or e.where=='Bank') then
+  parts[#parts+1]=table.concat({e.guid,tostring(A.lockStatus(e)),tostring(d.lockOverrides[e.guid]),tostring(d.vendorApproved[e.guid]),d.showMarkers and api.classification(e) or ''},':')
+ end end
+ table.sort(parts);return table.concat(parts,'\n')
+end
+function A.refreshBaganator(automatic)
  register()
+ if not getAPI() or not api.db() then return end
+ local now=signature();if automatic and now==drawn then return end;drawn=now
  local b=getAPI()
  if not b or type(b.RequestItemButtonsRefresh)~='function' or not (installedSet or installedWidget) then return end
  local constants=Baganator.Constants

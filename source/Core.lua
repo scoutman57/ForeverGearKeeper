@@ -37,15 +37,18 @@ local function itemGUID(where,slot)
   if loc then return C_Item.GetItemGUID(loc) end
  end);if ok then return guid end
 end
+-- Item IDs whose data the client has not loaded yet. Only these justify a rescan on load.
+local uncached={}
 local function entry(link,n,where,slot)
  local name,quality,ilvl,equip,sell,classID,bindType,setID,subclassID=info(link)
+ if not quality and itemID(link) then uncached[itemID(link)]=true end
  if not name then return end
  return {name=name,link=link,id=itemID(link),qty=n or 1,where=where,slot=slot,quality=quality,ilvl=ilvl,equip=equip,sell=sell,classID=classID,subclassID=subclassID,bindType=bindType,setID=setID,guid=itemGUID(where,slot)}
 end
 local function scanContainer(out,b,where)
  local ok,n=pcall(C_Container.GetContainerNumSlots,b)
  if not ok or not n or n<=0 then return false end
- for i=1,n do local x=C_Container.GetContainerItemInfo(b,i); if x and x.hyperlink then local e=entry(x.hyperlink,x.stackCount,where,b..":"..i); if e then out[#out+1]=e end end end
+ for i=1,n do local x=C_Container.GetContainerItemInfo(b,i); if x and x.hyperlink then local e=entry(x.hyperlink,x.stackCount,where,b..":"..i); if e then out[#out+1]=e end elseif x and x.itemID then uncached[x.itemID]=true end end
  return true
 end
 local function scanBank()
@@ -60,7 +63,7 @@ local function scanBank()
    for i=1,n do
     local slot=tab..":"..i;local ok2,x=pcall(C_Container.GetContainerItemInfo,tab,i)
     if ok2 and x and x.hyperlink then local e=entry(x.hyperlink,x.stackCount,"Bank",slot);if e then b[#b+1]=e else partial=true;if prior[tab] and prior[tab][slot] then b[#b+1]=prior[tab][slot] end end
-    elseif not ok2 or x and not x.hyperlink then partial=true;if prior[tab] and prior[tab][slot] then b[#b+1]=prior[tab][slot] end end
+    elseif not ok2 or x and not x.hyperlink then partial=true;if x and x.itemID then uncached[x.itemID]=true end;if prior[tab] and prior[tab][slot] then b[#b+1]=prior[tab][slot] end end
    end
   elseif prior[tab] then partial=true;for _,e in pairs(prior[tab]) do b[#b+1]=e end end
  end
@@ -80,15 +83,18 @@ local function scanMail()
    if name and type(qty)=="number" and qty>0 then
     local link=GetInboxItemLink(i,j)
     local e=link and entry(link,qty,"Mail",i..":"..j)
-    if not e then e={name=name,id=id,qty=qty,where="Mail",slot=i..":"..j,quality=quality};complete=false end
+    if not e then if id then uncached[id]=true end;e={name=name,id=id,qty=qty,where="Mail",slot=i..":"..j,quality=quality};complete=false end
     e.sender=sender;e.cod=cod or 0;e.daysLeft=days;m[#m+1]=e
    end
   end
  end
  db.mail=m;db.mailAt=time();db.mailPartial=(type(total)=="number" and total>n) or not complete
 end
-local function scan()
+-- Tooltip rows are read many times per scan; keep them only until the next one.
+local tooltipRows={}
+local function scan(automatic)
  if not db then return end
+ tooltipRows={}
  live={};counts={};bagCounts={};protectedSets={};equippedCounts={};bankCounts={};idCounts={};mailCounts={}
  for i=1,19 do local link=GetInventoryItemLink("player",i); if link then local e=entry(link,1,"Equipped",i);if e then live[#live+1]=e end end end
  for b=0,4 do scanContainer(live,b,"Bag") end
@@ -112,21 +118,27 @@ local function scan()
  if mailOpen and mailReady and db.mailAt then db.mailBaselineDone=true end
  if A.sets then A.sets.scanNative(live) end
  db.baselineDone=true;if bankOpen and db.bankAt then db.bankBaselineDone=true end
- if A.syncLocks then A.syncLocks() end
  if A.updateMarkers then A.updateMarkers() end
- if A.refreshBaganator then A.refreshBaganator() end
+ if A.refreshBaganator then A.refreshBaganator(automatic) end
 end
 -- Utility gear is never classified solely by combat stats or item level.
 local utilityIDs={[273817]="Grave-digging tool",[7005]="Skinning tool",[12225]="Fishing pole"}
 local utilityNames={"shovel","torch","lantern","fishing pole","fishing rod","skinning knife","mining pick","blacksmith hammer","arclight spanner","gyromatic micro-adjustor","flint and tinder","runed copper rod","runed silver rod","runed golden rod","runed truesilver rod","runed arcanite rod","rockslicer","bouquet of scarlet begonias","red winter hat"}
 local utilityCache={}
 -- Set bonus text describes the entire set, not the item being inspected.
-local function itemTooltipLines(link)
+local function hyperlinkRows(link)
  if not link or not C_TooltipInfo or not C_TooltipInfo.GetHyperlink then return end
+ if tooltipRows[link] then return tooltipRows[link] end
  local ok,t=pcall(C_TooltipInfo.GetHyperlink,link)
  if not ok or not t or type(t.lines)~="table" then return end
+ -- A single row can be the client's "retrieving item information" placeholder.
+ if #t.lines>1 then tooltipRows[link]=t.lines end
+ return t.lines
+end
+local function itemTooltipLines(link)
+ local rows=hyperlinkRows(link);if not rows then return end
  local lines={}
- for _,row in ipairs(t.lines) do
+ for _,row in ipairs(rows) do
   local text=type(row.leftText)=="string" and row.leftText:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "") or ""
   local low=text:lower()
   if low:match("^%s*%(%d+%)%s*set:") or low:match("^%s*set:") or low:match("%(%d+/%d+%)%s*$") then break end
@@ -224,14 +236,14 @@ local function ineligible(e)
   if e.equip=="INVTYPE_SHIELD" then return "Druids cannot equip shields" end
  end
  -- Class requirements are explicit; never treat red level/proficiency text as permanent.
- if e.link and C_TooltipInfo and C_TooltipInfo.GetHyperlink then
-  local ok,t=pcall(C_TooltipInfo.GetHyperlink,e.link)
-  if ok and t and t.lines then
+ if e.link then
+  local rows=hyperlinkRows(e.link)
+  if rows then
    local prefix=(ITEM_CLASSES_ALLOWED or "Classes: %s"):match("^(.-)%%s") or "Classes: "
    prefix=prefix:gsub("%s+$","")
    local names={}
    for _,n in pairs({localized,LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE[classToken],LOCALIZED_CLASS_NAMES_FEMALE and LOCALIZED_CLASS_NAMES_FEMALE[classToken]}) do names[key(n)]=true end
-   for _,row in ipairs(t.lines) do
+   for _,row in ipairs(rows) do
     local txt=type(row.leftText)=="string" and row.leftText:gsub("|c%x%x%x%x%x%x%x%x",""):gsub("|r","") or ""
     if txt:sub(1,#prefix)==prefix and #prefix>0 and localized then
      local list=txt:sub(#prefix+1):gsub("^%s+","");local match=false
@@ -385,7 +397,7 @@ local function ranks(e)
 end
 local function classification(e)
  local state,reason=recommendation(e)
- if e.guid and db.lockOverrides[e.guid]=="unlocked" and vendorApproved(e) then return "VENDOR","Manually approved; manual unlock" end
+ if e.guid and db.lockOverrides[e.guid]=="unlocked" and vendorApproved(e) then return "VENDOR","Manually approved; manual exemption" end
  if not ineligible(e) and db.keep[key(e.name)] then return "KEEP",reason.."; Manual protection" end
  if not ineligible(e) and A.sets then
   local assigned,saved=A.sets.assigned(e),A.sets.saved(e);local more={}
@@ -412,7 +424,6 @@ local function changeProtection(n,enabled)
  if not n or n=="" then return end
  local k=key(nameFromLink(n) or n);db.keep[k]=enabled and true or nil
  if enabled then for _,e in ipairs(live) do if key(e.name)==k and e.guid then db.vendorApproved[e.guid]=nil end end end
- if A.syncLocks then A.syncLocks() end
  if A.refreshBaganator then A.refreshBaganator() end
  if A.updateMarkers then A.updateMarkers() end
  if refresh then refresh() end
@@ -428,7 +439,6 @@ local function toggleVendor(e)
  elseif not (A.lockPolicy and A.lockPolicy(e)) and (state=="REVIEW" or state=="SELL?" or state=="UNUSABLE" or (db.lockOverrides[e.guid]=="unlocked")) and e.quality and e.ilvl and e.equip and e.equip~="" and (e.sell or 0)>0 then
   db.vendorApproved[e.guid]=e.link;say("To Vendor: "..e.name)
  else say("Protected or not eligible: "..e.name);return end
- if A.syncLocks then A.syncLocks() end
  if A.refreshBaganator then A.refreshBaganator() end
  if A.updateMarkers then A.updateMarkers() end
  if refresh then refresh() end
@@ -745,7 +755,7 @@ local function buildRows(forExport)
   if mode=="Protection" then
    local present={};for _,e in ipairs(live) do present[key(e.name)]=true end
    for k in pairs(db.keep) do if not present[k] then local n=k;add("|cff7dd69bMANUAL|r "..n.." [Remove manual]","Not currently in scanned inventory",function()changeProtection(n,false)end) end end
-   table.insert(rows,1,line("Protection manager: click a row for item locks and gear assignments","Eligible items lock automatically. Use Unlock to exempt this copy, or Automatic to restore its default protection."))
+   table.insert(rows,1,line("Protection manager: click a row for item protection and gear assignments","FGK never locks items. Protection cancels destroying an item; Unprotect exempts this copy, Automatic restores the default."))
   end
  elseif mode=="Set" then
   add("FGK category: "..tostring(categoryFilter),"Manually assigned copies only. Click any item to edit its assignments. Missing copies are not automatically removed.")
@@ -854,11 +864,11 @@ local function command(s)
  if A.managementCommand and A.managementCommand(cmd,rest) then
  elseif cmd=="keep" or cmd=="unkeep" then local n=nameFromLink(rest) or rest; if n=="" then return end;changeProtection(n,cmd=="keep");say(cmd..": "..n)
  elseif cmd=="guard" then
-  db.guardEnabled=key(rest)~="off"
-  if db.guardEnabled and db.lockMode=="preview" then db.lockMode="strict" end
-  say("FGK enforcement "..(db.guardEnabled and "enabled" or "disabled"))
+  local value=key(rest);if value~="on" and value~="off" then say("Use guard on or guard off.");return end
+  db.guardEnabled=value=="on"
+  say("FGK protection "..(db.guardEnabled and "enabled" or "paused")..(db.lockMode=="preview" and "; Advisory mode is still selected (/fgk lockmode automatic to change it)." or "."))
   if A.refreshProtection then A.refreshProtection() end
- elseif cmd=="reviewlock" then db.reviewLock=key(rest)=="on";say("Review item lock "..(db.reviewLock and "enabled" or "disabled"));if A.syncLocks then A.syncLocks() end;if A.updateMarkers then A.updateMarkers() end
+ elseif cmd=="reviewlock" then db.reviewLock=key(rest)=="on";say("Protection of REVIEW items "..(db.reviewLock and "enabled" or "disabled"));if A.updateMarkers then A.updateMarkers() end
  elseif cmd=="set" then if db.gearCategories[rest] then categoryFilter=rest;mode="Set";query="";ui.filter:SetText("");ui:Show();scan() else say("Category not found; /fgk sets lists categories.") end
  elseif cmd=="protection" then mode="Protection";ui:Show();scan()
  elseif cmd=="target" then local n=nameFromLink(rest) or rest;if n~="" then db.custom[key(n)]=n;say("Protected custom target: "..n) end
@@ -873,12 +883,12 @@ local function command(s)
  elseif cmd=="ahstop" then cancelAHJob()
  elseif cmd=="fullscan" then legacyFullScan()
  elseif cmd=="scan" then scan();say("Inventory refreshed.")
- elseif cmd=="help" then say("/fgk | scan | ah | ahstop | keep ITEM | unkeep ITEM | target ITEM | untarget ITEM | guard on/off | reviewlock on/off | mail | vendor | favorites | favorite [ITEM] | qty ITEM = N | extra ITEM = N | search ITEM | sets | lockstatus | admin | minimap on/off | setcreate NAME | setrename OLD = NEW | setdelete NAME | loadout NAME")
+ elseif cmd=="help" then say("/fgk | scan | ah | ahstop | keep ITEM | unkeep ITEM | target ITEM | untarget ITEM | guard on/off | reviewlock on/off | mail | vendor | favorites | favorite [ITEM] | qty ITEM = N | extra ITEM = N | search ITEM | sets | lockmode advisory/automatic | lockstatus | admin | minimap on/off | setcreate NAME | setrename OLD = NEW | setdelete NAME | loadout NAME")
  else if ui then ui:SetShown(not ui:IsShown()) end end
  if refresh then refresh() end
 end
 local function makeUI()
- ui=CreateFrame("Frame","ForeverGearKeeperFrame",UIParent,"BackdropTemplate");ui:SetSize(850,570);ui:SetPoint("CENTER");ui:SetFrameStrata("DIALOG");ui:SetMovable(true);ui:EnableMouse(true);ui:RegisterForDrag("LeftButton");ui:SetScript("OnDragStart",ui.StartMoving);ui:SetScript("OnDragStop",ui.StopMovingOrSizing);ui:SetClampedToScreen(true)
+ ui=CreateFrame("Frame","ForeverGearKeeperFrame",UIParent,"BackdropTemplate");ui:Hide();ui:SetSize(850,570);ui:SetPoint("CENTER");ui:SetFrameStrata("DIALOG");ui:SetMovable(true);ui:EnableMouse(true);ui:RegisterForDrag("LeftButton");ui:SetScript("OnDragStart",ui.StartMoving);ui:SetScript("OnDragStop",ui.StopMovingOrSizing);ui:SetClampedToScreen(true)
  ui:SetBackdrop({bgFile="Interface\\Buttons\\WHITE8X8",edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",edgeSize=14});ui:SetBackdropColor(.045,.055,.075,.98);ui:SetBackdropBorderColor(.55,.4,.2,1)
  local title=ui:CreateFontString(nil,"OVERLAY","GameFontNormalLarge");title:SetPoint("TOPLEFT",15,-12);title:SetText("Forever Gear Keeper v"..addonVersion().."  |  Gear management")
  local close=CreateFrame("Button",nil,ui,"UIPanelCloseButton");close:SetPoint("TOPRIGHT",-3,-3)
@@ -917,8 +927,13 @@ end
 local f=CreateFrame("Frame")
 for _,e in ipairs({"ADDON_LOADED","PLAYER_LOGIN","BAG_UPDATE_DELAYED","PLAYER_EQUIPMENT_CHANGED","BANKFRAME_OPENED","BANKFRAME_CLOSED","AUCTION_HOUSE_SHOW","AUCTION_HOUSE_CLOSED","REPLICATE_ITEM_LIST_UPDATE","AUCTION_HOUSE_BROWSE_RESULTS_UPDATED","AUCTION_HOUSE_BROWSE_RESULTS_ADDED","AUCTION_HOUSE_BROWSE_FAILURE","AUCTION_HOUSE_FAVORITES_UPDATED","GET_ITEM_INFO_RECEIVED","PLAYERBANKSLOTS_CHANGED","BAG_CONTAINER_UPDATE","BANK_TABS_CHANGED","MAIL_SHOW","MAIL_INBOX_UPDATE","MAIL_CLOSED","EQUIPMENT_SETS_CHANGED"}) do pcall(f.RegisterEvent,f,e) end
 local pending=false
-local function later() if pending then return end;pending=true;C_Timer.After(.3,function()pending=false;scan();refresh()end) end
-f:SetScript("OnEvent",function(_,event,arg)
+-- Never scan or redraw while the player is dragging an item; wait for the drop.
+local function settle()
+ if CursorHasItem and CursorHasItem() then C_Timer.After(.3,settle);return end
+ pending=false;scan(true);refresh()
+end
+local function later() if pending then return end;pending=true;C_Timer.After(.3,settle) end
+f:SetScript("OnEvent",function(_,event,arg,success)
  if event=="ADDON_LOADED" and arg=="ForeverGearKeeper" then
   ForeverGearKeeperDB=ForeverGearKeeperDB or {};db=ForeverGearKeeperDB
   for _,k in ipairs({"keep","custom","extra","qty","bank","market","seen","looted","vendorApproved","ahKeys","mail","mailHistory"}) do db[k]=db[k] or {} end
@@ -938,6 +953,9 @@ f:SetScript("OnEvent",function(_,event,arg)
   if ahOpen then receiveBrowse(event) end
  elseif event=="AUCTION_HOUSE_BROWSE_FAILURE" then if ahJob then cancelAHJob("Browse failed; retry in Buy tab") end
  elseif event=="AUCTION_HOUSE_FAVORITES_UPDATED" then if refresh then refresh() end
+ elseif event=="GET_ITEM_INFO_RECEIVED" then
+  -- Fires for every addon's requests, and again for items that never load.
+  if arg and uncached[arg] then uncached[arg]=nil;if success~=false then later() end end
  elseif event=="PLAYER_LOGIN" then scan();say("Loaded. /fgk opens your gear and raid shopping list.")
  else later() end
 end)

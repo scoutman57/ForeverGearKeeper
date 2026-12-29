@@ -8,6 +8,7 @@ Assign one milestone at a time. Read AGENTS.md and the relevant prompt. The addo
 | P0-3 | v0.3.1 | FGK-008 | [Prompt](development/prompts/P0-3-compatibility-regression.md) | `development/reports/P0-3-completion-report.md` | P0-2 |
 | P0-4 | v0.3.1 | FGK-049 | [Prompt](development/prompts/P0-4-release-packaging.md) | `development/reports/P0-4-completion-report.md` | P0-0, P0-3 |
 | P0-5 | v0.3.1 | FGK-009 | [Prompt](development/prompts/P0-5-package-live-test.md) | `development/reports/P0-5-completion-report.md` | P0-4 |
+| P0-6 | v0.3.1 | FGK-051 | Owner request: critical audit and repair | `development/reports/P0-6-completion-report.md` | P0-5 |
 | P1-1 | v0.4.0 | FGK-010–011 | [Prompt](development/prompts/P1-1-categories.md) | `development/reports/P1-1-completion-report.md` | P0-5 |
 | P1-2 | v0.4.0 | FGK-012–013 | [Prompt](development/prompts/P1-2-equipment-manager.md) | `development/reports/P1-2-completion-report.md` | P1-1 |
 | P1-3 | v0.4.0 | FGK-014–016 | [Prompt](development/prompts/P1-3-category-maintenance.md) | `development/reports/P1-3-completion-report.md` | P1-2 |

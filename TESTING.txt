@@ -9,13 +9,28 @@ INSTALL AND BACKUP
    Confirm ForeverGearKeeper.toc is directly inside that directory. Keep WTF
    unchanged. The existing character DB is extended, not reset.
 3. Log in on Saphrag. Open bank and mailbox, then /fgk scan.
-   /fgk lockstatus reports Automatic for the new default. Existing per-copy
-   overrides and an explicit /fgk guard off setting are preserved.
+   /fgk lockstatus reports the mode and any items the client has locked. Existing
+   overrides, Advisory mode and /fgk guard off are preserved.
+
+RELEASE BLOCKER: NORMAL INVENTORY TEST (P0-6) - DO THIS FIRST
+Quit the game completely before installing, not just /reload, so that locks
+left by the earlier build cannot carry over. Then, with default settings:
+ 1. Drag an item between two bag slots, then swap two items.
+ 2. Drag gear from a bag onto its character slot, then back to the bag.
+ 3. Right-click gear to equip it. Switch between two equipment sets.
+ 4. Move an item to the bank and back. Loot something.
+ 5. Repeat 1-3 after /fgk lockmode advisory and /reload.
+ 6. Repeat 1-3 with Baganator on, then off. Repeat 1 at a merchant.
+If any step fails, run /fgk lockstatus with nothing on the cursor and note the
+"Items the client reports as locked" number. Zero means locks are not involved.
+Destroy check, using a cheap item: /fgk protection, select it, choose Protect,
+then drag it out of the bags. The destroy prompt should close with a chat
+message, and the item should still be movable. Never confirm a destroy prompt.
 
 TOOLTIP AND ASSIGNMENT TEST
 - Hover Bleak Howler Armguards: separate Pre-Raid BiS: #3 Resto - Wrists,
   Recommendation, Lock, owned counts, history. Built-in list not universal BiS.
-- Hover Mark of Hakkar: inspect recommendation and native/external lock state.
+- Hover Mark of Hakkar: inspect recommendation and lock state.
 - Compare Shadowcraft Belt copies. Only a verified GUID can receive individual
   native saved-set membership; unresolved set names are reported separately.
 - Click FGK Inventory or Protection row for Rubidium Hammer, check Bear -
@@ -23,9 +38,10 @@ TOOLTIP AND ASSIGNMENT TEST
 - Gear Sets button or /fgk sets: browse default class categories, click a
   category to inspect its assigned copies. /fgk set Bear - Defensive also works.
   No assignments or Blizzard loadouts are created automatically.
-- Use the item's Lock, Unlock, Automatic buttons. An override leaves recommendations
-  and assignments intact. Unlock exempts that copy from automatic locking.
-- A verified native lock shows the small bottom-left padlock. Check that the
+- Use the item's Protect, Unprotect, Automatic buttons. An override leaves
+  recommendations and assignments intact.
+- An item locked by the client or another addon shows a small bottom-left padlock.
+  FGK itself never causes one. Check that the
   stack count stays visible in the bottom-right corner and that reusing a slot
   for an unlocked item clears the padlock.
 - In Baganator, enable FGK Small Lock in bottom-left corner widget settings if
@@ -36,21 +52,6 @@ TOOLTIP AND ASSIGNMENT TEST
   snapshot of currently equipped gear only; refuses existing names. FGK does not
   automatically overwrite saved loadouts, equip gear, or switch sets.
 
-NATIVE LOCK TEST — DISABLE OTHER LOCK ADDONS FIRST
-After tooltip review, disable other persistent lock addons and reload. Do not
-assume Baganator's own locks have been removed. Use a cheap replaceable item,
-NOT valuable raid equipment, for the following checks. Do not use Sell All Junk
-until bulk behavior has been independently verified.
-1. Stay out of combat. Open /fgk protection and select a harmless bag item.
-   Choose Lock and expect Locked: Yes (FGK), if native locking is available.
-   Choose Unlock and expect Locked: No and the padlock to clear.
-2. Run /fgk scan and /reload. Verify the copy stays unlocked. Choose Automatic
-   to remove the override. If FGK normally protects that copy, it locks again.
-3. If an external lock is already present, confirm FGK Unlock leaves it in place.
-   The tooltip identifies the lock source as Unknown.
-4. Use /fgk guard off to pause FGK locking when needed, and /fgk guard on to resume.
-   Use inspection only at a merchant or auction house.
-
 COMMANDS
 /fgk sets                         open categories
 /fgk set NAME                     view category membership
@@ -58,21 +59,20 @@ COMMANDS
 /fgk setrename OLD = NEW          rename custom category
 /fgk setdelete NAME               remove category (not the gear)
 /fgk loadout NAME                 request native snapshot of equipped gear
-/fgk lockstatus                   current mode and acquired lock count
+/fgk lockmode advisory/automatic  recommendations only, or destroy protection
+/fgk lockstatus                   current mode and client-locked item count
 /fgk locksize 12                  padlock size (8–20 pixels; Baganator may scale)
-/fgk altclick off/on              toggle modifier-click interception
+/fgk altclick off/on              toggle Alt+left-click protection shortcut
 /fgk markers on/off               optional classification/ownership markers
-/fgk guard off/on                 suspend/resume native enforcement
-/fgk reviewlock on/off            include REVIEW items in auto-lock policy
+/fgk guard off/on                 pause/resume destroy protection
+/fgk reviewlock on/off            include REVIEW items in protection
 /fgk scan                         refresh inventory / native memberships
 
 LIMITATIONS
-Native locks are temporary, not ownership-tagged by the game. FGK tracks only
-locks it successfully requested on a verified live GUID; it leaves already
-locked items alone but cannot identify the external owner or guarantee another
-addon will not alter the same lock. No automatic buyback or automatic sale.
-Destruction, disenchant, bulk vendors, AH aggregate listings, combat behavior,
-Baganator's exact widgets and Alt-click overlays require live validation.
+FGK does not block selling, trading, mailing, auctioning or disenchanting.
+Destroy protection is inactive in combat, and in gamepad mode it only warns.
+No automatic buyback or automatic sale. Baganator's exact widgets require live
+validation.
 No guarantee of blocking every operation or a direct delete API. Do not assume
 automatic protection covers equipped gear, unclaimed mail, or another character.
 Recommendations use the existing Druid BiS dataset and heuristic scores; other
@@ -91,10 +91,9 @@ resistance, rank display, bank preservation, export, manager UI). Mock results
 are not live WoW tests. No third-party lock addon source incorporated.
 
 0.3.1 ADDITIONAL CHECKS
-- Compare actual native lock status before and after pressing FGK Unlock.
-- Existing external locks must say Unknown, not claim a specific addon.
+- Protect and Unprotect must not change the item's Locked status.
 - Compare two identical items; decisions must remain per GUID.
-- Review buttons record decisions only; they do not sell, disenchant or unlock.
+- Review buttons record decisions only; they do not sell or disenchant.
 - Open Admin and toggle minimap off; restore via /fgk minimap on.
 - Drag button, reload, verify position and visibility persist.
 - Verify left/right clicks and minimap review count.
@@ -103,8 +102,7 @@ are not live WoW tests. No third-party lock addon source incorporated.
 - Inspect bag, open/closed bank, mail and
   linked-item tooltips: no Cached line, bank/mail snapshot timestamp or FGK
   policy line. First seen and First looted history timestamps remain.
-- Confirm red Locked: Yes (FGK or Unknown), grey Locked: No / Unknown, review
+- Confirm red Locked: Yes (client or another addon), grey Locked: No / Unknown, review
   status, recommendations, recommended/assigned/saved sets and ownership counts.
-- Pause FGK with /fgk guard off. FGK locks release and external locks remain.
 - Open bank/mail and rescan: ownership caches still refresh; snapshot timestamps
   remain available in the existing diagnostics/export and Mail view.

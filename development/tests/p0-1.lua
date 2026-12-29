@@ -36,7 +36,6 @@ local function setup(saved)
   time = function() return now end, date = os.date,
   UnitClass = function() return 'Druid', 'DRUID' end,
   GetInventoryItemLink = function(_, slot) if slot == 9 then return link end end,
-  IsAltKeyDown = function() return true end,
   C_Timer = {After = function(_, handler) handler() end},
   Enum = {TooltipDataType = {Item = 1}},
   TooltipDataProcessor = {AddTooltipPostCall = function(_, handler) addon.postTooltip = handler end},
@@ -101,7 +100,7 @@ local legacy = {
  gearCategories = {Test = true}, gearAssignments = {['bag-1'] = {Test = true}},
  lockOverrides = {['bag-1'] = 'locked'}, reviewDecisions = {['bag-2'] = 'Keep'},
 }
-local addon, env, event, command, locked, frames = setup(legacy)
+local addon, env, event, command, locked = setup(legacy)
 local fresh, freshEnv, _, freshCommand = setup()
 test('legacy settings and GUID decisions survive loading', function()
  assert(legacy.lockMode == 'preview' and not legacy.guardEnabled and not legacy.showMinimap)
@@ -114,38 +113,25 @@ test('fresh settings and missing optional integrations', function()
  assert(freshCommand('lockstatus'):find('Mode Automatic', 1, true))
  assert(fresh.sets.categories()[1] and next(freshEnv.ForeverGearKeeperDB.gearAssignments) == nil)
  freshEnv.C_Item.LockItem = nil
- assert(freshCommand('lockstatus'):find('native API unavailable', 1, true))
+ assert(freshCommand('lockstatus'):find('FGK does not lock items', 1, true))
 end)
 test('user-facing help, invalid input and Protection manager', function()
  assert(command('help'):find('guard on/off', 1, true))
  assert(command('lockmode invalid'):find('Use advisory', 1, true) and legacy.lockMode == 'preview')
  command('protection')
- assert(addon.test.buildRows()[1].details:find('Use Unlock to exempt this copy', 1, true))
+ assert(addon.test.buildRows()[1].details:find('Unprotect exempts this copy', 1, true))
 end)
-for _, mode in ipairs({'strict', 'context'}) do
- test(mode .. ' transitions and owned lock release through both aliases', function()
-  assert(command('lockmode ' .. mode):find('Lock mode: ' .. (mode == 'strict' and 'Automatic' or mode), 1, true))
-  assert(legacy.lockMode == mode and legacy.guardEnabled)
-  assert((locked['0:1'] == true) == (mode == 'strict'))
+for _, mode in ipairs({'strict', 'context', 'automatic'}) do
+ test(mode .. ' and Advisory aliases change policy only', function()
+  assert(command('lockmode ' .. mode):find('Protection mode: Automatic', 1, true))
+  assert(legacy.lockMode == 'strict' and legacy.guardEnabled)
   event('MERCHANT_SHOW')
-  assert(locked['0:1'] and locked['0:2'])
-  local alias = mode == 'strict' and 'advisory' or 'preview'
-  assert(command('lockmode ' .. alias):find('Lock mode: Advisory', 1, true))
+  assert(not locked['0:1'] and locked['0:2'])
+  assert(command('lockmode ' .. (mode == 'strict' and 'advisory' or 'preview')):find('Protection mode: Advisory', 1, true))
   assert(legacy.lockMode == 'preview' and not locked['0:1'] and locked['0:2'])
   event('MERCHANT_CLOSED')
  end)
 end
-test('Advisory disables the Alt-click overlay', function()
- local button = {GetFrameLevel = function() return 1 end, IsVisible = function() return true end}
- addon.attachLockClick(button, function() return addon.inventoryAPI.live()[2] end)
- local overlay = frames[#frames]
- command('lockmode strict')
- event('MODIFIER_STATE_CHANGED')
- assert(overlay:IsShown())
- command('lockmode advisory')
- event('MODIFIER_STATE_CHANGED')
- assert(not overlay:IsShown() and legacy.lockOverrides['bag-1'] == 'locked')
-end)
 
 event('BANKFRAME_OPENED')
 event('MAIL_SHOW')
@@ -271,15 +257,15 @@ end)
 for _, mode in ipairs({'advisory', 'context', 'strict'}) do
  command('lockmode ' .. mode)
  tooltip(mode .. ' bag owner and retained gear details', {hyperlink = link}, {
-  mode == 'strict' and 'Locked: Yes (FGK)' or 'Locked: No',
-  'Reviewed - Keep (assigned set)', 'Override: Manual lock', 'Pre-Raid BiS:',
+  'Locked: No',
+  'Reviewed - Keep (assigned set)', 'Override: Manual protection', 'Pre-Raid BiS:',
   'Owned estimate:', 'Recommendation:', 'Reason:', 'Recommended sets:',
   'Assigned sets: Test', 'Saved sets: Exact loadout', 'Unresolved saved sets: Unresolved loadout',
   'FGK owned: 6 (Bag 3 | Bank 1 | Mail 2)', 'First looted:', 'First seen:',
  }, ownerParent, nil, 'GameTooltip')
 end
 tooltip('external lock and explicit review via GUID', {hyperlink = link, guid = 'bag-2'},
- {'Locked: Yes (Unknown)', 'Reviewed - Keep'})
+ {'Locked: Yes (client or another addon)', 'Reviewed - Keep'})
 tooltip('closed bank cache via GUID', {hyperlink = link, guid = 'bank-1'}, {'Locked: Unknown', 'First seen:'})
 tooltip('linked item without verified copy', nil, {'Locked: Unknown', 'exact copy unresolved'}, nil,
  function() return name, link end, 'ItemRefTooltip')

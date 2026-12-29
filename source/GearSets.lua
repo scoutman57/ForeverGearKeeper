@@ -15,10 +15,8 @@ function S.init(d)
  if d.showMinimap==nil then d.showMinimap=true end
  -- Keep the legacy mode values so older builds can read the saved settings.
  if not d.lockDefaultsApplied then
-  if not d.lockMode or (d.lockMode=='preview' and d.guardEnabled~=false) then
-   d.lockMode='strict'
-   if d.altClick==nil then d.altClick=false end
-  end
+  -- A saved Advisory choice is the player's; only a profile without a mode gets a default.
+  if not d.lockMode then d.lockMode='strict';if d.altClick==nil then d.altClick=false end end
   d.lockDefaultsApplied=true
  end
  if d.lockSize==nil then d.lockSize=12 end
@@ -43,7 +41,9 @@ function S.scanNative(entries)
  byGUID,unresolved,setNames={},{},{};local d=db();local api=C_EquipmentSet
  if not api then return end
  local ids=safe(api.GetEquipmentSetIDs);if type(ids)~='table' then return end
+ -- WoW Forever 1.60.1 provides EquipmentManager_GetLocationData, which returns a table.
  local unpacker=EquipmentManager_UnpackLocation
+ if EquipmentManager_GetLocationData then unpacker=function(v)local x=EquipmentManager_GetLocationData(v);return x.isPlayer,x.isBank,x.isBags,x.slot,x.bag end end
  if not unpacker and EquipmentManager and EquipmentManager.UnpackLocation then unpacker=function(v)return EquipmentManager:UnpackLocation(v)end end
  local fresh={}
  for _,id in ipairs(ids) do

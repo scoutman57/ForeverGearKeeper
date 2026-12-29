@@ -10,7 +10,7 @@ Read this file, PROJECT_PLAN.md, AGENT_PROMPTS.md, ROADMAP.md, CHANGELOG.md, the
 
 ## Non-negotiable rules
 - Target WoW Forever, not assumed retail WoW APIs. Verify client/API availability; guard optional calls and unknown item state. Preserve TOC load order and interface metadata unless specifically authorized.
-- Never automatically sell, destroy, disenchant, trade, auction, purchase, or equip items. No destructive live tests. No insecure global API overrides. Respect combat restrictions and existing lock ownership; never misrepresent FGK policy as an actual lock.
+- Never automatically sell, destroy, disenchant, trade, auction, purchase, or equip items. No destructive live tests. No insecure global API overrides. Respect combat restrictions and existing lock ownership; never misrepresent FGK policy as an actual lock. FGK must never call `C_Item.LockItem` or `C_Item.UnlockItem`: a client-locked item cannot be moved, equipped, banked or switched by an equipment set. Never parent a frame to an item button.
 - Lock icon bottom-left; bottom-right reserved for stack count. Actual locks, recommendations and review status are independent. Do not restore removed Cached: or FGK policy: tooltip lines.
 - Gear categories may be created for the class, but assignment is manual; recommendations do not auto-assign. Native equipment manager actions are explicit and must not overwrite saved loadouts without authorization.
 - Preserve SavedVariables, GUID-based assignments, overrides and settings across migration. Distinguish live/cached/unknown inventory internally. Mail scanning is read-only.
