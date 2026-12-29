@@ -1,4 +1,4 @@
-FOREVER GEAR KEEPER 0.3.1 — REAL-ACCOUNT TEST BUILD
+FOREVER GEAR KEEPER 0.3.2 — REAL-ACCOUNT TEST BUILD
 Interface 16001 / WoW Forever 1.60.1
 
 INSTALL AND BACKUP
@@ -42,6 +42,13 @@ Repeat with Baganator on and off. To rule the guard out, use /fgk guard off.
  6. /fgk lockstatus should say both kinds of blocking are ready.
 Open /fgk and check the icons in each list. A question mark means the client has
 not identified that item yet.
+
+SPECIALIZATION VIEW TEST
+- The /fgk title should show 0.3.2. In Inventory, click Bear, Cat, Resto, Balance
+  and All. The list should reorder at once, and one button should be highlighted.
+- Repeat in Gear, Supplies and Protection. Compare a protected and an assigned
+  item before and after: nothing about them should change.
+- Choose Balance, /reload, and reopen /fgk. Balance should still be selected.
 
 TOOLTIP AND ASSIGNMENT TEST
 - Hover Bleak Howler Armguards: separate Pre-Raid BiS: #3 Resto - Wrists,

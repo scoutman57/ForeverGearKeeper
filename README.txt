@@ -1,4 +1,4 @@
-FOREVER GEAR KEEPER 0.3.1 (real-account test build)
+FOREVER GEAR KEEPER 0.3.2 (real-account test build)
 WoW Forever 1.60.1 / Interface 16001 / English client
 
 IMPORTANT: Read TESTING.txt first. FGK does not lock items. Protected items can
@@ -106,6 +106,9 @@ https://wowaddons.gg/forever-api/BagIndexConstants
 https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-tank
 https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear
 https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-dps
+https://www.wowhead.com/forever/guide/classes/druid/balance/bis-gear
+https://www.wowhead.com/forever/guide/classes/druid/balance/stat-priority-pve-dps
+https://www.wowhead.com/forever/guide/classes/druid/balance/enchants-consumables-pve-dps
 https://www.method.gg/wow-forever/class-guides/feral-dps-druid/bis-gear-and-stats
 https://warperia.com/guides/forever-feral-druid-dps-pre-raid-bis/
 https://www.wowhead.com/forever/guide/classes/druid/feral/enchants-consumables-pve-tank

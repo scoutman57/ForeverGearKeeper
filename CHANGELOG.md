@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.2 — specialization views
+
+Includes every 0.3.1 correction below. Pending owner confirmation in the live client.
+
+- The specialization buttons now affect every gear list. In Inventory and Protection, the selected specialization's listed gear and best owned items (a stat estimate) come first, with rankings and suggested sets on each row. All restores the review-first order.
+- Added Balance, with pre-raid rankings, consumables and stat weights from Wowhead's WoW Forever Balance guides. Raid drops are excluded.
+- The selected specialization is highlighted and remembered per character.
+- Switching specialization changes only the view. It never changes assignments, protection, approvals or review decisions.
+- Balance now counts toward automatic protection in the same way as the other specializations, whichever one is selected. Owned items on the Balance list, or rated best for Balance in their slot, become KEEP.
+
 ## 0.3.1 — existing baseline / corrections pending
 
 The TOC at `source/ForeverGearKeeper.toc` identifies version 0.3.1. Existing source includes inventory scanning, gear categories, protection and review logic, optional-addon integrations, shopping lists and minimap/admin UI. This is a baseline observation, not a verified release history. Record each scoped correction here as it is implemented; do not backfill unverified history.

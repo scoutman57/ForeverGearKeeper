@@ -44,6 +44,8 @@ local function setup(saved)
  function methods:GetEffectiveScale() return 1 end
  methods.EnableMouse = noop
  methods.UpdateScrollChildRect = noop
+ methods.LockHighlight = noop
+ methods.UnlockHighlight = noop
  function methods:CreateFontString() return frame('FontString', nil, self) end
  function methods:CreateTexture() return frame('Texture', nil, self) end
  local bags = frame('Frame')

@@ -12,6 +12,8 @@ local gear = {
  [90001] = {name = 'Bleak Howler Armguards', equip = 'INVTYPE_WRIST'},
  [90002] = {name = 'Synthetic Bracers', equip = 'INVTYPE_WRIST'},
  [90003] = {name = 'Synthetic Helm', equip = 'INVTYPE_HEAD'},
+ [90011] = {name = 'Feralheart Cowl', equip = 'INVTYPE_HEAD'},
+ [90012] = {name = 'Living Crown', equip = 'INVTYPE_HEAD'},
 }
 local function linkFor(id) return 'item:' .. id .. ' [' .. gear[id].name .. ']' end
 
@@ -39,6 +41,9 @@ local function setup(options)
  function methods:RegisterEvent(event) self.events[event] = true end
  function methods:SetScript(script, handler) self.scripts[script] = handler end
  function methods:GetName() return self.name end
+ function methods:LockHighlight() self.highlighted = true end
+ function methods:UnlockHighlight() self.highlighted = false end
+ function methods:SetVerticalScroll(value) self.scrolled = value end
  function methods:GetParent() return self.parent end
  function methods:Show() self.shown = true end
  function methods:Hide() self.shown = false end
@@ -465,6 +470,79 @@ test('window lists show item icons, a placeholder when unknown, and none on head
  f.command('favorites');assert(window.rows[2].icon.texture:find('QuestionMark', 1, true))
  assert(not window.rows[1].icon:IsShown(), 'a reused row must clear its icon')
  for _, row in ipairs(f.addon.test.buildRows(true)) do assert(not row.icon) end
+end)
+
+-- Specialization view.
+local both = {slots = {['0:1'] = {guid = 'cowl', id = 90011}, ['0:2'] = {guid = 'crown', id = 90012}, ['0:3'] = {guid = 'b', id = 90002}}}
+local specNames = {'Bear', 'Cat', 'Resto', 'Balance', 'All'}
+local function window(f) for _, frame in ipairs(f.frames) do if frame.name == 'ForeverGearKeeperFrame' then return frame end end end
+local function pick(f, name) window(f).specs[name].scripts.OnClick() end
+local function texts(f) local out = {};for _, row in ipairs(window(f).rows) do if row:IsShown() then out[#out + 1] = row.head.text end end;return out end
+local function selected(f) local out = {};for name, b in pairs(window(f).specs) do assert(b.mark:IsShown() == b.highlighted);if b.highlighted then out[#out + 1] = name end end;assert(#out == 1);return out[1] end
+local function dump(value)
+ if type(value) ~= 'table' then return tostring(value) end
+ local keys = {};for k in pairs(value) do keys[#keys + 1] = tostring(k) .. '=' .. dump(value[k]) end
+ table.sort(keys);return '{' .. table.concat(keys, ',') .. '}'
+end
+
+test('each specialization button immediately reorders and annotates the inventory list', function(f)
+ window(f):Show()
+ pick(f, 'Balance');assert(texts(f)[1]:find('Feralheart Cowl', 1, true) and texts(f)[1]:find('Balance: pre-raid #1 Head', 1, true), texts(f)[1])
+ pick(f, 'Resto');assert(texts(f)[1]:find('Living Crown', 1, true) and texts(f)[1]:find('Resto: pre-raid #1 Head', 1, true), texts(f)[1])
+ assert(not table.concat(texts(f)):find('Balance:', 1, true))
+ pick(f, 'All');assert(table.concat(texts(f)):find('Balance:', 1, true) and table.concat(texts(f)):find('Resto:', 1, true))
+end, both)
+test('the Gear list shows only the selected specialization', function(f)
+ for _, b in ipairs(f.frames) do if b.text == 'Gear' and b.scripts.OnClick then window(f):Show();b.scripts.OnClick() end end
+ for _, name in ipairs({'Bear', 'Cat', 'Resto', 'Balance'}) do
+  pick(f, name);local rows = texts(f);assert(#rows == #f.addon.gear[name])
+  for _, row in ipairs(rows) do assert(row:find(name .. ' #', 1, true), row) end
+ end
+end, both)
+test('exactly one specialization is highlighted, and it survives a reload', function(f)
+ for _, name in ipairs(specNames) do
+  pick(f, name);assert(selected(f) == name)
+  local again = setup({db = f.db()});assert(selected(again) == name)
+ end
+ f.db().selectedSpec = 'Removed';assert(selected(setup({db = f.db()})) == 'Bear')
+ assert(selected(setup()) == 'Bear')
+end, both)
+test('switching specialization changes no assignment, protection or other saved data', function(f)
+ f.addon.setOverride(f.entry('cowl'), 'locked');f.addon.setOverride(f.entry('b'), 'unlocked')
+ f.addon.sets.setAssignment(f.entry('crown'), 'Resto - Healing', true)
+ local function state()
+  local saved = f.db().selectedSpec;f.db().selectedSpec = nil;local out = dump(f.db());f.db().selectedSpec = saved
+  for _, e in ipairs(f.addon.inventoryAPI.live()) do
+   local locked, why = f.addon.lockPolicy(e);local class, reason = f.addon.inventoryAPI.classification(e)
+   out = out .. table.concat({e.guid, tostring(locked), why, class, reason}, '|')
+  end
+  return out
+ end
+ window(f):Show();local before = state()
+ for _, view in ipairs({'protection', 'vendor', 'mail', 'favorites', 'set Resto - Healing'}) do
+  f.command(view);for _, name in ipairs(specNames) do pick(f, name);assert(state() == before, view .. ' / ' .. name) end
+ end
+end, both)
+test('physical hit and crit gear is not rated as Balance gear', function(f)
+ local function rated(guid) for _, r in ipairs(f.addon.inventoryAPI.ownedRanks(f.entry(guid))) do if r.role == 'Balance' then return true end end end
+ assert(rated('a') and not rated('b'))
+end, {before = function(env)
+ env.C_Item.GetItemStats = function(link)
+  if link:find('90001', 1, true) then return {ITEM_MOD_SPELL_POWER_SHORT = 10} end
+  return {ITEM_MOD_HIT_RATING_SHORT = 5, ITEM_MOD_AGILITY_SHORT = 20}
+ end
+end})
+test('gear lists are complete, and Balance contains no known raid drops', function(f)
+ for name, list in pairs(f.addon.gear) do
+  local expected, seen = {}, {}
+  for _, r in ipairs(list) do
+   assert(r.slot and r.name ~= '' and r.source ~= '' and r.why and r.note and r.method, name)
+   expected[r.slot] = (expected[r.slot] or 0) + 1;assert(r.rank == expected[r.slot] and r.rank <= 5, name .. ' ' .. r.name)
+   assert(not seen[r.slot .. r.name]);seen[r.slot .. r.name] = true
+   if name == 'Balance' then for _, raid in ipairs({'Hyjal Summit', 'Barrow Deeps', 'Onyxia'}) do assert(not r.source:find(raid, 1, true)) end end
+  end
+ end
+ assert(#f.addon.consumables.Balance > 0)
 end)
 
 print(string.format('%d passed, %d failed', passed, failed))

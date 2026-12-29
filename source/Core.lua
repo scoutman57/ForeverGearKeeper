@@ -1,5 +1,5 @@
 local addonName, A = ...
-local specs={"Bear","Cat","Resto"}
+local specs={"Bear","Cat","Resto","Balance"}
 local db,bankOpen,ahOpen,waiting,scanning,ui,refresh
 local equippedCounts, bankCounts, idCounts, mailCounts = {}, {}, {}, {}
 local mailOpen,mailReady=false,false
@@ -262,8 +262,15 @@ local profileWeights={
  Bear={STA=2.5,ARMOR=.12,AGI=1.5,STR=.65,DEFENSE=3,DODGE=15,HIT=12,CRIT=4,EXPERTISE=9,AP=.28,DPS=2},
  Cat={STA=.15,ARMOR=.01,AGI=1.1,STR=1,INT=.1,SPI=.1,AP=.42,HIT=11,CRIT=12,EXPERTISE=9,HASTE=6.5,DPS=4},
  Resto={STA=.2,INT=1,SPI=.9,HEAL=1,SPELL=.8,MP5=2.4,CRIT=3,HASTE=2},
+ -- Spell power equivalents from Wowhead's WoW Forever Balance stat guide (2026-12-05).
+ Balance={SPELL=1,HIT=11.73,CRIT=10.82,HASTE=9.66,PEN=1.98,INT=.27,SPI=.05},
 }
-local statNames={RESISTANCE0_NAME="ARMOR",STAMINA="STA",STRENGTH="STR",AGILITY="AGI",INTELLECT="INT",SPIRIT="SPI",ARMOR="ARMOR",DEFENSE_SKILL_RATING="DEFENSE",DEFENSE_SKILL="DEFENSE",DODGE_RATING="DODGE",DODGE="DODGE",HIT_RATING="HIT",HIT_MELEE_RATING="HIT",CRIT_RATING="CRIT",CRIT_MELEE_RATING="CRIT",EXPERTISE_RATING="EXPERTISE",HASTE_RATING="HASTE",ATTACK_POWER="AP",FERAL_ATTACK_POWER="AP",HEALING_DONE="HEAL",SPELL_HEALING_DONE="HEAL",SPELL_POWER="SPELL",SPELL_DAMAGE_DONE="SPELL",MANA_REGENERATION="MP5",MANA_REGENERATION_IN_COMBAT="MP5"}
+local function roleScore(role,v)
+ -- Hit and crit alone do not make physical gear caster gear.
+ if role=="Balance" and (v.SPELL or 0)<=0 and (v.INT or 0)<=0 then return 0 end
+ local total=0;for stat,weight in pairs(profileWeights[role]) do total=total+(v[stat] or 0)*weight end;return total
+end
+local statNames={RESISTANCE0_NAME="ARMOR",STAMINA="STA",STRENGTH="STR",AGILITY="AGI",INTELLECT="INT",SPIRIT="SPI",ARMOR="ARMOR",DEFENSE_SKILL_RATING="DEFENSE",DEFENSE_SKILL="DEFENSE",DODGE_RATING="DODGE",DODGE="DODGE",HIT_RATING="HIT",HIT_MELEE_RATING="HIT",CRIT_RATING="CRIT",CRIT_MELEE_RATING="CRIT",EXPERTISE_RATING="EXPERTISE",HASTE_RATING="HASTE",ATTACK_POWER="AP",FERAL_ATTACK_POWER="AP",HEALING_DONE="HEAL",SPELL_HEALING_DONE="HEAL",SPELL_POWER="SPELL",SPELL_DAMAGE_DONE="SPELL",SPELL_PENETRATION="PEN",HIT_SPELL_RATING="HIT",CRIT_SPELL_RATING="CRIT",MANA_REGENERATION="MP5",MANA_REGENERATION_IN_COMBAT="MP5"}
 local statsCache={}
 local function statVector(e)
  if not e.link then return end
@@ -299,8 +306,8 @@ local function rebuildBest()
   if e.where~="Mail" and not ineligible(e) then
    local slot=gearGroup(e);local v=slot and statVector(e)
    if v then
-    for role,w in pairs(profileWeights) do
-     local score=0;for stat,weight in pairs(w) do score=score+(v[stat] or 0)*weight end
+    for role in pairs(profileWeights) do
+     local score=roleScore(role,v)
      if score>0 then
       local g=role..":"..slot;groups[g]=groups[g] or {};local byName=groups[g];local k=key(e.name)
       if not byName[k] or score>byName[k].score then byName[k]={key=k,score=score} end
@@ -412,7 +419,7 @@ local function ownedRanks(e)
  local out={};if UnitClass and select(2,UnitClass("player"))~="DRUID" then return out end
  local slot=gearGroup(e);local v=slot and statVector(e);if not v or ineligible(e) then return out end
  for _,role in ipairs(specs) do
-  local w=profileWeights[role];local function score(x)local total=0;for stat,weight in pairs(w) do total=total+(x[stat] or 0)*weight end;return total end
+  local function score(x) return roleScore(role,x) end
   local own=score(v);local higher={};local found=false
   if own>0 then for _,x in ipairs(live) do if x.where~="Mail" and gearGroup(x)==slot and not ineligible(x) then
    local vv=statVector(x);if vv then if key(x.name)==key(e.name) and x.link==e.link then found=true end;if score(vv)>own and key(x.name)~=key(e.name) then higher[key(x.name)]=true end end
@@ -420,6 +427,26 @@ local function ownedRanks(e)
   if found then local n=1;for _ in pairs(higher) do n=n+1 end;out[#out+1]={role=role,rank=n} end
  end
  return out
+end
+-- What the selected specialization thinks of an item. Display only: classification,
+-- protection and assignments never read the selection.
+local viewRanks,viewRanksFor={},nil
+local function specView(e)
+ if viewRanksFor~=live then viewRanksFor=live;viewRanks={} end
+ local id=e.guid or e.link or e.name;local cached=viewRanks[id]
+ if not cached then cached={listed=ranks(e),owned=ownedRanks(e)};viewRanks[id]=cached end
+ local parts,best={},nil
+ for _,role in ipairs(selection=="All" and specs or {selection}) do
+  local found={}
+  for _,r in ipairs(cached.listed) do if r.role==role then found[#found+1]="pre-raid #"..r.rank.." "..r.slot;best=math.min(best or r.rank,r.rank) end end
+  for _,r in ipairs(cached.owned) do if r.role==role and r.rank<=(gearGroup(e)=="INVTYPE_FINGER" and 2 or 1) then found[#found+1]="best owned (estimate)";best=best or 50+r.rank end end
+  if #found>0 then parts[#parts+1]=role..": "..table.concat(found,", ") end
+ end
+ local sets={}
+ if A.sets then for _,n in ipairs(A.sets.recommend(e)) do for _,role in ipairs(specs) do
+  if (selection=="All" or selection==role) and n:sub(1,#role+3)==role.." - " then sets[#sets+1]=n end
+ end end end
+ return parts,best,sets
 end
 local function changeProtection(n,enabled)
  if not n or n=="" then return end
@@ -757,16 +784,20 @@ local function exportDetails(e)
 end
 local function buildRows(forExport)
  local iconOf=not forExport and iconResolver()
+ local function specText(e)
+  local parts,_,sets=specView(e)
+  return #parts>0 and "  |cffe6b84d["..table.concat(parts,"; ").."]|r" or "",#sets>0 and " | Suggested sets: "..table.concat(sets,", ") or ""
+ end
  local rows={};local function add(t,d,a,name) rows[#rows+1]=line(t,d,a,iconOf and name and iconOf(name) or nil) end
  if mode=="Inventory" or mode=="Protection" then
   local tmp={}
-  for _,e in ipairs(live) do local state,reason=classification(e); if state~="OTHER" or mode=="Protection" or e.where=="Mail" then tmp[#tmp+1]={e=e,state=state,reason=reason} end end
-  local order={VENDOR=0,UNUSABLE=1,["SELL?"]=2,REVIEW=3,KEEP=4,OTHER=5}; table.sort(tmp,function(a,b) if a.state~=b.state then return order[a.state]<order[b.state] end return a.e.name<b.e.name end)
+  for _,e in ipairs(live) do local state,reason=classification(e); if state~="OTHER" or mode=="Protection" or e.where=="Mail" then local _,best=specView(e);tmp[#tmp+1]={e=e,state=state,reason=reason,best=selection~="All" and best or 1000} end end
+  local order={VENDOR=0,UNUSABLE=1,["SELL?"]=2,REVIEW=3,KEEP=4,OTHER=5}; table.sort(tmp,function(a,b) if a.best~=b.best then return a.best<b.best end if a.state~=b.state then return order[a.state]<order[b.state] end return a.e.name<b.e.name end)
   for _,x in ipairs(tmp) do local e=x.e; local color=x.state=="KEEP" and "|cff7dd69b" or x.state=="SELL?" and "|cffffba66" or "|cffd8d8d8"
    local k=key(e.name);local canToggle=not ineligible(e);local label=" [Manage]"
-   local loc=e.where.." "..e.slot
+   local loc=e.where.." "..e.slot;local note,suggested=specText(e)
    if e.where=="Mail" then loc=loc..(mailOpen and mailReady and " (open)" or " (cached)")..(e.sender and " from "..e.sender or "")..((e.cod or 0)>0 and " | COD "..gold(e.cod) or "") end
-   add(color..x.state.."|r  "..e.name.."  x"..e.qty..(mode=="Protection" and label or ""),loc.." | "..(forExport and locationCounts(k) or ("Owned "..(counts[k] or 0).." | Mail "..(mailCounts[k] or 0))).." | "..x.reason..(forExport and exportDetails(e) or ""),function() if A.openItem then A.openItem(e) end end,e.name)
+   add(color..x.state.."|r  "..e.name.."  x"..e.qty..(mode=="Protection" and label or "")..note,loc.." | "..(forExport and locationCounts(k) or ("Owned "..(counts[k] or 0).." | Mail "..(mailCounts[k] or 0))).." | "..x.reason..suggested..(forExport and exportDetails(e) or ""),function() if A.openItem then A.openItem(e) end end,e.name)
   end
   if mode=="Protection" then
    local present={};for _,e in ipairs(live) do present[key(e.name)]=true end
@@ -777,14 +808,14 @@ local function buildRows(forExport)
   add("FGK category: "..tostring(categoryFilter),"Manually assigned copies only. Click any item to edit its assignments. Missing copies are not automatically removed.")
   local found={}
   for _,e in ipairs(live) do if e.guid and db.gearAssignments[e.guid] and db.gearAssignments[e.guid][categoryFilter] then
-   found[e.guid]=true;local st,reason=classification(e);add(e.name,e.where.." "..e.slot.." | "..st.." | "..reason..(forExport and exportDetails(e) or ""),function()A.openItem(e)end,e.name)
+   found[e.guid]=true;local st,reason=classification(e);local note,suggested=specText(e);add(e.name..note,e.where.." "..e.slot.." | "..st.." | "..reason..suggested..(forExport and exportDetails(e) or ""),function()A.openItem(e)end,e.name)
   end end
   for g,t in pairs(db.gearAssignments) do if t[categoryFilter] and not found[g] then local m=db.assignmentItems and db.assignmentItems[g];add((m and m.name or "Previously assigned item").." (not scanned)","Open bank or return this item to the character; assignment retained.",nil,m and m.name) end end
  elseif mode=="Vendor" then
   add("To Vendor — click a row to approve / undo", "Only explicitly approved, unlocked live copies appear in Baganator. No automatic selling. Open bank to approve bank items.")
   for _,e in ipairs(live) do local state,reason=classification(e)
    if (e.where=="Bag" or e.where=="Bank") and (state=="VENDOR" or (e.guid and db.lockOverrides[e.guid]=="unlocked" and (e.sell or 0)>0) or (state=="UNUSABLE" and (e.sell or 0)>0) or state=="SELL?" or (state=="REVIEW" and e.equip and e.equip~="" and (e.sell or 0)>0)) then
-    add((state=="VENDOR" and "|cffff9566APPROVED|r " or "|cffffd28aREVIEW|r ")..e.name,e.where.." "..e.slot.." | "..reason,function()toggleVendor(e)end,e.name)
+    local note,suggested=specText(e);add((state=="VENDOR" and "|cffff9566APPROVED|r " or "|cffffd28aREVIEW|r ")..e.name..note,e.where.." "..e.slot.." | "..reason..suggested,function()toggleVendor(e)end,e.name)
    end
   end
  elseif mode=="Favorites" then
@@ -801,10 +832,10 @@ local function buildRows(forExport)
    local status=owned>0 and "|cff7dd69bOWNED|r " or mailed>0 and "|cff83c9ffIN MAIL|r " or "|cffffd28aMISSING|r "
    add(status..s.." #"..r.rank.." "..r.slot..": "..r.name,r.source.." | "..(forExport and locationCounts(k) or ("Owned "..owned.." / Mail "..mailed))..(mailed>0 and " (collect first)" or "")..(p and " | AH low "..gold(p.min) or "").." | "..(r.why or "")..((r.note and r.note~="") and " | "..r.note or ""),nil,r.name)
   end end
-  for _,e in ipairs(db.mail or {}) do if not listed[key(e.name)] and e.equip and e.equip~="" then local st,why=classification(e);add("|cff83c9ffIN MAIL|r "..e.name.." x"..e.qty,"Mailbox "..e.slot.." | "..st.." | "..why,nil,e.name) end end
+  for _,e in ipairs(db.mail or {}) do if not listed[key(e.name)] and e.equip and e.equip~="" then local st,why=classification(e);local note,suggested=specText(e);add("|cff83c9ffIN MAIL|r "..e.name.." x"..e.qty..note,"Mailbox "..e.slot.." | "..st.." | "..why..suggested,nil,e.name) end end
  elseif mode=="Mail" then
   add("Mailbox snapshot: "..age(db.mailAt), (mailOpen and mailReady and "Open mailbox" or "Cached / open mailbox to refresh")..(db.mailPartial and " | Partial inbox or uncached links" or "").." | Attachments are separate from usable owned inventory. No mail is collected automatically.")
-  for _,e in ipairs(db.mail or {}) do local st,why=classification(e);add("IN MAIL: "..e.name.." x"..e.qty,"Message "..e.slot..(e.sender and " | From "..e.sender or "")..((e.cod or 0)>0 and " | COD "..gold(e.cod) or "").." | "..st.." | "..why,nil,e.name) end
+  for _,e in ipairs(db.mail or {}) do local st,why=classification(e);local note,suggested=specText(e);add("IN MAIL: "..e.name.." x"..e.qty..note,"Message "..e.slot..(e.sender and " | From "..e.sender or "")..((e.cod or 0)>0 and " | COD "..gold(e.cod) or "").." | "..st.." | "..why..suggested,nil,e.name) end
   local hist={};for id,h in pairs(db.mailHistory) do hist[#hist+1]={id=id,h=h} end;table.sort(hist,function(a,b)return a.h.name<b.h.name end)
   add("Previously observed mail attachments", "Historical record, not additional inventory or loot history.")
   for _,x in ipairs(hist) do local h=x.h;add(h.name,"First mail observation: "..age(h.firstAt).." | Last observation: "..age(h.lastAt),nil,h.name) end
@@ -821,8 +852,10 @@ local function buildRows(forExport)
   end
   if mode=="Shopping" then table.insert(rows,1,line("|cffd99b49AH estimated subtotal: "..gold(total).."|r",unpriced.." lines unpriced or partial; excludes vendor/farm items. Browse minimums are not quantity quotes; verify prices in Buy tab.")) end
  elseif mode=="Market" then
-  local names={};for k in pairs(db.market) do names[#names+1]=k end;table.sort(names)
-  for _,k in ipairs(names) do local r=db.market[k];local owned=counts[k] or 0; if known[k] or prereq[k] or db.custom[k] or supplyNames[k] or db.extra[k] then add((owned>0 and "OWNED " or "MISSING ")..(watch[k] or k).."  |  "..gold(r.min).." each","AH quantity "..r.qty..(r.auctionatorCache and " | Auctionator cached price; live quantity unknown" or r.browseOnly and " | Browse minimum; not a full price quote" or "").." | "..(known[k] and table.concat(known[k],"; ") or "Protected / custom"),nil,watch[k] or k) end end
+  local names,mine={},{};for k in pairs(db.market) do names[#names+1]=k end
+  if selection~="All" then for _,r in ipairs(A.gear[selection]) do mine[key(r.name)]=true end;for _,r in ipairs(A.consumables[selection]) do mine[key(r.name)]=true end end
+  table.sort(names,function(a,b) if mine[a]~=mine[b] then return mine[a]==true end return a<b end)
+  for _,k in ipairs(names) do local r=db.market[k];local owned=counts[k] or 0; if known[k] or prereq[k] or db.custom[k] or supplyNames[k] or db.extra[k] then add((owned>0 and "OWNED " or "MISSING ")..(watch[k] or k).."  |  "..gold(r.min).." each"..(mine[k] and "  |cffe6b84d["..selection.."]|r" or ""),"AH quantity "..r.qty..(r.auctionatorCache and " | Auctionator cached price; live quantity unknown" or r.browseOnly and " | Browse minimum; not a full price quote" or "").." | "..(known[k] and table.concat(known[k],"; ") or "Protected / custom"),nil,watch[k] or k) end end
  end
  if query~="" then local filtered={}; for _,r in ipairs(rows) do if key(r.text.." "..(r.details or "")):find(key(query),1,true) then filtered[#filtered+1]=r end end;rows=filtered end
  return rows
@@ -889,7 +922,7 @@ local function command(s)
  elseif cmd=="protection" then mode="Protection";ui:Show();scan()
  elseif cmd=="target" then local n=nameFromLink(rest) or rest;if n~="" then db.custom[key(n)]=n;say("Protected custom target: "..n) end
  elseif cmd=="untarget" then db.custom[key(nameFromLink(rest) or rest)]=nil
- elseif cmd=="qty" or cmd=="extra" then local n,num=rest:match("^(.-)%s*=%s*(%d+)%s*$");if not n then say("Use qty Item Name = 20");return end;local k=key(n);num=math.min(1000,tonumber(num));if cmd=="extra" then db.extra[k]={name=n,qty=num} else local found=false; for _,sp in ipairs({"Bear","Cat","Resto","Shared"}) do if sp==selection or sp=="Shared" or selection=="All" then for _,r in ipairs(A.consumables[sp]) do if key(r.name)==k then db.qty[sp..":"..k]=num;found=true end end end end;if not found then say("Unknown preset; use extra Item Name = quantity");return end end
+ elseif cmd=="qty" or cmd=="extra" then local n,num=rest:match("^(.-)%s*=%s*(%d+)%s*$");if not n then say("Use qty Item Name = 20");return end;local k=key(n);num=math.min(1000,tonumber(num));if cmd=="extra" then db.extra[k]={name=n,qty=num} else local found=false; for _,sp in ipairs({"Bear","Cat","Resto","Balance","Shared"}) do if sp==selection or sp=="Shared" or selection=="All" then for _,r in ipairs(A.consumables[sp]) do if key(r.name)==k then db.qty[sp..":"..k]=num;found=true end end end end;if not found then say("Unknown preset; use extra Item Name = quantity");return end end
  elseif cmd=="search" then if rest~="" then searchAH(rest) end
  elseif cmd=="mail" then mode="Mail";ui:Show();scan()
  elseif cmd=="vendor" then mode="Vendor";ui:Show();scan()
@@ -903,6 +936,16 @@ local function command(s)
  else if ui then ui:SetShown(not ui:IsShown()) end end
  if refresh then refresh() end
 end
+local function markSpec()
+ for name,b in pairs(ui.specs) do
+  local on=name==selection;b.mark:SetShown(on)
+  if on then b:LockHighlight() else b:UnlockHighlight() end
+ end
+end
+-- Changes the view only. The saved value is the single thing written here.
+local function selectSpec(name)
+ selection=name;db.selectedSpec=name;markSpec();refresh();ui.scroll:SetVerticalScroll(0)
+end
 local function makeUI()
  ui=CreateFrame("Frame","ForeverGearKeeperFrame",UIParent,"BackdropTemplate");ui:Hide();ui:SetSize(850,570);ui:SetPoint("CENTER");ui:SetFrameStrata("DIALOG");ui:SetMovable(true);ui:EnableMouse(true);ui:RegisterForDrag("LeftButton");ui:SetScript("OnDragStart",ui.StartMoving);ui:SetScript("OnDragStop",ui.StopMovingOrSizing);ui:SetClampedToScreen(true)
  ui:SetBackdrop({bgFile="Interface\\Buttons\\WHITE8X8",edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",edgeSize=14});ui:SetBackdropColor(.045,.055,.075,.98);ui:SetBackdropBorderColor(.55,.4,.2,1)
@@ -910,7 +953,11 @@ local function makeUI()
  local close=CreateFrame("Button",nil,ui,"UIPanelCloseButton");close:SetPoint("TOPRIGHT",-3,-3)
  local x=12;for _,v in ipairs({"Inventory","Protection","Gear","Supplies","Shopping","Market"}) do local m=v;button(ui,m,85,x,-40,function() mode=m;query="";ui.filter:SetText("");refresh() end);x=x+87 end
  button(ui,"Scan bags",95,540,-40,function()scan();refresh()end);button(ui,"Scan AH",90,638,-40,function()startAHJob(false)end);button(ui,"Export",95,731,-40,export)
- x=12;for _,v in ipairs({"Bear","Cat","Resto","All"}) do local s=v;button(ui,s,74,x,-72,function()selection=s;refresh()end);x=x+77 end
+ ui.specs={};x=12;for _,v in ipairs({"Bear","Cat","Resto","Balance","All"}) do
+  local s=v;local b=button(ui,s,59,x,-72,function()selectSpec(s)end);x=x+61
+  b.mark=b:CreateTexture(nil,"OVERLAY");b.mark:SetColorTexture(1,.78,.2,1);b.mark:SetHeight(3);b.mark:SetPoint("BOTTOMLEFT",3,-3);b.mark:SetPoint("BOTTOMRIGHT",-3,-3);ui.specs[s]=b
+ end
+ markSpec()
  button(ui,"To Vendor",84,320,-72,function()mode="Vendor";query="";ui.filter:SetText("");refresh()end)
  button(ui,"Favorites",84,407,-72,function()mode="Favorites";query="";ui.filter:SetText("");refresh()end)
  button(ui,"Mail",65,494,-72,function()mode="Mail";query="";ui.filter:SetText("");refresh()end)
@@ -957,7 +1004,9 @@ f:SetScript("OnEvent",function(_,event,arg,success)
  if event=="ADDON_LOADED" and arg=="ForeverGearKeeper" then
   ForeverGearKeeperDB=ForeverGearKeeperDB or {};db=ForeverGearKeeperDB
   for _,k in ipairs({"keep","custom","extra","qty","bank","market","seen","looted","vendorApproved","ahKeys","mail","mailHistory"}) do db[k]=db[k] or {} end
-  db.startedAt=db.startedAt or time();db.guardEnabled=db.guardEnabled~=false;db.reviewLock=db.reviewLock==true;if A.sets then A.sets.init(db) end;makeUI();SLASH_FOREVERGEARKEEPER1="/fgk";SlashCmdList.FOREVERGEARKEEPER=function(s) if s=="" then scan();ui:SetShown(not ui:IsShown());refresh() else command(s) end end
+  db.startedAt=db.startedAt or time();db.guardEnabled=db.guardEnabled~=false;db.reviewLock=db.reviewLock==true;if A.sets then A.sets.init(db) end
+  if db.selectedSpec=="All" or A.gear[db.selectedSpec or ""] then selection=db.selectedSpec end
+  makeUI();SLASH_FOREVERGEARKEEPER1="/fgk";SlashCmdList.FOREVERGEARKEEPER=function(s) if s=="" then scan();ui:SetShown(not ui:IsShown());refresh() else command(s) end end
  elseif not db then return
  elseif event=="ADDON_LOADED" and arg=="Auctionator" then
   auctionatorSeen=true;waiting=false;cancelAHJob("Stopped: Auctionator loaded")

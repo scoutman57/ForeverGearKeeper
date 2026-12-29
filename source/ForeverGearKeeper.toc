@@ -2,7 +2,7 @@
 ## Title: Forever Gear Keeper
 ## Notes: Druid multi-spec gear protection and raid shopping lists for WoW Forever.
 ## Author: Shannon Warren
-## Version: 0.3.1
+## Version: 0.3.2
 ## OptionalDeps: Baganator, Syndicator, Auctionator
 ## SavedVariablesPerCharacter: ForeverGearKeeperDB
 Data.lua

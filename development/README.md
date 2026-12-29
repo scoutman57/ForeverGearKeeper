@@ -23,12 +23,12 @@ Use Python 3.10 or newer and a PUC-Rio Lua 5.1 compiler for the release syntax c
 From the repository root:
 
 ```sh
-python3 scripts/package_release.py --luac luac5.1 --tag v0.3.1
+python3 scripts/package_release.py --luac luac5.1 --tag v0.3.2
 FGK_LUAC51=luac5.1 python3 -m unittest discover -s development/tests -p 'test_*.py' -v
-(cd dist && shasum -a 256 -c SHA256SUMS && cmp ForeverGearKeeper-v0.3.1.zip ForeverGearKeeper.zip)
+(cd dist && shasum -a 256 -c SHA256SUMS && cmp ForeverGearKeeper-v0.3.2.zip ForeverGearKeeper.zip)
 ```
 
-Omit `--tag` for an untagged build. The TOC supplies the version. The builder writes `dist/ForeverGearKeeper-v0.3.1.zip`, `dist/ForeverGearKeeper.zip` and `dist/SHA256SUMS`. It archives the TOC, its Lua entries in load order, and the declared runtime assets from `source/`. Update the asset list in `scripts/package_release.py` when adding a runtime asset outside the TOC.
+Omit `--tag` for an untagged build. The TOC supplies the version. The builder writes `dist/ForeverGearKeeper-v0.3.2.zip`, `dist/ForeverGearKeeper.zip` and `dist/SHA256SUMS`. It archives the TOC, its Lua entries in load order, and the declared runtime assets from `source/`. Update the asset list in `scripts/package_release.py` when adding a runtime asset outside the TOC.
 
 To install, exit WoW Forever and back up the existing addon and its character SavedVariables. Extract either verified ZIP into `Interface/AddOns/` so the TOC lands at `Interface/AddOns/ForeverGearKeeper/ForeverGearKeeper.toc`. Keep `WTF/` in place. To roll back, exit the game and restore the previous addon folder. The fixed ZIP name is served by the [permanent latest-release download](https://github.com/scoutman57/ForeverGearKeeper/releases/latest/download/ForeverGearKeeper.zip) once a release with the asset is published and marked Latest.
 

@@ -42,6 +42,9 @@ local function setup(beforeLoad)
  methods.RegisterForDrag = noop
  methods.ClearAllPoints = noop
  methods.UpdateScrollChildRect = noop
+ methods.CreateTexture = frame
+ methods.LockHighlight = noop
+ methods.UnlockHighlight = noop
  local function forbidden(label)
   local fn = function() destructive[#destructive + 1] = label; fail() end
   return fn

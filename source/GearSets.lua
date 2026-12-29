@@ -81,7 +81,7 @@ function S.recommend(e)
  if api.utility(e) then add('Utility') end
  if api.ineligible(e) then return {} end
  local custom=reviewed[api.key(e.name)];if custom then for _,n in ipairs(custom) do add(n) end;return names(a) end
- for _,rank in ipairs(api.ranks(e)) do if rank.role=='Bear' then add('Bear - General') elseif rank.role=='Cat' then add('Cat - DPS') elseif rank.role=='Resto' then add('Resto - Healing') end end
+ for _,rank in ipairs(api.ranks(e)) do if rank.role=='Bear' then add('Bear - General') elseif rank.role=='Cat' then add('Cat - DPS') elseif rank.role=='Resto' then add('Resto - Healing') elseif rank.role=='Balance' then add('Balance - DPS') end end
  local v=api.statVector(e)
  if v and api.isEquipment(e) then
   if (v.ARMOR or 0)>0 and ((v.STA or 0)>0 or (v.DEFENSE or 0)>0) or (v.DEFENSE or 0)>0 then add('Bear - Defensive');add('Tank - Defensive') end

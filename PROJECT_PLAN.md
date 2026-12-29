@@ -1,6 +1,6 @@
 # ForeverGearKeeper — Project plan
 
-The baseline is v0.3.1 in `source/ForeverGearKeeper.toc`. The plan tracks 54 numbered addon items and the P0-0 repository organization task. Existing Lua features should be retained, not rewritten without evidence. Later release numbers are proposed.
+The current version is v0.3.2 in `source/ForeverGearKeeper.toc`. The plan tracks 54 numbered addon items and the P0-0 repository organization task. Existing Lua features should be retained, not rewritten without evidence. Later release numbers are proposed.
 
 Checkboxes are evidence-based; completion reports distinguish code/static checks from owner live testing. Milestone dependencies and prompts are indexed in AGENT_PROMPTS.md.
 
@@ -95,7 +95,9 @@ P0-6 replaces the automatic native protection described in P0-2 and P0-5. See th
 
 - [ ] FGK-053 — Extend pre-raid rankings from three to five per slot, from verified sources. (P3-1)
 
-- [ ] FGK-054 — Add a verified Balance ranking list. (P3-1)
+- [ ] FGK-054 — Add a Balance ranking list and working specialization views. Moved into v0.3.2 at the owner's request.
+  - [x] Add the sourced pre-raid list, buttons, highlight and saved selection, with offline tests.
+  - [ ] Owner live test.
 
 - [ ] FGK-026 — Improve specialization-specific stat scoring. (P3-2)
 
