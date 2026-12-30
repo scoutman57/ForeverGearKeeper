@@ -1,6 +1,6 @@
 local _, A = ...
 local api=A.inventoryAPI
-local button,admin,check
+local button,admin,check,keys
 local function position()
  local d=api.db();if not d or not button then return end
  local angle=d.minimapAngle or 45;local rad=math.rad(angle)
@@ -11,19 +11,33 @@ function A.updateMinimap()
  if button then position();button:SetShown(d.showMinimap~=false) end
  if check then check:SetChecked(d.showMinimap~=false) end
 end
+function A.updateShortcut()
+ local d=api.db();if not d or not keys then return end
+ local current=d.altClick==false and 'off' or A.shortcut().id
+ for id,box in pairs(keys) do box:SetChecked(id==current) end
+end
 function A.openAdmin()
  if not api.db() then return end
  if not admin then
-  admin=CreateFrame('Frame','FGKAdminPanel',UIParent,'BackdropTemplate');admin:SetSize(370,150);admin:SetPoint('CENTER');admin:SetFrameStrata('DIALOG');admin:SetBackdrop({bgFile='Interface\\Buttons\\WHITE8X8',edgeFile='Interface\\Tooltips\\UI-Tooltip-Border',edgeSize=14});admin:SetBackdropColor(.045,.055,.075,.98);admin:EnableMouse(true)
+  admin=CreateFrame('Frame','FGKAdminPanel',UIParent,'BackdropTemplate');admin:SetSize(370,322);admin:SetPoint('CENTER');admin:SetFrameStrata('DIALOG');admin:SetBackdrop({bgFile='Interface\\Buttons\\WHITE8X8',edgeFile='Interface\\Tooltips\\UI-Tooltip-Border',edgeSize=14});admin:SetBackdropColor(.045,.055,.075,.98);admin:EnableMouse(true)
   local close=CreateFrame('Button',nil,admin,'UIPanelCloseButton');close:SetPoint('TOPRIGHT',-3,-3)
   local title=admin:CreateFontString(nil,'OVERLAY','GameFontNormalLarge');title:SetPoint('TOPLEFT',15,-15);title:SetText('FGK Admin')
   check=CreateFrame('CheckButton',nil,admin,'UICheckButtonTemplate');check:SetPoint('TOPLEFT',15,-48);check:SetSize(26,26)
   local label=admin:CreateFontString(nil,'OVERLAY','GameFontHighlight');label:SetPoint('LEFT',check,'RIGHT',4,0);label:SetText('Show minimap button')
   check:SetScript('OnClick',function(self)api.db().showMinimap=not not self:GetChecked();A.updateMinimap()end)
-  local help=admin:CreateFontString(nil,'OVERLAY','GameFontHighlightSmall');help:SetPoint('TOPLEFT',15,-90);help:SetWidth(340);help:SetJustifyH('LEFT');help:SetText('Left-click: FGK | Right-click: Admin | Drag: reposition\nRestore hidden button with /fgk minimap on.')
+  local head=admin:CreateFontString(nil,'OVERLAY','GameFontNormal');head:SetPoint('TOPLEFT',15,-84);head:SetText('Protect or unprotect an item: left-click with')
+  keys={}
+  local function choice(index,id,text)
+   local box=CreateFrame('CheckButton',nil,admin,'UICheckButtonTemplate');box:SetPoint('TOPLEFT',15,-100-(index-1)*26);box:SetSize(24,24)
+   local caption=admin:CreateFontString(nil,'OVERLAY','GameFontHighlight');caption:SetPoint('LEFT',box,'RIGHT',4,0);caption:SetText(text)
+   box:SetScript('OnClick',function()A.setShortcut(id);A.updateShortcut()end);keys[id]=box
+  end
+  for i,s in ipairs(A.shortcuts) do choice(i,s.id,s.name..' ('..s.note..')') end
+  choice(#A.shortcuts+1,'off','Off')
+  local help=admin:CreateFontString(nil,'OVERLAY','GameFontHighlightSmall');help:SetPoint('TOPLEFT',15,-270);help:SetWidth(340);help:SetJustifyH('LEFT');help:SetText('Minimap button: Left-click: FGK | Right-click: Admin | Drag: reposition\nRestore hidden button with /fgk minimap on.')
   table.insert(UISpecialFrames,'FGKAdminPanel')
  end
- A.updateMinimap();admin:Show()
+ A.updateMinimap();A.updateShortcut();admin:Show()
 end
 local function create()
  if button or not Minimap then return end

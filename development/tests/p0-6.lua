@@ -249,7 +249,7 @@ end
 
 local modes = {
  {'fresh profile'}, {'advisory', 'lockmode advisory'}, {'automatic', 'lockmode strict'}, {'legacy context', 'lockmode context'},
- {'guard off', 'guard off'}, {'review lock', 'reviewlock on'}, {'markers', 'markers on'}, {'alt-click enabled', 'altclick on'},
+ {'guard off', 'guard off'}, {'review lock', 'reviewlock on'}, {'markers', 'markers on'}, {'alt-click enabled', 'altclick on'}, {'shortcut changed', 'shortcut ctrl+alt'},
 }
 for _, mode in ipairs(modes) do
  test('normal inventory works: ' .. mode[1], function(f) if mode[2] then f.command(mode[2]);f.settle() end;normalInventory(f) end)
@@ -343,6 +343,52 @@ test('Alt+Shift-click toggles protection without moving the item', function(f)
  f.command('altclick on');f.command('lockmode advisory');f.press(f.buttons[1], f.bag(0, 1));assert(f.db().lockOverrides.a == 'locked')
  f.command('lockmode strict');f.state.ah = true;f.press(f.buttons[1], f.bag(0, 1));assert(f.db().lockOverrides.a == 'locked')
 end)
+
+local combos = {['alt+shift'] = {'alt', 'shift'}, alt = {'alt'}, ['ctrl+alt'] = {'ctrl', 'alt'}, ['ctrl+shift'] = {'ctrl', 'shift'}, ['ctrl+alt+shift'] = {'ctrl', 'alt', 'shift'}}
+local function hold(f, keys)
+ f.state.alt, f.state.shift, f.state.ctrl = nil, nil, nil
+ for _, key in ipairs(keys) do f.state[key] = true end
+end
+test('each selectable shortcut works alone and is saved', function(f)
+ for chosen in pairs(combos) do
+  assert(f.command('shortcut ' .. chosen):lower():find(chosen .. '+left-click protection shortcut is on', 1, true) and f.db().shortcut == chosen)
+  for held, keys in pairs(combos) do
+   f.addon.setOverride(f.entry('a'), 'locked');hold(f, keys);f.press(f.buttons[1], f.bag(0, 1))
+   assert(f.db().lockOverrides.a == (held == chosen and 'unlocked' or 'locked'), chosen .. ' with ' .. held)
+  end
+ end
+ -- Only Shift links into chat, so an open chat box matters only then.
+ f.state.chat = true
+ for chosen, result in pairs({alt = 'unlocked', ['ctrl+shift'] = 'locked'}) do
+  f.command('shortcut ' .. chosen);f.addon.setOverride(f.entry('a'), 'locked');hold(f, combos[chosen]);f.press(f.buttons[1], f.bag(0, 1))
+  assert(f.db().lockOverrides.a == result, chosen .. ' with chat open')
+ end
+end)
+test('shortcut commands accept any order, refuse unsafe keys and keep the choice when off', function(f)
+ local d = f.db();f.command('shortcut Shift-Control');assert(d.shortcut == 'ctrl+shift' and d.altClick == true)
+ for _, bad in ipairs({'shift', 'ctrl', 'x', 'alt x', '+'}) do
+  assert(f.command('shortcut ' .. bad):find('Use /fgk shortcut', 1, true) and d.shortcut == 'ctrl+shift' and d.altClick == true, bad)
+ end
+ f.command('shortcut off');assert(d.altClick == false and d.shortcut == 'ctrl+shift')
+ f.command('altclick on');assert(d.altClick == true and d.shortcut == 'ctrl+shift')
+end)
+test('the Admin window selects one shortcut and follows the command', function(f)
+ f.command('admin')
+ local function box(text)
+  for _, r in ipairs(f.frames) do if r.kind == 'FontString' and r.text and r.text:find(text, 1, true) == 1 and r.parent.name == 'FGKAdminPanel' then return r.point[2] end end
+  error('no choice ' .. text)
+ end
+ local function only(text)
+  for _, name in ipairs({'Alt+Shift (', 'Alt (', 'Ctrl+Alt (', 'Ctrl+Shift (', 'Ctrl+Alt+Shift (', 'Off'}) do assert(not not box(name):GetChecked() == (name == text), text .. ' / ' .. name) end
+ end
+ only('Alt+Shift (')
+ box('Ctrl+Alt (').scripts.OnClick(box('Ctrl+Alt ('));only('Ctrl+Alt (');assert(f.db().shortcut == 'ctrl+alt')
+ box('Off').scripts.OnClick(box('Off'));only('Off');assert(f.db().altClick == false)
+ f.command('shortcut alt');only('Alt (')
+end)
+test('an unknown saved shortcut uses the default and is not overwritten', function(f)
+ assert(f.addon.shortcut().id == 'alt+shift' and f.db().shortcut == 'future')
+end, {db = {lockMode = 'strict', shortcut = 'future'}})
 
 test('destroying a protected item is cancelled and leaves it movable', function(f)
  f.press(f.buttons[1], f.bag(0, 1))

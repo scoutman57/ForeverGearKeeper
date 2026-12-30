@@ -948,7 +948,7 @@ local function command(s)
  elseif cmd=="ahstop" then cancelAHJob()
  elseif cmd=="fullscan" then legacyFullScan()
  elseif cmd=="scan" then scan();say("Inventory refreshed.")
- elseif cmd=="help" then say("/fgk | scan | ah | ahstop | keep ITEM | unkeep ITEM | target ITEM | untarget ITEM | guard on/off | reviewlock on/off | mail | vendor | favorites | favorite [ITEM] | qty ITEM = N | extra ITEM = N | search ITEM | sets | lockmode advisory/automatic | lockstatus | admin | minimap on/off | setcreate NAME | setrename OLD = NEW | setdelete NAME | loadout NAME")
+ elseif cmd=="help" then say("/fgk | scan | ah | ahstop | keep ITEM | unkeep ITEM | target ITEM | untarget ITEM | guard on/off | reviewlock on/off | mail | vendor | favorites | favorite [ITEM] | qty ITEM = N | extra ITEM = N | search ITEM | sets | lockmode advisory/automatic | lockstatus | shortcut KEYS | admin | minimap on/off | setcreate NAME | setrename OLD = NEW | setdelete NAME | loadout NAME")
  else if ui then ui:SetShown(not ui:IsShown()) end end
  if refresh then refresh() end
 end

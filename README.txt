@@ -74,6 +74,7 @@ COMMANDS
 /fgk qty Major Mana Potion = 25   Set selected role's target (select Resto or Cat)
 /fgk extra Greater Fire Protection Potion = 10  Add/override custom supply target
 /fgk extra Item Name = 0          Disable custom supply target
+/fgk shortcut ctrl+shift          Change the protection shortcut; also on or off
 /fgk help                         Command summary
 
 DATA AND LIMITS
@@ -82,9 +83,10 @@ DATA AND LIMITS
   this exact order. The Gear list shows each guide's own placement. Horde versions
   of a reward count as the listed Alliance item.
 - A red padlock means FGK protects the item; it can still be moved and equipped.
-  Alt+Shift+left-click toggles it, except while a chat box is open. A gold padlock
-  is a real lock from the client or another addon. The tooltip has a line for each:
-  Protected for FGK, Locked for real locks.
+  Alt+Shift+left-click toggles it. Pick another combination, or Off, in FGK Admin
+  (right-click the minimap button). Shortcuts with Shift do nothing while a chat
+  box is open. A gold padlock is a real lock from the client or another addon.
+  The tooltip has a line for each: Protected for FGK, Locked for real locks.
 - Pre-raid lists and "Owned estimate" are separate. The estimate only compares
   gear you own. Neither one ever assigns an item to a gear set.
 - Bears and cats get their weapon's DPS and ignore its speed in WoW Forever, so

@@ -92,15 +92,48 @@ end
 function A.toggleLock(e)
  if not e then return end;A.setOverride(e,A.lockPolicy(e) and 'unlocked' or 'locked')
 end
--- Alt+Shift+left-click toggle, on unless switched off. Polestar uses Alt-click and Ctrl+Alt-click on bag items.
--- Shift-click links an item into an open chat box, so FGK ignores the click then.
+-- Left-click shortcut that toggles protection. The default avoids Polestar, which uses Alt and Ctrl+Alt on bag items.
+-- Shift or Ctrl alone is not offered: the client links, splits or previews items with those.
+local shortcuts={
+ {id='alt+shift',name='Alt+Shift',alt=true,shift=true,note='default'},
+ {id='alt',name='Alt',alt=true,note='also opens a Polestar guide'},
+ {id='ctrl+alt',name='Ctrl+Alt',alt=true,ctrl=true,note='also marks junk in Polestar'},
+ {id='ctrl+shift',name='Ctrl+Shift',ctrl=true,shift=true,note='may also open the dressing room'},
+ {id='ctrl+alt+shift',name='Ctrl+Alt+Shift',alt=true,ctrl=true,shift=true,note='may also open the dressing room'},
+}
+A.shortcuts=shortcuts
+-- An unknown saved value falls back to the default without being overwritten.
+function A.shortcut()
+ local d=db();for _,s in ipairs(shortcuts) do if d and d.shortcut==s.id then return s end end;return shortcuts[1]
+end
+function A.setShortcut(value)
+ local d=db();if not d then return false end
+ value=tostring(value or ''):lower()
+ if value=='on' or value=='off' then d.altClick=value=='on'
+ else
+  local want,n={},0
+  for word in value:gmatch('%a+') do if word=='control' then word='ctrl' end;if not want[word] then want[word]=true;n=n+1 end end
+  local found
+  for _,s in ipairs(shortcuts) do
+   local size=(s.alt and 1 or 0)+(s.ctrl and 1 or 0)+(s.shift and 1 or 0)
+   if n==size and not not want.alt==not not s.alt and not not want.ctrl==not not s.ctrl and not not want.shift==not not s.shift then found=s end
+  end
+  if not found then return false end
+  d.shortcut=found.id;d.altClick=true
+ end
+ if A.updateShortcut then A.updateShortcut() end
+ return true
+end
+local function down(fn) return not not (fn and fn()) end
 -- This observes the client's own modified-click handler,
 -- so no frame sits over an item button and ordinary clicks and drags never reach FGK.
 if hooksecurefunc and HandleModifiedItemClick then
  hooksecurefunc('HandleModifiedItemClick',function(link,loc)
   local d=db();if not d or d.altClick==false or not enforcing() or type(loc)~='table' then return end
-  if not IsAltKeyDown or not IsAltKeyDown() or not IsShiftKeyDown or not IsShiftKeyDown() or IsControlKeyDown and IsControlKeyDown() then return end
-  if ChatFrameUtil and safe(ChatFrameUtil.GetActiveWindow) then return end
+  local s=A.shortcut()
+  if down(IsAltKeyDown)~=not not s.alt or down(IsShiftKeyDown)~=not not s.shift or down(IsControlKeyDown)~=not not s.ctrl then return end
+  -- Shift-click links an item into an open chat box.
+  if s.shift and ChatFrameUtil and safe(ChatFrameUtil.GetActiveWindow) then return end
   if InCombatLockdown and InCombatLockdown() or AuctionHouseFrame and AuctionHouseFrame:IsShown() then return end
   local mouse=GetMouseButtonClicked and GetMouseButtonClicked();if mouse and mouse~='' and mouse~='LeftButton' then return end
   local guid=C_Item and safe(C_Item.GetItemGUID,loc);if not guid then return end
@@ -186,9 +219,11 @@ function A.managementCommand(cmd,rest)
   api.say(mode..'; FGK does not lock items. Items the client reports as locked: '..n..' in bags.'..(A.guardStatus and ' '..A.guardStatus() or '')..(widget and ' '..widget or ''))
  elseif cmd=='locksize' then local n=tonumber(rest);if n then d.lockSize=math.max(8,math.min(20,n));A.refreshProtection() end
  elseif cmd=='markers' then d.showMarkers=rest=='on';A.refreshProtection()
- elseif cmd=='altclick' then
-  if rest=='on' or rest=='off' then d.altClick=rest=='on' end
-  api.say('Alt+Shift+left-click protection shortcut is '..(d.altClick==false and 'off.' or 'on.')..(d.altClick~=false and not enforcing() and ' It does nothing while protection is advisory or paused.' or ''))
+ elseif cmd=='shortcut' or cmd=='altclick' then
+  if rest and rest~='' and not A.setShortcut(rest) then
+   api.say('Use /fgk shortcut on, off, alt+shift, alt, ctrl+alt, ctrl+shift or ctrl+alt+shift. Always with a left-click.');return true
+  end
+  api.say(A.shortcut().name..'+left-click protection shortcut is '..(d.altClick==false and 'off.' or 'on.')..(d.altClick~=false and not enforcing() and ' It does nothing while protection is advisory or paused.' or ''))
  elseif cmd=='setcreate' then api.say(A.sets.create(rest) and 'Category created.' or 'Invalid or duplicate category.');if panel and panel:IsShown() then render(selected) end
  elseif cmd=='setrename' then local a,b=rest:match('^(.-)%s*=%s*(.+)$');api.say(a and A.sets.rename(a,b) and 'Category renamed.' or 'Use setrename OLD = NEW.');A.refreshProtection();if panel and panel:IsShown() then render(selected) end
  elseif cmd=='setdelete' then api.say(A.sets.delete(rest) and 'Category removed; other protection reasons remain.' or 'Category not found.');A.refreshProtection();if panel and panel:IsShown() then render(selected) end
