@@ -73,12 +73,12 @@ TOOLTIP AND ASSIGNMENT TEST
   No assignments or Blizzard loadouts are created automatically.
 - Use the item's Protect, Unprotect, Automatic buttons. An override leaves
   recommendations and assignments intact.
-- An item FGK protects shows a small gold padlock, bottom-left. Alt+left-click it:
+- An item FGK protects shows a small red padlock, bottom-left. Alt+left-click it:
   the padlock should go away at once, and come back on a second Alt+left-click.
   Test this in Baganator and in the default bags. If nothing happens, run
   /fgk altclick on, then /fgk lockmode automatic.
-- Drag and equip an item with a gold padlock. It must move normally.
-- A red padlock is a real lock from the client or another addon. FGK never causes
+- Drag and equip an item with a red padlock. It must move normally.
+- A gold padlock is a real lock from the client or another addon. FGK never causes
   one and Alt+left-click does not clear it.
 - The stack count stays visible in the bottom-right corner, and reusing a slot for
   an unprotected item clears the padlock.

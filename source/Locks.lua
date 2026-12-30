@@ -60,8 +60,8 @@ A.enforcing=enforcing
 local function held(e)
  local loc=C_Cursor and safe(C_Cursor.GetCursorItem);return loc and C_Item and safe(C_Item.GetItemGUID,loc)==e.guid
 end
--- The padlock is red for a lock the client reports and gold for an item FGK protects.
--- Advisory and paused modes protect nothing, so they show no gold padlock.
+-- The padlock is red for an item FGK protects and gold for a lock the client reports.
+-- Advisory and paused modes protect nothing, so they show no red padlock.
 function A.lockIcon(e,protected)
  if A.lockStatus(e)==true and not held(e) then return 'client' end
  if not e.guid or not enforcing() then return nil end
@@ -69,7 +69,7 @@ function A.lockIcon(e,protected)
  return protected and 'fgk' or nil
 end
 function A.colorLock(t,kind)
- if kind=='client' then t:SetVertexColor(1,.25,.25) else t:SetVertexColor(1,1,1) end
+ if kind=='fgk' then t:SetVertexColor(1,.25,.25) else t:SetVertexColor(1,1,1) end
 end
 function A.refreshProtection()
  if A.updateMarkers then A.updateMarkers() end;if A.refreshBaganator then A.refreshBaganator() end;if A.refreshMain then A.refreshMain() end

@@ -302,21 +302,21 @@ end
 test('Alt-click changes the padlock at once on default and Baganator buttons, on a fresh profile', function(f)
  local widget = f.widgets.fgk_small_lock;local texture = widget.init(f.env.CreateFrame('Button'))
  local details = {itemLocation = {bagID = 0, slotIndex = 1}, itemLink = linkFor(13208), itemCount = 1, guid = 'a'}
- f.command('scan');assert(bagLock(f, f.buttons[1]) == 'gold' and widget.update(texture, details) and texture.lockColor == 'gold')
+ f.command('scan');assert(bagLock(f, f.buttons[1]) == 'red' and widget.update(texture, details) and texture.lockColor == 'red')
  f.state.alt = true;local before = f.calls.refresh
  f.press(f.buttons[1], f.bag(0, 1))
  assert(bagLock(f, f.buttons[1]) == nil and not widget.update(texture, details) and f.calls.refresh > before)
  f.press(f.buttons[1], f.bag(0, 1))
- assert(bagLock(f, f.buttons[1]) == 'gold' and widget.update(texture, details))
+ assert(bagLock(f, f.buttons[1]) == 'red' and widget.update(texture, details))
  assert(not f.locked.a and f.calls.lock == 0 and not next(f.db().gearAssignments))
 end)
-test('Advisory and paused protection show no gold padlock', function(f)
+test('Advisory and paused protection show no red padlock', function(f)
  local texture = f.widgets.fgk_small_lock.init(f.env.CreateFrame('Button'))
  local details = {itemLocation = {bagID = 0, slotIndex = 1}, itemLink = linkFor(13208), itemCount = 1, guid = 'a'}
  for _, pair in ipairs({{'lockmode advisory', 'lockmode automatic'}, {'guard off', 'guard on'}}) do
   f.command(pair[1]);assert(bagLock(f, f.buttons[1]) == nil, pair[1])
   assert(not f.widgets.fgk_small_lock.update(texture, details), pair[1] .. ' in Baganator')
-  f.command(pair[2]);assert(bagLock(f, f.buttons[1]) == 'gold', pair[2])
+  f.command(pair[2]);assert(bagLock(f, f.buttons[1]) == 'red', pair[2])
  end
 end)
 test('a saved Alt-click choice is kept and the command reports it', function(f)
@@ -355,11 +355,11 @@ test('scans, marker updates and Baganator refreshes wait while an item is held',
  local widget = f.widgets.fgk_small_lock;local drawn = widget.init(f.env.CreateFrame('Button'))
  local details = {itemLocation = {bagID = 0, slotIndex = 1}, itemLink = linkFor(13208), itemCount = 1, guid = 'a'}
  assert(f.press(f.buttons[1], f.bag(0, 1)))
- assert(f.locked.a and widget.update(drawn, details) and drawn.lockColor == 'gold', 'a dragged item is not shown as locked')
+ assert(f.locked.a and widget.update(drawn, details) and drawn.lockColor == 'red', 'a dragged item is not shown as locked')
  local scans, refreshes = f.calls.infoScans, f.calls.refresh
  f.event('BAG_UPDATE_DELAYED');for _ = 1, 5 do f.settle() end
  assert(f.calls.infoScans == scans and f.calls.refresh == refreshes)
- for _, frame in ipairs(f.frames) do assert(not (frame.texture and frame.texture:find('Lock.tga', 1, true) and frame.parent == f.buttons[1] and frame:IsShown() and frame.lockColor ~= 'gold'), 'red padlock on a held item') end
+ for _, frame in ipairs(f.frames) do assert(not (frame.texture and frame.texture:find('Lock.tga', 1, true) and frame.parent == f.buttons[1] and frame:IsShown() and frame.lockColor ~= 'red'), 'gold padlock on a held item') end
  assert(f.press(f.buttons[3], f.bag(0, 3)));f.settle();f.settle()
  assert(f.calls.infoScans > scans and f.entry('a').slot == '0:3')
 end)
@@ -396,11 +396,11 @@ test('actual locks from another source are displayed, counted and never released
  local icon
  f.locked.b = true;f.command('scan')
  for _, frame in ipairs(f.frames) do if frame.texture and frame.texture:find('Lock.tga', 1, true) and frame.parent == f.buttons[2] then icon = frame end end
- assert(icon and icon:IsShown() and icon.point[1] == 'BOTTOMLEFT' and icon.lockColor == 'red')
+ assert(icon and icon:IsShown() and icon.point[1] == 'BOTTOMLEFT' and icon.lockColor == 'gold')
  assert(f.addon.nativeStatus(f.entry('b')):find('^Yes') and f.addon.nativeStatus(f.entry('a')) == 'No')
  assert(f.command('lockstatus'):find('Items the client reports as locked: 1', 1, true))
  f.addon.setOverride(f.entry('b'), 'unlocked');f.command('lockmode advisory');assert(f.locked.b)
- assert(icon:IsShown() and icon.lockColor == 'red', 'FGK cannot clear a client lock')
+ assert(icon:IsShown() and icon.lockColor == 'gold', 'FGK cannot clear a client lock')
 end)
 
 test('Baganator plain-table locations resolve to the exact copy', function(f)
@@ -408,7 +408,7 @@ test('Baganator plain-table locations resolve to the exact copy', function(f)
  local details = {itemLocation = {bagID = 0, slotIndex = 2}, itemLink = linkFor(90002), itemCount = 1, guid = 'b'}
  local ordinary = f.addon.lockPolicy(f.entry('b'))
  assert(widget.update(texture, details) == ordinary and f.addon.baganatorEntry(button).guid == 'b')
- f.locked.b = true;assert(widget.update(texture, details) == true and texture.lockColor == 'red');f.locked.b = nil
+ f.locked.b = true;assert(widget.update(texture, details) == true and texture.lockColor == 'gold');f.locked.b = nil
  f.addon.setOverride(f.entry('b'), 'unlocked');f.addon.inventoryAPI.toggleVendor(f.entry('b'))
  assert(f.widgets.vendor({bagID = 0, slotIndex = 2}, 'b', linkFor(90002))[1].name == 'To Vendor')
  for _, frame in ipairs(f.frames) do assert(frame.parent ~= button or frame.kind == 'Texture') end
