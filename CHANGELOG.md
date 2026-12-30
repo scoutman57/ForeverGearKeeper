@@ -14,7 +14,7 @@ Includes every 0.3.1 correction below. Pending owner confirmation in the live cl
 - Switching specialization changes only the view. It never changes assignments, protection, approvals or review decisions.
 - The bottom-left padlock now follows FGK protection, so protecting or unprotecting an item changes it at once. Red means FGK protects the item, which can still be moved and equipped. Gold means the client or another addon has locked it, which FGK cannot clear. Advisory and paused modes show no red padlock. More items show a padlock than before, because automatic protection counts.
 - Item tooltips now say whether FGK protects your copy (`Protected: Yes (FGK)`, in red), on a separate line from real locks. `Locked: Yes` is now gold, matching its padlock.
-- Alt+left-click protection is on by default for new profiles. A saved choice is kept. `/fgk altclick` reports the current setting.
+- The protection shortcut is now Alt+Shift+left-click, because Polestar opens a guide on Alt+click. It is on by default for new profiles, and a saved choice is kept. `/fgk altclick` reports the current setting. The shortcut does nothing while a chat box is open, so Shift-click can still link items.
 - Balance now counts toward automatic protection in the same way as the other specializations, whichever one is selected. Owned items on the Balance list, or rated best for Balance in their slot, become KEEP.
 
 ## 0.3.1 — existing baseline / corrections pending

@@ -92,12 +92,15 @@ end
 function A.toggleLock(e)
  if not e then return end;A.setOverride(e,A.lockPolicy(e) and 'unlocked' or 'locked')
 end
--- Alt+left-click toggle, on unless switched off. This observes the client's own modified-click handler,
+-- Alt+Shift+left-click toggle, on unless switched off. Polestar uses Alt-click and Ctrl+Alt-click on bag items.
+-- Shift-click links an item into an open chat box, so FGK ignores the click then.
+-- This observes the client's own modified-click handler,
 -- so no frame sits over an item button and ordinary clicks and drags never reach FGK.
 if hooksecurefunc and HandleModifiedItemClick then
  hooksecurefunc('HandleModifiedItemClick',function(link,loc)
   local d=db();if not d or d.altClick==false or not enforcing() or type(loc)~='table' then return end
-  if not IsAltKeyDown or not IsAltKeyDown() or IsShiftKeyDown and IsShiftKeyDown() or IsControlKeyDown and IsControlKeyDown() then return end
+  if not IsAltKeyDown or not IsAltKeyDown() or not IsShiftKeyDown or not IsShiftKeyDown() or IsControlKeyDown and IsControlKeyDown() then return end
+  if ChatFrameUtil and safe(ChatFrameUtil.GetActiveWindow) then return end
   if InCombatLockdown and InCombatLockdown() or AuctionHouseFrame and AuctionHouseFrame:IsShown() then return end
   local mouse=GetMouseButtonClicked and GetMouseButtonClicked();if mouse and mouse~='' and mouse~='LeftButton' then return end
   local guid=C_Item and safe(C_Item.GetItemGUID,loc);if not guid then return end
@@ -185,7 +188,7 @@ function A.managementCommand(cmd,rest)
  elseif cmd=='markers' then d.showMarkers=rest=='on';A.refreshProtection()
  elseif cmd=='altclick' then
   if rest=='on' or rest=='off' then d.altClick=rest=='on' end
-  api.say('Alt+left-click protection shortcut is '..(d.altClick==false and 'off.' or 'on.')..(d.altClick~=false and not enforcing() and ' It does nothing while protection is advisory or paused.' or ''))
+  api.say('Alt+Shift+left-click protection shortcut is '..(d.altClick==false and 'off.' or 'on.')..(d.altClick~=false and not enforcing() and ' It does nothing while protection is advisory or paused.' or ''))
  elseif cmd=='setcreate' then api.say(A.sets.create(rest) and 'Category created.' or 'Invalid or duplicate category.');if panel and panel:IsShown() then render(selected) end
  elseif cmd=='setrename' then local a,b=rest:match('^(.-)%s*=%s*(.+)$');api.say(a and A.sets.rename(a,b) and 'Category renamed.' or 'Use setrename OLD = NEW.');A.refreshProtection();if panel and panel:IsShown() then render(selected) end
  elseif cmd=='setdelete' then api.say(A.sets.delete(rest) and 'Category removed; other protection reasons remain.' or 'Category not found.');A.refreshProtection();if panel and panel:IsShown() then render(selected) end

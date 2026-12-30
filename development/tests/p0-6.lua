@@ -117,6 +117,8 @@ local function setup(options)
   print = function(message) messages[#messages + 1] = message end,
   time = function() return 1700000000 end, date = os.date, UnitClass = function() return 'Druid', 'DRUID' end,
   InCombatLockdown = function() return state.combat end, IsAltKeyDown = function() return state.alt end,
+  IsShiftKeyDown = function() return state.shift end, IsControlKeyDown = function() return state.ctrl end,
+  ChatFrameUtil = {GetActiveWindow = function() return state.chat end},
   AuctionHouseFrame = {IsShown = function() return state.ah end},
   InputUtil = {IsGamepadUIEnabled = function() return state.gamepad end},
   GetInventoryItemLink = function(_, slot) if worn[slot] then return linkFor(worn[slot].id) end end,
@@ -194,7 +196,7 @@ local function setup(options)
  function f.press(button, loc)
   f.hover(button)
   if target(button, 'LeftButton') ~= button then return false, 'click intercepted' end
-  if state.alt then env.HandleModifiedItemClick(linkFor(itemAt(loc).id), loc);return false, 'modified click' end
+  if state.alt or state.shift or state.ctrl then env.HandleModifiedItemClick(linkFor(itemAt(loc).id), loc);return false, 'modified click' end
   local ok = pickup(loc);f.event('CURSOR_CHANGED');return ok
  end
  function f.drag(fromButton, from, toButton, to)
@@ -299,11 +301,11 @@ end)
 local function bagLock(f, button)
  for _, frame in ipairs(f.frames) do if frame.texture and frame.texture:find('Lock.tga', 1, true) and frame.parent == button then return frame:IsShown() and frame.lockColor or nil end end
 end
-test('Alt-click changes the padlock at once on default and Baganator buttons, on a fresh profile', function(f)
+test('Alt+Shift-click changes the padlock at once on default and Baganator buttons, on a fresh profile', function(f)
  local widget = f.widgets.fgk_small_lock;local texture = widget.init(f.env.CreateFrame('Button'))
  local details = {itemLocation = {bagID = 0, slotIndex = 1}, itemLink = linkFor(13208), itemCount = 1, guid = 'a'}
  f.command('scan');assert(bagLock(f, f.buttons[1]) == 'red' and widget.update(texture, details) and texture.lockColor == 'red')
- f.state.alt = true;local before = f.calls.refresh
+ f.state.alt = true;f.state.shift = true;local before = f.calls.refresh
  f.press(f.buttons[1], f.bag(0, 1))
  assert(bagLock(f, f.buttons[1]) == nil and not widget.update(texture, details) and f.calls.refresh > before)
  f.press(f.buttons[1], f.bag(0, 1))
@@ -319,13 +321,22 @@ test('Advisory and paused protection show no red padlock', function(f)
   f.command(pair[2]);assert(bagLock(f, f.buttons[1]) == 'red', pair[2])
  end
 end)
-test('a saved Alt-click choice is kept and the command reports it', function(f)
+test('a saved shortcut choice is kept and the command reports it', function(f)
  assert(f.db().altClick == false and f.command('altclick'):find('is off', 1, true) and f.db().altClick == false)
- assert(f.command('altclick on'):find('is on', 1, true) and f.db().altClick == true)
+ assert(f.command('altclick on'):find('Alt+Shift+left-click protection shortcut is on', 1, true) and f.db().altClick == true)
 end, {db = {lockMode = 'strict', altClick = false}})
 
-test('Alt-click toggles protection without moving the item', function(f)
- f.command('altclick on');f.state.alt = true
+test('only Alt+Shift+left-click toggles protection, and not while a chat box is open', function(f)
+ f.command('altclick on');local saved = f.db().lockOverrides.a
+ for _, keys in ipairs({{'alt'}, {'shift'}, {'ctrl', 'alt'}, {'ctrl', 'shift'}, {'ctrl', 'alt', 'shift'}, {'alt', 'shift', 'chat'}}) do
+  f.state.alt, f.state.shift, f.state.ctrl, f.state.chat = nil, nil, nil, nil
+  for _, key in ipairs(keys) do f.state[key] = true end
+  f.press(f.buttons[1], f.bag(0, 1));assert(f.db().lockOverrides.a == saved, table.concat(keys, '+'))
+ end
+ f.state.chat = nil;f.press(f.buttons[1], f.bag(0, 1));assert(f.db().lockOverrides.a == 'unlocked')
+end)
+test('Alt+Shift-click toggles protection without moving the item', function(f)
+ f.command('altclick on');f.state.alt = true;f.state.shift = true
  f.press(f.buttons[1], f.bag(0, 1));assert(f.db().lockOverrides.a == 'unlocked')
  f.press(f.buttons[1], f.bag(0, 1));assert(f.db().lockOverrides.a == 'locked' and not f.heldGUID())
  f.command('altclick off');f.press(f.buttons[1], f.bag(0, 1));assert(f.db().lockOverrides.a == 'locked')
