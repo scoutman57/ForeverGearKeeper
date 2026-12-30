@@ -37,19 +37,24 @@ local function create(b)
 end
 -- Classification reads tooltips and compares gear, so polls reuse it until inventory or
 -- a protection decision changes.
-local classified,classifiedFor={},nil
+local classified,policies,classifiedFor={},{},nil
 local function classify(e)
  if not e.guid then return api.classification(e) end
  local state=classified[e.guid];if not state then state=api.classification(e);classified[e.guid]=state end
  return state
 end
+local function lockIcon(e)
+ if not e.guid or not A.enforcing() then return A.lockIcon(e,false) end
+ local value=policies[e.guid];if value==nil then value=A.lockPolicy(e) and true or false;policies[e.guid]=value end
+ return A.lockIcon(e,value)
+end
 local function update(b)
  if not b or not b.IsShown or not b:IsShown() then return end
  local db=api.db();local e=getEntry(b);if not e then clear(b);return end
- local locked=A.lockStatus(e)==true
+ local locked=lockIcon(e)
  if not locked and db.showMarkers~=true then clear(b);return true end
  local m=marked[b] or create(b)
- m.lock:SetSize(db.lockSize or 12,db.lockSize or 12);m.lock:SetShown(locked)
+ m.lock:SetSize(db.lockSize or 12,db.lockSize or 12);A.colorLock(m.lock,locked);m.lock:SetShown(locked~=nil)
  if db.showMarkers~=true then m.tag:Hide();m.count:Hide();return true end
  local state=classify(e);local d=states[state] or states.REVIEW
  m.tag:SetText(d[1]);m.tag:SetTextColor(d[2],d[3],d[4]);m.tag:SetShown(db.showMarkers==true and state~="OTHER")
@@ -96,7 +101,7 @@ function A.updateMarkers(poll)
  if not api.db() then return end
  -- A held item is locked by the client itself; leave the icons alone until it is dropped.
  if CursorHasItem and CursorHasItem() then return end
- if not poll or classifiedFor~=api.live() then classified={};classifiedFor=api.live() end
+ if not poll or classifiedFor~=api.live() then classified,policies={},{};classifiedFor=api.live() end
  for b in pairs(marked) do clear(b) end
  for n in pairs(equipmentSlots) do local b=_G[n];if b and b:IsVisible() then update(b) end end
  local combined=ContainerFrameCombinedBags

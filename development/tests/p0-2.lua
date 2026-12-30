@@ -217,6 +217,7 @@ test('FGK-004 export distinguishes native status from policy', function(f)
 end)
 
 test('FGK-005 default marker stays bottom-left and clears on reuse', function(f)
+ f.command('lockmode advisory')
  f.command('markers on')
  local icon = find(f.frames, 'texture', padlock, f.bagButton)
  assert(icon.point[1] == 'BOTTOMLEFT' and not icon:IsShown())
@@ -314,7 +315,7 @@ test('FGK-006 stale entries cannot write review decisions or overrides', functio
 end)
 
 test('P0-5 protection decisions survive scans and reload without native locks', function(f)
- assert(f.db.lockMode == 'strict' and f.db.altClick == false and f.addon.lockPolicy(f.entry('bag-a')))
+ assert(f.db.lockMode == 'strict' and f.db.altClick ~= false and f.addon.lockPolicy(f.entry('bag-a')))
  f.addon.openItem(f.entry('bag-a'))
  local panel = find(f.frames, 'name', 'FGKSetManager')
  local unprotect = find(f.frames, 'text', 'Unprotect', panel)

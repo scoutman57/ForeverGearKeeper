@@ -38,7 +38,8 @@ local function iconUpdate(t,details)
   buttonResolvers[parent]=function()return fromLocation(loc,guid,link)end
  end
  t:SetSize(api.db().lockSize or 12,api.db().lockSize or 12)
- return A.lockStatus(e)==true
+ local kind=A.lockIcon(e);A.colorLock(t,kind)
+ return kind~=nil
 end
 function A.baganatorEntry(button) local f=buttonResolvers[button];if f then return f() end end
 local function markerInit(button)local t=button:CreateFontString(nil,'OVERLAY','NumberFontNormal');t.sizeFont=true;return t end
@@ -68,7 +69,7 @@ local drawn
 local function signature()
  local d=api.db();local parts={tostring(d.showMarkers),tostring(d.lockSize)}
  for _,e in ipairs(api.live()) do if e.guid and (e.where=='Bag' or e.where=='Bank') then
-  parts[#parts+1]=table.concat({e.guid,tostring(A.lockStatus(e)),tostring(d.lockOverrides[e.guid]),tostring(d.vendorApproved[e.guid]),d.showMarkers and api.classification(e) or ''},':')
+  parts[#parts+1]=table.concat({e.guid,tostring(A.lockStatus(e)),tostring(A.lockIcon(e)),tostring(d.lockOverrides[e.guid]),tostring(d.vendorApproved[e.guid]),d.showMarkers and api.classification(e) or ''},':')
  end end
  table.sort(parts);return table.concat(parts,'\n')
 end

@@ -56,6 +56,21 @@ function A.setReview(e,decision)
 end
 local function enforcing() local d=db();return d and d.guardEnabled~=false and d.lockMode~='preview' end
 A.enforcing=enforcing
+-- The client also reports the item on the cursor as locked; that is only a drag.
+local function held(e)
+ local loc=C_Cursor and safe(C_Cursor.GetCursorItem);return loc and C_Item and safe(C_Item.GetItemGUID,loc)==e.guid
+end
+-- The padlock is red for a lock the client reports and gold for an item FGK protects.
+-- Advisory and paused modes protect nothing, so they show no gold padlock.
+function A.lockIcon(e,protected)
+ if A.lockStatus(e)==true and not held(e) then return 'client' end
+ if not e.guid or not enforcing() then return nil end
+ if protected==nil then protected=A.lockPolicy(e) end
+ return protected and 'fgk' or nil
+end
+function A.colorLock(t,kind)
+ if kind=='client' then t:SetVertexColor(1,.25,.25) else t:SetVertexColor(1,1,1) end
+end
 function A.refreshProtection()
  if A.updateMarkers then A.updateMarkers() end;if A.refreshBaganator then A.refreshBaganator() end;if A.refreshMain then A.refreshMain() end
 end
@@ -77,7 +92,7 @@ end
 function A.toggleLock(e)
  if not e then return end;A.setOverride(e,A.lockPolicy(e) and 'unlocked' or 'locked')
 end
--- Optional Alt+left-click toggle. This observes the client's own modified-click handler,
+-- Alt+left-click toggle, on unless switched off. This observes the client's own modified-click handler,
 -- so no frame sits over an item button and ordinary clicks and drags never reach FGK.
 if hooksecurefunc and HandleModifiedItemClick then
  hooksecurefunc('HandleModifiedItemClick',function(link,loc)
@@ -168,7 +183,9 @@ function A.managementCommand(cmd,rest)
   api.say(mode..'; FGK does not lock items. Items the client reports as locked: '..n..' in bags.'..(A.guardStatus and ' '..A.guardStatus() or '')..(widget and ' '..widget or ''))
  elseif cmd=='locksize' then local n=tonumber(rest);if n then d.lockSize=math.max(8,math.min(20,n));A.refreshProtection() end
  elseif cmd=='markers' then d.showMarkers=rest=='on';A.refreshProtection()
- elseif cmd=='altclick' then d.altClick=rest~='off'
+ elseif cmd=='altclick' then
+  if rest=='on' or rest=='off' then d.altClick=rest=='on' end
+  api.say('Alt+left-click protection shortcut is '..(d.altClick==false and 'off.' or 'on.')..(d.altClick~=false and not enforcing() and ' It does nothing while protection is advisory or paused.' or ''))
  elseif cmd=='setcreate' then api.say(A.sets.create(rest) and 'Category created.' or 'Invalid or duplicate category.');if panel and panel:IsShown() then render(selected) end
  elseif cmd=='setrename' then local a,b=rest:match('^(.-)%s*=%s*(.+)$');api.say(a and A.sets.rename(a,b) and 'Category renamed.' or 'Use setrename OLD = NEW.');A.refreshProtection();if panel and panel:IsShown() then render(selected) end
  elseif cmd=='setdelete' then api.say(A.sets.delete(rest) and 'Category removed; other protection reasons remain.' or 'Category not found.');A.refreshProtection();if panel and panel:IsShown() then render(selected) end

@@ -82,6 +82,7 @@ P0-6 replaces the automatic native protection described in P0-2 and P0-5. See th
   - [x] Build the merchant and Disenchant guard, with offline tests.
   - [ ] Owner live test.
   - [ ] Decide whether trading, mailing and auctioning need a guard. (P2-2)
+  - [x] Padlock follows FGK protection and responds to Alt+left-click at once: gold for FGK, red for a real lock. Offline tests only; owner live test pending.
 
 - [ ] FGK-022 — Improve duplicate gear and replacement detection. (P2-2)
 

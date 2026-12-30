@@ -933,7 +933,7 @@ local function command(s)
   db.guardEnabled=value=="on"
   say("FGK protection "..(db.guardEnabled and "enabled" or "paused")..(db.lockMode=="preview" and "; Advisory mode is still selected (/fgk lockmode automatic to change it)." or "."))
   if A.refreshProtection then A.refreshProtection() end
- elseif cmd=="reviewlock" then db.reviewLock=key(rest)=="on";say("Protection of REVIEW items "..(db.reviewLock and "enabled" or "disabled"));if A.updateMarkers then A.updateMarkers() end
+ elseif cmd=="reviewlock" then db.reviewLock=key(rest)=="on";say("Protection of REVIEW items "..(db.reviewLock and "enabled" or "disabled"));if A.refreshProtection then A.refreshProtection() end
  elseif cmd=="set" then if db.gearCategories[rest] then categoryFilter=rest;mode="Set";query="";ui.filter:SetText("");ui:Show();scan() else say("Category not found; /fgk sets lists categories.") end
  elseif cmd=="protection" then mode="Protection";ui:Show();scan()
  elseif cmd=="target" then local n=nameFromLink(rest) or rest;if n~="" then db.custom[key(n)]=n;say("Protected custom target: "..n) end

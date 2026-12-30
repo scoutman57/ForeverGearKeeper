@@ -73,10 +73,15 @@ TOOLTIP AND ASSIGNMENT TEST
   No assignments or Blizzard loadouts are created automatically.
 - Use the item's Protect, Unprotect, Automatic buttons. An override leaves
   recommendations and assignments intact.
-- An item locked by the client or another addon shows a small bottom-left padlock.
-  FGK itself never causes one. Check that the
-  stack count stays visible in the bottom-right corner and that reusing a slot
-  for an unlocked item clears the padlock.
+- An item FGK protects shows a small gold padlock, bottom-left. Alt+left-click it:
+  the padlock should go away at once, and come back on a second Alt+left-click.
+  Test this in Baganator and in the default bags. If nothing happens, run
+  /fgk altclick on, then /fgk lockmode automatic.
+- Drag and equip an item with a gold padlock. It must move normally.
+- A red padlock is a real lock from the client or another addon. FGK never causes
+  one and Alt+left-click does not clear it.
+- The stack count stays visible in the bottom-right corner, and reusing a slot for
+  an unprotected item clears the padlock.
 - In Baganator, enable FGK Small Lock in bottom-left corner widget settings if
   it does not appear. FGK Classification is optional (markers default off).
   Cached, aggregate and unresolved widgets omit the padlock.
@@ -95,7 +100,7 @@ COMMANDS
 /fgk lockmode advisory/automatic  recommendations only, or item protection
 /fgk lockstatus                   current mode and client-locked item count
 /fgk locksize 12                  padlock size (8–20 pixels; Baganator may scale)
-/fgk altclick off/on              toggle Alt+left-click protection shortcut
+/fgk altclick on/off              set or report Alt+left-click protection shortcut
 /fgk markers on/off               optional classification/ownership markers
 /fgk guard off/on                 pause/resume all protection
 /fgk reviewlock on/off            include REVIEW items in protection

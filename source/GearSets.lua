@@ -16,7 +16,7 @@ function S.init(d)
  -- Keep the legacy mode values so older builds can read the saved settings.
  if not d.lockDefaultsApplied then
   -- A saved Advisory choice is the player's; only a profile without a mode gets a default.
-  if not d.lockMode then d.lockMode='strict';if d.altClick==nil then d.altClick=false end end
+  if not d.lockMode then d.lockMode='strict' end
   d.lockDefaultsApplied=true
  end
  if d.lockSize==nil then d.lockSize=12 end
