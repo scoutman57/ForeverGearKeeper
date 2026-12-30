@@ -167,7 +167,20 @@ test('FGK-004 advisory protection remains unlocked and grey', function(f)
  assert(f.addon.lockPolicy(f.entry('bag-a')))
  assert(f.addon.nativeStatus(f.entry('bag-a')) == 'No')
  expectColor(f.tooltip(f.bagButton), 'Locked: No', .55, .55, .55)
- expectColor(f.tooltip(nil, 'bag-b'), 'Locked: Yes (client or another addon)', 1, .18, .18)
+ expectColor(f.tooltip(nil, 'bag-b'), 'Locked: Yes (client or another addon)', .94, .75, .3)
+end)
+
+test('FGK-052 tooltip shows FGK protection apart from the real lock', function(f)
+ local paused, yes = 'Protected: No (FGK is advisory or paused)', 'Protected: Yes (FGK)'
+ expectColor(f.tooltip(f.bagButton), paused, .55, .55, .55)
+ f.command('lockmode automatic')
+ local lines = f.tooltip(f.bagButton)
+ expectColor(lines, yes, 1, .25, .25);expectColor(lines, 'Locked: No', .55, .55, .55)
+ f.addon.setOverride(f.entry('bag-a'), 'unlocked')
+ lines = f.tooltip(f.bagButton)
+ expectColor(lines, 'Protected: No', .55, .55, .55);assert(not lines[yes] and not lines[paused])
+ f.addon.setOverride(f.entry('bag-a'), 'locked');f.command('guard off')
+ lines = f.tooltip(f.bagButton);assert(lines[paused] and not lines[yes])
 end)
 
 test('FGK-004 no mode writes a native lock and external locks stay', function(f)
@@ -189,7 +202,7 @@ end)
 test('FGK-004 a tooltip GUID takes priority over a same-link pooled owner', function(f)
  f.db.reviewDecisions['bag-b'] = 'Keep'
  local lines = f.tooltip(f.bagButton, 'bag-b')
- expectColor(lines, 'Locked: Yes (client or another addon)', 1, .18, .18)
+ expectColor(lines, 'Locked: Yes (client or another addon)', .94, .75, .3)
  assert(lines['Status: Reviewed - Keep'])
  f.slots[2] = 'replacement'
  f.locked.replacement = true

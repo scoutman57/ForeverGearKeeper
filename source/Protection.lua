@@ -195,7 +195,13 @@ local function tooltip(tip,data)
  local locked,mode=A.lockPolicy(e)
  local actual=A.lockStatus(e)
  if state~="OTHER" or locked or actual~=nil or e.guid and db.lockOverrides[e.guid] then
-  if actual==true then tip:AddLine("Locked: Yes (client or another addon)",1,.18,.18)
+  -- Colors match the padlocks. A linked item is not a copy FGK can protect, so it gets no line.
+  if e.guid then
+   if not locked then tip:AddLine("Protected: No",.55,.55,.55)
+   elseif A.enforcing() then tip:AddLine("Protected: Yes (FGK)",1,.25,.25)
+   else tip:AddLine("Protected: No (FGK is advisory or paused)",.55,.55,.55) end
+  end
+  if actual==true then tip:AddLine("Locked: Yes (client or another addon)",.94,.75,.3)
   elseif actual==false then tip:AddLine("Locked: No",.55,.55,.55)
   else tip:AddLine("Locked: Unknown",.55,.55,.55) end
   tip:AddLine("Status: "..A.reviewStatus(e),1,.82,.2,true)

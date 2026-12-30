@@ -149,7 +149,7 @@ if arg[1] then
  assert(loadfile(arg[1], 't', baseEnv))('ForeverGearKeeper', oldAddon)
  baseline = oldAddon.protectionTest.tooltip
 end
-local function tooltip(label, data, expected, owner, getItem, handler)
+local function tooltip(label, data, expected, owner, getItem, handler, absent)
  test(label, function()
   local lines = {}
   local tip = {GetOwner = function() return owner end, GetItem = getItem,
@@ -165,6 +165,7 @@ local function tooltip(label, data, expected, owner, getItem, handler)
   text = table.concat(text, '\n')
   assert(not text:find('Cached:', 1, true) and not text:find('FGK policy:', 1, true))
   for _, line in ipairs(expected) do assert(text:find(line, 1, true), line .. ' missing from ' .. text) end
+  if absent then assert(not text:find(absent, 1, true), absent .. ' shown in ' .. text) end
   local first,last=1,#lines
   if #expected == 0 then
    assert(#lines == 0)
@@ -269,7 +270,7 @@ tooltip('external lock and explicit review via GUID', {hyperlink = link, guid = 
  {'Locked: Yes (client or another addon)', 'Reviewed - Keep'})
 tooltip('closed bank cache via GUID', {hyperlink = link, guid = 'bank-1'}, {'Locked: Unknown', 'First seen:'})
 tooltip('linked item without verified copy', nil, {'Locked: Unknown', 'exact copy unresolved'}, nil,
- function() return name, link end, 'ItemRefTooltip')
+ function() return name, link end, 'ItemRefTooltip', 'Protected:')
 tooltip('ordinary item ID without inventory history', {id = 90002}, {'FGK owned: 0', 'Never looted'})
 tooltip('missing item link', {}, {})
 tooltip('non-item owner mismatch falls back to linked item', {hyperlink = other}, {'Never looted'}, bagOwner)

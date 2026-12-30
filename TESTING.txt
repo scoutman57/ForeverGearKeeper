@@ -141,7 +141,9 @@ are not live WoW tests. No third-party lock addon source incorporated.
 - Inspect bag, open/closed bank, mail and
   linked-item tooltips: no Cached line, bank/mail snapshot timestamp or FGK
   policy line. First seen and First looted history timestamps remain.
-- Confirm red Locked: Yes (client or another addon), grey Locked: No / Unknown, review
+- Confirm red Protected: Yes (FGK) on a protected item, grey Protected: No after
+  Alt+left-click, and that a linked item has no Protected line.
+- Confirm gold Locked: Yes (client or another addon), grey Locked: No / Unknown, review
   status, recommendations, recommended/assigned/saved sets and ownership counts.
 - Open bank/mail and rescan: ownership caches still refresh; snapshot timestamps
   remain available in the existing diagnostics/export and Mail view.

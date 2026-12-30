@@ -83,7 +83,8 @@ DATA AND LIMITS
   of a reward count as the listed Alliance item.
 - A red padlock means FGK protects the item; it can still be moved and equipped.
   Alt+left-click toggles it. A gold padlock is a real lock from the client or
-  another addon. The tooltip's Locked line only describes real locks.
+  another addon. The tooltip has a line for each: Protected for
+  FGK, Locked for real locks.
 - Pre-raid lists and "Owned estimate" are separate. The estimate only compares
   gear you own. Neither one ever assigns an item to a gear set.
 - Bears and cats get their weapon's DPS and ignore its speed in WoW Forever, so
@@ -264,7 +265,7 @@ With Auctionator loaded, FGK never sends browse, pagination, or full-scan reques
   in inventory exports when available. Partial bank preservation and diagnostics.
 
 0.3.1 — Actual lock status, manual review decisions and minimap controls
-- Native lock status is red for Yes (FGK or Unknown), grey for No or Unknown.
+- Native lock status is gold for Yes, grey for No or Unknown.
 - Review status remains separate from the actual native lock; internal protection
   policy is unchanged.
 - Per-copy review decisions are advisory; no automatic selling/disenchanting.
@@ -275,7 +276,7 @@ With Auctionator loaded, FGK never sends browse, pagination, or full-scan reques
 0.3.1 tooltip and Advisory corrections:
 - Item tooltips omit Cached, bank/mail snapshot timestamps and FGK policy lines
   in every locking mode. Internal caches and snapshot timestamps are retained.
-- Actual lock status and source remain: red Yes (FGK or Unknown), grey No or
+- Actual lock status and source remain: gold Yes, grey No or
   Unknown. Review status, recommendations, recommended/assigned/saved gear sets,
   inventory ownership and acquisition history remain visible.
 - Preview is now named Advisory. Use /fgk lockmode advisory; the legacy
